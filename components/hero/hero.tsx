@@ -10,7 +10,7 @@ export default function Hero() {
 </svg>
 
   return (
-    <section className="relative w-full min-h-screen flex flex-col justify-center items-center text-center px-6 py-24 text-white overflow-hidden z-50">
+    <section className="relative w-full min-h-screen flex flex-col justify-center items-center text-center px-6 py-24 text-white overflow-hidden z-0">
       
       {/* Taustapilt <Image> komponendina */}
 

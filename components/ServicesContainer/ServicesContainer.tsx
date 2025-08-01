@@ -27,8 +27,8 @@ const services = [
 
 function ServicesContainer() {
   return (
-    <section className="relative py-24 px-4 text-white z-10 border-t border-gray-800 overflow-hidden">
-      {/* Spotlight taust */}
+    <section className="relative py-24 px-4 text-white z-10 border-t border-gray-800 overflow-hidden -mt-44">
+
       <div
         className="pointer-events-none absolute inset-0 z-0"
         style={{
