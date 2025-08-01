@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useRef, useMemo } from 'react'
+import React, { useRef, useMemo, type JSX } from 'react'
 import * as THREE from 'three'
 import { Canvas } from '@react-three/fiber'
 import { RoundedBox, OrbitControls } from '@react-three/drei'
