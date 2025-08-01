@@ -15,7 +15,7 @@ function AboutUs() {
                <h3 className='w-180 h-10 text-center  text-white text-3xl font-normal  blur-sm hover:blur-none transition-all duration-300'>
                 No Bullsh*it
              </h3>
-             <div className="w-[583px] justify-start text-gray-500 text-xl font-normal font-['Inter'] leading-loose">At DuoCom, we combine clean design with smart technology to create websites that are not just visually striking, but also fast, responsive, and tailored to your goals. <br/><br/>Whether you're starting fresh or updating an outdated site, we help turn your vision into a powerful online presence.<br/>We're a small, <br/><br/>Focused team of a designer and a developer, working closely with clients to build modern, user-friendly websites that stand out and deliver results. </div>
+             <div className="w-[583px] justify-start text-gray-500 text-xl font-normal font-['Inter'] leading-loose">At DuoCom, we combine clean design with smart technology to create websites that are not just visually striking, but also fast, responsive, and tailored to your goals. <br/><br/>Whether youre starting fresh or updating an outdated site, we help turn your vision into a powerful online presence.<br/>Were a small, <br/><br/>Focused team of a designer and a developer, working closely with clients to build modern, user-friendly websites that stand out and deliver results. </div>
              </div>
         </div>
     </div>
