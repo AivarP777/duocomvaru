@@ -1,8 +1,7 @@
-import Image from "next/image"
+
 import { EmailForm } from "./EmailForm"
 import { Palette, PackageCheck, HeartHandshake } from "lucide-react"
-import { CodeEditor } from "./CodeEditor"
-import CurvedLoop from '@/components/ui/ui/CurvedLoop';
+
 import GalaxyScene from "@/components/threejs/GalaxyScene";
 
 export default function Hero() {
