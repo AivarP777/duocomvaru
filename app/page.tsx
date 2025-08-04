@@ -5,6 +5,7 @@ import Hero from "@/components/hero/hero";
 import Image from "next/image";
 import WhyUs from "@/components/WhyUs/WhyUs";
 import Logos from "@/components/WhyUs/Logos";
+import ProgressTimeline from "@/components/Progress/ProgressTimeline";
 
 export default function HomePage() {
   return (
@@ -37,6 +38,7 @@ export default function HomePage() {
       <LatestWork />
       <WhyUs/>
       <Logos />
+      <ProgressTimeline/>
     </div>
   );
 }
