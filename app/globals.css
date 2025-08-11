@@ -155,3 +155,40 @@ body {
   mask-image: linear-gradient(to bottom, transparent 0%, black 30%, black 70%, transparent 100%);
   -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 30%, black 70%, transparent 100%);
 }
+
+.is-center > div {
+  transform: scale(1.1);
+  opacity: 1;
+  z-index: 20;
+}
+
+/* gradient-border: clip-meetod padding- vs border-box */
+.gradient-border {
+  position: relative;
+  border: 1px solid transparent;
+  border-radius: 0.75rem; /* = rounded-xl */
+  background:
+    linear-gradient(#0b0d12, #0b0d12) padding-box,
+    conic-gradient(from 180deg, #A76BF2, #498DAA, #C22B89, #A76BF2) border-box;
+}
+
+
+/* blog slider bullets -> pillid */
+.blog-swiper-pagination .swiper-pagination-bullet {
+  width: 42px;
+  height: 6px;
+  border-radius: 9999px;
+  background: rgba(167,107,242,0.18);
+  transition: all .3s ease;
+  opacity: 1;              /* hoia nähtaval ka mitteaktiivsed */
+}
+
+.blog-swiper-pagination .swiper-pagination-bullet:hover {
+  background: rgba(167,107,242,0.3);
+  transform: translateY(-1px);
+}
+
+.blog-swiper-pagination .swiper-pagination-bullet-active {
+  background: linear-gradient(90deg, #A76BF2, #498DAA, #C22B89);
+  box-shadow: 0 0 18px rgba(164, 86, 232, 0.35);
+}

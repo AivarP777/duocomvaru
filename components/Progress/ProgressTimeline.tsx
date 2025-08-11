@@ -87,7 +87,7 @@ const StepCard = ({ step, isLeft }: { step: Step; isLeft: boolean }) => {
 
 export default function ProgressTimeline() {
   return (
-    <div className="relative max-w-6xl mx-auto py-32 px-4">
+    <div className="relative max-w-6xl mx-auto py-32 px-4 mb-80">
       {/* Keskjoon */}
       <div className="border-l border-gray-600 absolute h-full left-1/2 transform -translate-x-1/2" />
 

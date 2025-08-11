@@ -39,13 +39,14 @@ export default function Hero() {
       <p className="text-white text-[16px] flex gap-2"><PackageCheck height={19} width={19}/> Delivery</p>
       <p className="text-white text-[16px] flex gap-2 "><HeartHandshake height={19} width={19}/> Reliable Support</p>
     </div>
-    <div className="-mb-70  relative z-30">
+    <div className="-mb-90  relative z-30">
 
     <EmailForm/>
     </div>
-    <div className="mb-20">
+    <div className="relative mb-20 z-30">
 
     <GalaxyScene/>
+
     </div>
    
 

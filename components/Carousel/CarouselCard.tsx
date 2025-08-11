@@ -1,0 +1,58 @@
+// CarouselCard.tsx
+import clsx from "clsx"
+
+export interface CarouselCardProps {
+  title: string
+  content: string
+  author: string
+  company: string
+  isActive?: boolean
+}
+
+export default function CarouselCard({ title, content, author, company, isActive }: CarouselCardProps) {
+  return (
+    <div className={clsx("relative", isActive ? "z-10" : "z-0")}>
+      {/* Glow layer ainult aktiivsel */}
+     {isActive && (
+  <span
+    aria-hidden
+    className="
+      pointer-events-none absolute
+      top-full left-1/2 -translate-x-1/2 -translate-y-[70%] 
+      w-[160%] h-[40%]
+      rounded-full
+      bg-[linear-gradient(to_bottom,#A76BF2_0%,#498DAA_40%,#C22B89_70%,transparent_100%)]
+      opacity-40 blur-3xl
+      -z-10
+    "
+  />
+)}
+
+      {/* Gradient border (p-[1px] wrapper) */}
+      <div
+        className={clsx(
+          " rounded-xl p-[1px] mb-50 drop-shadow-2xl transition-all duration-300",
+          isActive
+            ? "bg-[conic-gradient(from_180deg,#A76BF2,#498DAA,#C22B89,#A76BF2)] scale-[1.03]"
+            : "bg-[#25292F]"
+        )}
+      >
+        <div className="rounded-[0.75rem] bg-[#0b0d12] text-white p-6 h-[220px]">
+          <h3 className={clsx("mb-2 font-semibold", isActive ? "text-2xl" : "text-lg")}>
+            {title}
+          </h3>
+          <p className={clsx("mb-4", isActive ? "text-base" : "text-sm")}>{content}</p>
+          <div className={clsx("text-gray-400", isActive ? "flex items-center gap-3" : "text-sm")}>
+            {isActive && (
+              <div className="size-8 rounded-full bg-white/10 grid place-items-center text-xs">★</div>
+            )}
+            <div>
+              <div className="text-sm">{author}</div>
+              <div className="text-xs">{company}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
