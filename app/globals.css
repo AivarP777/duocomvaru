@@ -192,3 +192,11 @@ body {
   background: linear-gradient(90deg, #A76BF2, #498DAA, #C22B89);
   box-shadow: 0 0 18px rgba(164, 86, 232, 0.35);
 }
+
+.no-scrollbar {
+  -ms-overflow-style: none;     /* IE/Edge */
+  scrollbar-width: none;        /* Firefox */
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;                /* Chrome/Safari */
+}
