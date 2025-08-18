@@ -41,38 +41,40 @@ const ITEMS: Item[] = [
 ]
 
 export default function WhatWeDo() {
-  // Lehe progress-riba (paremal)
-  const { scrollYProgress } = useScroll()
+  // ⬇️ Progress ainult selle sektsiooni ulatuses
+  const sectionRef = useRef<HTMLElement | null>(null)
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start end', 'end start'], // 0 kui sektsioon siseneb, 1 kui väljub
+  })
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 20, mass: 0.2 })
 
   return (
-    <section className="relative w-screen bg-black text-white">
-      {/* Aurora / glow taust */}
+    <section ref={sectionRef} className="relative w-screen bg-black text-white">
+      {/* Aurora / glow taust (soovi korral jäta) */}
       <AuroraBackground />
 
-      {/* Parempoolne progress-riba */}
-      <div className="fixed right-4 top-0 z-50 h-screen w-[3px] bg-white/10 origin-top">
-        <motion.div style={{ scaleY: progress }} className="absolute left-0 top-0 h-full w-full bg-[#B89EFF]" />
+      {/* ✅ Progress-riba ainult selle komponendi sees */}
+      <div className="hidden lg:block pointer-events-none absolute inset-y-0 right-4 z-40">
+        <div className="sticky top-24 h-[60vh] w-[3px] bg-white/10">
+          <motion.div
+            style={{ scaleY: progress }}
+            className="origin-top absolute left-0 top-0 h-full w-full bg-[#B89EFF]"
+          />
+        </div>
       </div>
 
       <div className="grid lg:grid-cols-[464px_1fr] gap-10 lg:gap-16">
-        {/* LEFT: sticky SVG pane (placeholder) */}
+        {/* LEFT: sticky SVG pane */}
         <aside className="hidden lg:block sticky top-0 h-[100svh] w-[464px]">
           <div className="relative h-full flex items-center">
-            {/* hõljuv glow */}
-            <motion.div
-              className="pointer-events-none absolute -left-16 -top-24 h-72 w-72 rounded-full bg-pink-800/20 blur-3xl"
-              animate={{ x: [0, 20, -10, 0], y: [0, -10, 15, 0] }}
-              transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut' }}
-            />
-            {/* siia sinu SVG; panin placeholderi raami */}
-      
+           
           </div>
         </aside>
 
-        {/* RIGHT: sektsioonid (tekst vasakul, pilt paremal) */}
+        {/* RIGHT: sektsioonid */}
         <main className="px-6 lg:px-10">
-          {/* Esimese sektsiooni pealkiri */}
+          {/* Sektsioon 1 */}
           <section className="min-h-[100svh] snap-start flex items-center">
             <div className="grid w-full items-center gap-8 lg:gap-12 lg:grid-cols-2">
               <motion.div
@@ -98,7 +100,6 @@ export default function WhatWeDo() {
         </main>
       </div>
 
-      {/* Mobiili info (võid vabalt eemaldada) */}
       <div className="lg:hidden px-6 pt-6 pb-12 text-gray-300">
         <p className="text-xs/relaxed opacity-70">(Mobile scrolls naturally; snap is enabled on large screens.)</p>
       </div>
@@ -106,14 +107,10 @@ export default function WhatWeDo() {
   )
 }
 
-/* ----------------- Sub-komponendid ----------------- */
-
+/* --- ülejäänud abikomponendid jäävad samaks --- */
 function SectionRow({ item, index }: { item: Item; index: number }) {
   const ref = useRef<HTMLDivElement | null>(null)
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ['start 80%', 'end 20%'], // kui sektsiooni ülaosa jõuab 80% viewporti, alusta animatsioone
-  })
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 80%', 'end 20%'] })
   const yImg = useTransform(scrollYProgress, [0, 1], [30, -30])
   const rot = useTransform(scrollYProgress, [0, 1], [2, -2])
   const shineX = useTransform(scrollYProgress, [0, 1], ['-120%', '120%'])
@@ -121,7 +118,6 @@ function SectionRow({ item, index }: { item: Item; index: number }) {
   return (
     <section ref={ref} className="min-h-[100svh] snap-start flex items-center">
       <div className="grid w-full items-center gap-8 lg:gap-12 lg:grid-cols-2">
-        {/* Text */}
         <motion.div
           initial={{ opacity: 0, x: -30 }}
           whileInView={{ opacity: 1, x: 0 }}
@@ -133,27 +129,15 @@ function SectionRow({ item, index }: { item: Item; index: number }) {
           <p className="text-gray-300 leading-relaxed">{item.text}</p>
         </motion.div>
 
-        {/* Image with parallax + shine */}
         <motion.div
           style={{ y: yImg, rotate: rot }}
           className="group relative h-[220px] sm:h-[300px] lg:h-[360px] rounded-2xl overflow-hidden border border-white/10 bg-white/5 will-change-transform"
           whileHover={{ scale: 1.02, rotate: 0 }}
           transition={{ type: 'spring', stiffness: 120, damping: 20 }}
         >
-          <Image
-            src={item.img}
-            alt={item.alt}
-            fill
-            className="object-cover"
-            sizes="(min-width:1024px) 40vw, 92vw"
-            priority={index === 0}
-          />
-          {/* ülemine gradient varjund ja “shine” */}
+          <Image src={item.img} alt={item.alt} fill className="object-cover" sizes="(min-width:1024px) 40vw, 92vw" priority={index === 0} />
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />
-          <motion.div
-            style={{ x: shineX }}
-            className="pointer-events-none absolute -inset-y-4 -left-1/3 w-1/3 rotate-12 bg-white/10 blur-md"
-          />
+          <motion.div style={{ x: shineX }} className="pointer-events-none absolute -inset-y-4 -left-1/3 w-1/3 rotate-12 bg-white/10 blur-md" />
         </motion.div>
       </div>
     </section>
