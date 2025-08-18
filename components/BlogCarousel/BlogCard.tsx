@@ -16,7 +16,7 @@ export default function BlogCard({ post }: { post: BlogPost }) {
   return (
     <article
       className={clsx(
-        "group flex gap-4 rounded-2xl bg-[#0b0d12] p-3 mb-20",
+        "group flex gap-4 rounded-2xl bg-[#0b0d12] p-3 mb-50",
         "border border-white/5 shadow-[0_8px_40px_rgba(0,0,0,0.35)]",
         "transition-all duration-300 hover:border-white/10 hover:shadow-[0_12px_60px_rgba(167,107,242,0.12)]"
       )}

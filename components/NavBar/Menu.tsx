@@ -1,6 +1,6 @@
 'use client'
-import React, { useState } from 'react'
-import { Calculator } from 'lucide-react'
+import React, { useEffect, useRef, useState } from 'react'
+import { Calculator, Menu as MenuIcon, X, ChevronDown } from 'lucide-react'
 import Link from 'next/link'
 
 const menuItems = [
@@ -8,7 +8,7 @@ const menuItems = [
   {
     label: 'Services',
     dropdown: [
-      { label: 'Web Development', href: '/services/web' },
+      { label: 'Business web', href: '/websites' },
       { label: 'E-Commerce', href: '/services/ecommerce' },
       { label: 'MVP Launch', href: '/services/mvp' },
     ],
@@ -17,55 +17,155 @@ const menuItems = [
   { label: 'Blog', href: '/blog' },
 ]
 
-function Menu() {
-  const [servicesOpen, setServicesOpen] = useState(false)
+export default function Menu() {
+  const [desktopServicesOpen, setDesktopServicesOpen] = useState(false)
+  const [mobileOpen, setMobileOpen] = useState(false)
+  const [mobileServicesOpen, setMobileServicesOpen] = useState(false)
 
   return (
-    <nav className="flex items-center justify-between gap-6 text-sm text-white font-medium">
-      {menuItems.map((item, idx) => (
-        <div
-          key={idx}
-          className="relative"
-          onMouseEnter={() => item.dropdown && setServicesOpen(true)}
-          onMouseLeave={() => item.dropdown && setServicesOpen(false)}
-        >
-          {item.dropdown ? (
-            <>
-              <button className="px-3 py-2 hover:text-[#B89EFF] transition">
-                {item.label}
-              </button>
-              {servicesOpen && (
-                <div className="absolute top-full left-0 mt-2 w-48 bg-[#0b0b0b] border border-gray-800 rounded-md shadow-lg z-50">
-                  {item.dropdown.map((sub, i) => (
-                    <Link
-                      key={i}
-                      href={sub.href}
-                      className="block px-4 py-2 text-sm text-gray-200 hover:bg-[#1a1a1a] hover:text-white transition"
+    <div className="relative">
+      {/* Top bar */}
+      <div className="flex items-center justify-between gap-4">
+        {/* Desktop nav */}
+        <nav className="hidden md:flex items-center justify-between gap-6 text-sm text-white font-medium">
+          {menuItems.map((item, idx) => (
+            <div
+              key={idx}
+              className="relative"
+              onMouseEnter={() => item.dropdown && setDesktopServicesOpen(true)}
+              onMouseLeave={() => item.dropdown && setDesktopServicesOpen(false)}
+            >
+              {item.dropdown ? (
+                <>
+                  <button
+                    className="px-3 py-2 hover:text-[#B89EFF] transition inline-flex items-center gap-1"
+                    aria-haspopup="menu"
+                    aria-expanded={desktopServicesOpen}
+                  >
+                    {item.label}
+                    <ChevronDown size={14} className="opacity-70" />
+                  </button>
+                  {desktopServicesOpen && (
+                    <div
+                      role="menu"
+                      className="absolute top-full left-0 mt-2 w-52 bg-[#0b0b0b] border border-gray-800 rounded-md shadow-lg z-50 overflow-hidden"
                     >
-                      {sub.label}
-                    </Link>
-                  ))}
-                </div>
+                      {item.dropdown.map((sub, i) => (
+                        <Link
+                          key={i}
+                          href={sub.href}
+                          className="block px-4 py-2 text-sm text-gray-200 hover:bg-[#1a1a1a] hover:text-white transition"
+                        >
+                          {sub.label}
+                        </Link>
+                      ))}
+                    </div>
+                  )}
+                </>
+              ) : (
+                <Link href={item.href} className="px-3 py-2 hover:text-[#B89EFF] transition">
+                  <p className="font-normal">{item.label}</p>
+                </Link>
               )}
-            </>
-          ) : (
-            <Link href={item.href} className="px-3 py-2 hover:text-[#B89EFF] transition">
-              <p className='font-normal'>{item.label}</p>
-            </Link>
-          )}
-        </div>
-      ))}
+            </div>
+          ))}
 
-      {/* Price Calculator Button */}
-      <Link
-        href="/calculator"
-        className="ml-4 flex items-center gap-2 px-4 py-2 border border-[#B89EFF] text-[#B89EFF] rounded-[8px] hover:bg-[#B89EFF]/10 transition"
-      >
-        <Calculator size={16} />
-        <span className="text-sm">Price Calculator</span>
-      </Link>
-    </nav>
+          <Link
+            href="/calculator"
+            className="ml-2 flex items-center gap-2 px-4 py-2 border border-[#B89EFF] text-[#B89EFF] rounded-[8px] hover:bg-[#B89EFF]/10 transition"
+          >
+            <Calculator size={16} />
+            <span className="text-sm">Price Calculator</span>
+          </Link>
+        </nav>
+
+        {/* Mobile controls */}
+        <div className="md:hidden flex items-center">
+          <button
+            aria-label="Open menu"
+            aria-expanded={mobileOpen}
+            onClick={() => setMobileOpen((v) => !v)}
+            className="p-2 rounded-md border border-white/10 hover:bg-white/5"
+          >
+            {mobileOpen ? <X size={24} /> : <MenuIcon size={24} />}
+          </button>
+        </div>
+      </div>
+
+      {/* Fullscreen mobile menu */}
+      {mobileOpen && (
+        <div className="fixed inset-0 z-50 bg-[#0b0b0b] text-white flex flex-col p-6">
+          {/* Close btn */}
+          <div className="flex justify-end">
+            <button
+              aria-label="Close menu"
+              onClick={() => setMobileOpen(false)}
+              className="p-2 rounded-md border border-white/10 hover:bg-white/5"
+            >
+              <X size={24} />
+            </button>
+          </div>
+
+          {/* Links */}
+          <div className="flex flex-col gap-4 mt-10 text-lg">
+            {menuItems.map((item, idx) => {
+              if (!item.dropdown) {
+                return (
+                  <Link
+                    key={idx}
+                    href={item.href}
+                    onClick={() => setMobileOpen(false)}
+                    className="hover:text-[#B89EFF] transition"
+                  >
+                    {item.label}
+                  </Link>
+                )
+              }
+
+              return (
+                <div key={idx} className="flex flex-col">
+                  <button
+                    onClick={() => setMobileServicesOpen((v) => !v)}
+                    className="flex items-center justify-between hover:text-[#B89EFF] transition"
+                  >
+                    <span>{item.label}</span>
+                    <ChevronDown
+                      size={18}
+                      className={`transition-transform ${mobileServicesOpen ? 'rotate-180' : ''}`}
+                    />
+                  </button>
+                  {mobileServicesOpen && (
+                    <div className="flex flex-col mt-2 ml-4 gap-2 text-base text-gray-300">
+                      {item.dropdown.map((sub, i) => (
+                        <Link
+                          key={i}
+                          href={sub.href}
+                          onClick={() => setMobileOpen(false)}
+                          className="hover:text-white transition"
+                        >
+                          {sub.label}
+                        </Link>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )
+            })}
+
+            {/* Price Calculator CTA */}
+            <div className="mt-8">
+              <Link
+                href="/calculator"
+                onClick={() => setMobileOpen(false)}
+                className="w-full flex items-center justify-center gap-2 px-4 py-3 border border-[#B89EFF] text-[#B89EFF] rounded-[8px] hover:bg-[#B89EFF]/10 transition"
+              >
+                <Calculator size={18} />
+                <span className="text-base">Price Calculator</span>
+              </Link>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
   )
 }
-
-export default Menu

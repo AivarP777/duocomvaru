@@ -3,6 +3,7 @@ import { Orbitron } from "next/font/google";
 import { Inter } from "next/font/google"
 import "./globals.css";
 import NavBar from "@/components/NavBar/NavBar";
+import Footer from "@/components/footer/Footer";
 
 const orbitronSans = Orbitron({
   variable: "--font-orbitron-sans",
@@ -33,6 +34,8 @@ export default function RootLayout({
         <NavBar />
         {children}
       </body>
+
+      <Footer/>
     </html>
   );
 }
