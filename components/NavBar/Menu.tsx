@@ -171,7 +171,7 @@ export default function Menu() {
                   </button>
                   {mobileServicesOpen && (
                     <div className="flex flex-col mt-2 ml-4 gap-2 text-base text-gray-300">
-                      {item.dropdown.map((sub, i) => (
+                      {item.dropdown?.map((sub, i) => (
                         <Link
                           key={i}
                           href={sub.href}
