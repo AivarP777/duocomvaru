@@ -21,11 +21,11 @@ function LatestWork() {
       <div className="mx-auto flex max-w-7xl flex-col-reverse lg:flex-row items-center justify-between gap-16">
         {/* Tekstiplokk - 1/3 */}
         <div className="lg:w-1/3 w-full text-white">
-          <h3 className="text-xl text-white mb-4 text-center lg:text-left">
+          <h3 className="text-xl text-white mb-15 text-center lg:text-center">
             www.IntWeb.eu
           </h3>
 
-          <p className="text-gray-300 mb-6 text-sm md:text-base text-center lg:text-left">
+          <p className="text-gray-300 mb-15 w-[446px]  h-auto text-sm md:text-base text-center lg:text-center">
             We redesigned and developed a brand-new website for Imuripoisid,
             focusing on clarity, trust, and usability. The result is a clean,
             modern site that makes their services easy to understand and even
@@ -33,7 +33,7 @@ function LatestWork() {
             goals.
           </p>
 
-          <div className="flex justify-center lg:justify-start">
+          <div className="flex justify-center lg:justify-center">
             <Link
               href="/portfolio"
               className="border border-[#887AB4] text-sm px-5 py-2 rounded-full hover:bg-[#887AB4] hover:text-black transition-colors duration-300"

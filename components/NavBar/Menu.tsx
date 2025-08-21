@@ -1,5 +1,5 @@
 'use client'
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useRef, useState } from 'react'
 import { Calculator, Menu as MenuIcon, X, ChevronDown } from 'lucide-react'
 import Link from 'next/link'
 
@@ -22,53 +22,90 @@ export default function Menu() {
   const [mobileOpen, setMobileOpen] = useState(false)
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false)
 
+  // --- Lihtne "hover intent": viivitus + hover-buffer ---
+  const closeTimerRef = useRef<number | null>(null)
+  const openNow = () => {
+    if (closeTimerRef.current) {
+      window.clearTimeout(closeTimerRef.current)
+      closeTimerRef.current = null
+    }
+    setDesktopServicesOpen(true)
+  }
+  const scheduleClose = (delay = 220) => {
+    if (closeTimerRef.current) window.clearTimeout(closeTimerRef.current)
+    closeTimerRef.current = window.setTimeout(() => {
+      setDesktopServicesOpen(false)
+      closeTimerRef.current = null
+    }, delay)
+  }
+
   return (
     <div className="relative">
       {/* Top bar */}
       <div className="flex items-center justify-between gap-4">
         {/* Desktop nav */}
         <nav className="hidden md:flex items-center justify-between gap-6 text-sm text-white font-medium">
-          {menuItems.map((item, idx) => (
-            <div
-              key={idx}
-              className="relative"
-              onMouseEnter={() => item.dropdown && setDesktopServicesOpen(true)}
-              onMouseLeave={() => item.dropdown && setDesktopServicesOpen(false)}
-            >
-              {item.dropdown ? (
-                <>
-                  <button
-                    className="px-3 py-2 hover:text-[#B89EFF] transition inline-flex items-center gap-1"
-                    aria-haspopup="menu"
-                    aria-expanded={desktopServicesOpen}
+          {menuItems.map((item, idx) => {
+            if (!('dropdown' in item)) {
+              return (
+                <div key={idx} className="relative">
+                  <Link href={item.href} className="px-3 py-2 hover:text-[#B89EFF] transition">
+                    <p className="font-normal">{item.label}</p>
+                  </Link>
+                </div>
+              )
+            }
+
+            return (
+              <div
+                key={idx}
+                className="relative"
+                // NB: kasutame pointer- sündmusi; lihtsalt hoia või lahku
+                onPointerEnter={openNow}
+                onPointerLeave={() => scheduleClose(220)}
+              >
+                <button
+                  className="px-3 py-2 hover:text-[#B89EFF] transition inline-flex items-center gap-1"
+                  aria-haspopup="menu"
+                  aria-expanded={desktopServicesOpen}
+                >
+                  {item.label}
+                  <ChevronDown size={14} className="opacity-70" />
+                </button>
+
+                {/* Hover-buffer: katab mt-2 tühimiku, et mouseleave ei laksaks kohe */}
+                {desktopServicesOpen && (
+                  <div
+                    // sama lai kui dropdown; h=8px (mt-2)
+                    className="absolute left-0 top-full w-52 h-2"
+                    onPointerEnter={openNow}
+                    onPointerLeave={() => scheduleClose(220)}
+                    aria-hidden
+                  />
+                )}
+
+                {desktopServicesOpen && (
+                  <div
+                    role="menu"
+                    // mt-2 jääb alles (ruum + varju jaoks); buffer katab selle augu
+                    className="absolute top-full left-0 mt-2 w-52 bg-[#0b0b0b] border border-gray-800 rounded-md shadow-lg z-50 overflow-hidden"
+                    onPointerEnter={openNow}
+                    onPointerLeave={() => scheduleClose(180)}
                   >
-                    {item.label}
-                    <ChevronDown size={14} className="opacity-70" />
-                  </button>
-                  {desktopServicesOpen && (
-                    <div
-                      role="menu"
-                      className="absolute top-full left-0 mt-2 w-52 bg-[#0b0b0b] border border-gray-800 rounded-md shadow-lg z-50 overflow-hidden"
-                    >
-                      {item.dropdown.map((sub, i) => (
-                        <Link
-                          key={i}
-                          href={sub.href}
-                          className="block px-4 py-2 text-sm text-gray-200 hover:bg-[#1a1a1a] hover:text-white transition"
-                        >
-                          {sub.label}
-                        </Link>
-                      ))}
-                    </div>
-                  )}
-                </>
-              ) : (
-                <Link href={item.href} className="px-3 py-2 hover:text-[#B89EFF] transition">
-                  <p className="font-normal">{item.label}</p>
-                </Link>
-              )}
-            </div>
-          ))}
+                    {item.dropdown?.map((sub, i) => (
+                      <Link
+                        key={i}
+                        href={sub.href}
+                        className="block px-4 py-2 text-sm text-gray-200 hover:bg-[#1a1a1a] hover:text-white transition"
+                      >
+                        {sub.label}
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )
+          })}
 
           <Link
             href="/calculator"
@@ -95,7 +132,6 @@ export default function Menu() {
       {/* Fullscreen mobile menu */}
       {mobileOpen && (
         <div className="fixed inset-0 z-50 bg-[#0b0b0b] text-white flex flex-col p-6">
-          {/* Close btn */}
           <div className="flex justify-end">
             <button
               aria-label="Close menu"
@@ -106,10 +142,9 @@ export default function Menu() {
             </button>
           </div>
 
-          {/* Links */}
           <div className="flex flex-col gap-4 mt-10 text-lg">
             {menuItems.map((item, idx) => {
-              if (!item.dropdown) {
+              if (!('dropdown' in item)) {
                 return (
                   <Link
                     key={idx}
@@ -152,7 +187,6 @@ export default function Menu() {
               )
             })}
 
-            {/* Price Calculator CTA */}
             <div className="mt-8">
               <Link
                 href="/calculator"
