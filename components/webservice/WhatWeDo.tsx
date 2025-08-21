@@ -11,7 +11,7 @@ const ITEMS: Item[] = [
     title: 'Landing pages & homepages',
     text:
       'We design and ship fast, brand-accurate landing pages with clear conversion goals. Pixel-perfect, accessible, and SEO-ready. Need extras—price calculators, lead forms, multilingual support, or integrations? We’ll wire them in.',
-    img: '/placeholders/landing.jpg',
+    img: '/placeholders/landing.png',
     alt: 'Landing page design preview',
   },
   {

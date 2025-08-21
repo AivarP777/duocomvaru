@@ -9,7 +9,7 @@ export default function Footer() {
     <footer className="relative w-full text-white overflow-hidden">
       {/* Background */}
     <div className="absolute inset-0 -z-10 bg-gradient-to-b from-black via-black to-purple-900">
-  <Squares speed={0.5} borderColor="#656565ff" />
+  <Squares direction="diagonal" speed={0.5} borderColor="#656565ff" />
 </div>
 
 
