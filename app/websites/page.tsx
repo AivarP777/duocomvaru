@@ -2,6 +2,8 @@
 import Image from "next/image";
 import { motion } from 'framer-motion'
 import WhatWeDo from "@/components/webservice/WhatWeDo";
+import FeatureShowcase from '@/components/sections/FeatureShowcase';
+import FaqSection from '@/components/sections/FaqSection';
 
 const FadeIn: React.FC<React.PropsWithChildren<{delay?: number}>> = ({ children, delay = 0 }) => (
   <motion.div
@@ -188,6 +190,53 @@ export default function Page() {
     </section>
     <WhatWeDo />
 
+ <FeatureShowcase
+        title="Features"
+        main={{
+          heading: 'SEO optimeerimine',
+          description:
+            'Teeme lehe Google’ile leitavaks ja kiireks mis toob omakorda palju kliente jadajada',
+          imageSrc: '/backgrounds/graph1.jpg',       // pane fail public/backgrounds/graph1.png
+          imageAlt: 'Analytics graph',
+          gradientFrom: '#841D5D',
+          gradientTo: '#654391',
+        }}
+        items={[
+          {
+            title: 'PWA function',
+            description:
+              'Lisame võimaluse salvestada leht äpina ja töötada offline',
+          },
+          {
+            title: 'Rätseplahendus',
+            description:
+              'Ise tehtud algusest lehed mis ei ole kasutatud valmis mallidel jne',
+          },
+          {
+            title: 'Statistika ja jälgimine',
+            description:
+              'Integreerime Google Analyticsi või Matomo',
+          },
+        ]}
+        theme={{
+          borderColor: '#2B2A2A',
+          titleColor: '#FEFEFE',
+          bodyColor: '#CDCDDD',
+        }}
+      />
+      
+<FaqSection
+  title="Got any questions? We have answers"
+  subtitle="Everithing u need to know about web design and etc"
+  items={[
+    { q: 'Which payment option is best for me?' },
+    { q: 'Do I own the website with the monthly plan?' },
+    { q: 'What’s included in the monthly plan?' },
+    { q: 'Can I switch plans later?' },
+    { q: 'What happens if I cancel the monthly plan?' },
+  ]}
+/>
     </div>
+    
   );
 }

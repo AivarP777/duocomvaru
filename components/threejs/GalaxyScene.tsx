@@ -126,7 +126,12 @@ function RotatingGalaxy() {
 export default function GalaxyScene() {
   return (
     <div style={{ width: '100vw', height: '100vh', background: 'none' }}>
-      <Canvas camera={{ position: [0, 5, 25], fov: 60 }}>
+      <Canvas camera={{ position: [0, 5, 25], fov: 60 }}
+  gl={{ alpha: true }}
+  style={{
+    background: 'transparent',
+  }}
+>
         <ambientLight intensity={0.2} />
         <pointLight position={[0, 0, 0]} intensity={3} color="#ffae33" />
         <RotatingGalaxy />

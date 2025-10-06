@@ -18,11 +18,11 @@ export default function CarouselCard({ title, content, author, company, isActive
     aria-hidden
     className="
       pointer-events-none absolute
-      top-full left-1/2 -translate-x-1/2 -translate-y-[70%] 
-      w-[160%] h-[40%]
+      top-full left-1/2 -translate-x-1/2 -translate-y-[50%] 
+      w-[110%] h-[70%]
       rounded-full
-      bg-[linear-gradient(to_bottom,#A76BF2_0%,#498DAA_40%,#C22B89_70%,transparent_100%)]
-      opacity-40 blur-3xl
+      bg-[linear-gradient(to_bottom,#A76BF2_50%,#498DAA_50%,#C22B89_70%,transparent_100%)]
+      opacity-30 blur-3xl
       -z-10
     "
   />
@@ -31,7 +31,7 @@ export default function CarouselCard({ title, content, author, company, isActive
       {/* Gradient border (p-[1px] wrapper) */}
       <div
         className={clsx(
-          " rounded-xl p-[1px] mb-50 drop-shadow-2xl transition-all duration-300",
+          " rounded-xl p-[2px] mb-50 drop-shadow-2xl transition-all duration-300",
           isActive
             ? "bg-[conic-gradient(from_180deg,#A76BF2,#498DAA,#C22B89,#A76BF2)] scale-[1.03]"
             : "bg-[#25292F]"

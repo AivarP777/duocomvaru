@@ -19,7 +19,7 @@ const ITEMS: Item[] = [
     title: 'Dynamic booking systems',
     text:
       'Booking engines for HoReCa, rentals, healthcare, education, and more. Real-time availability, calendar sync (Google/Outlook), payments (Stripe, Montonio), reminders, deposits, capacity rules, and admin dashboards. API-first, so it connects cleanly to your existing tools.',
-    img: '/placeholders/booking.jpg',
+    img: '/placeholders/kalender.png',
     alt: 'Booking system preview',
   },
   {
@@ -27,7 +27,7 @@ const ITEMS: Item[] = [
     title: 'Web portals',
     text:
       'Client portals, intranets, and partner dashboards with role-based access, workflows, file exchange, messaging, and analytics. Built on Next.js with a headless CMS (Sanity or Payload) or a custom backend—secure, fast, and scalable.',
-    img: '/placeholders/portal.jpg',
+    img: '/placeholders/sise.png',
     alt: 'Portal UI preview',
   },
   {
@@ -35,7 +35,7 @@ const ITEMS: Item[] = [
     title: 'SEO & performance',
     text:
       'Technical SEO by default: Core Web Vitals, SSR/SSG/ISR, structured data (schema.org), sitemaps, redirects, and clean IA. We support content planning and on-page basics to help you rank—and convert.',
-    img: '/placeholders/seo.jpg',
+    img: '/placeholders/graph.png',
     alt: 'SEO metrics preview',
   },
 ]
@@ -50,7 +50,7 @@ export default function WhatWeDo() {
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 20, mass: 0.2 })
 
   return (
-    <section ref={sectionRef} className="relative w-screen bg-black text-white">
+    <section ref={sectionRef} className="relative w-full ">
       {/* Aurora / glow taust (soovi korral jäta) */}
       <AuroraBackground />
 
@@ -64,7 +64,7 @@ export default function WhatWeDo() {
         </div>
       </div>
 
-      <div className="grid lg:grid-cols-[464px_1fr] gap-10 lg:gap-16">
+      <div className="mx-auto max-w-[1800px] px-0 lg:px-35 grid lg:grid-cols-[24px_1fr] gap-0 lg:gap-0">
         {/* LEFT: sticky SVG pane */}
         <aside className="hidden lg:block sticky top-0 h-[100svh] w-[464px]">
           <div className="relative h-full flex items-center">

@@ -1,10 +1,10 @@
+// components/WhyUs.tsx
 import Image from 'next/image'
 import React from 'react'
 
-
-function WhyUs() {
+export default function WhyUs() {
   return (
-    <section className="flex flex-col items-center justify-start bg-black text-white px-6 py-24 mt-20">
+    <section className="flex flex-col items-center justify-start bg-black text-white px-6 py-20 mt-0">
       {/* Pealkiri */}
       <div className="mb-16 text-center">
         <h2 className="text-5xl tracking-wider bg-gradient-to-r from-[#717186] via-[#FEFEFE] to-[#887AB4] bg-clip-text text-transparent">
@@ -12,83 +12,100 @@ function WhyUs() {
         </h2>
       </div>
 
-      {/* Esimene kastipaar: suur vasak, väike parem */}
-      <div className="flex flex-col lg:flex-row gap-5 max-w-7xl w-full mb-10">
-        {/* Vasak - 2/3 */}
-        <div className="w-[728px] h-[390px] bg-gradient-to-r from-black to-stone-900 rounded-2xl border border-zinc-800">
-          <div className="items-center justify-center flex px-2 py-2">
-            <Image
-              src="/backgrounds/whyus.png"
-              alt="Why Us Background"
-              width={690}
-              height={191.5}
-              className="mb-5"
-            />
-          </div>
-          <h3 className="text-2xl font-semibold mb-4 px-5">Results-Driven Development</h3>
-          <p className="text-gray-300 px-5 mb-5">
-            We focus on building scalable and maintainable solutions that serve your business goals.
-            Whether it’s a modern website, SaaS platform or MVP — you get clean code, fast delivery, and clarity from day one.
-          </p>
+      {/* Kogu plokk: vertikaalne vahe = horisontaalne vahe (gap-5) */}
+      <div className="flex w-full max-w-7xl flex-col gap-5">
+        {/* Rida 1: Vasak suur, parem väike */}
+        <div className="flex flex-col lg:flex-row gap-5 w-full">
+          {/* Suur kaart */}
+          <article className="lg:w-[728px] lg:h-[310px] w-full rounded-[14px] border border-zinc-800 bg-gradient-to-r from-black to-stone-900">
+            <div className="h-full w-full p-5">
+              {/* Pilt – ülemine serv sama kaugus kui külgedel tänu p-5 */}
+              <div className="relative w-full h-[192px] overflow-hidden rounded-md mb-4">
+                <Image
+                  src="/backgrounds/whyus.png"
+                  alt="Why Us Background"
+                  fill
+                  className="object-cover"
+                  priority
+                />
+              </div>
+
+              <h3 className="text-[16px] leading-[26px] font-medium text-[#F0F0F0]">
+                We also build internal tools
+              </h3>
+              <p className="mt-3 text-[14px] leading-5 text-[#9797A1]">
+                Need more than a public site? We create custom intranets to streamline teamwork and organize company processes.
+              </p>
+            </div>
+          </article>
+
+          {/* Väike kaart */}
+          <article className="lg:w-[515px] lg:h-[310px] w-full rounded-[14px] border border-zinc-800 bg-gradient-to-r from-black to-stone-900">
+            <div className="h-full w-full p-5">
+              <div className="relative w-full h-[192px] overflow-hidden rounded-md mb-4">
+                <Image
+                  src="/backgrounds/nextjs.png"
+                  alt="Next.js Highlight"
+                  fill
+                  className="object-cover"
+                />
+              </div>
+
+              <h3 className="text-[16px] leading-[26px] font-medium text-[#F0F0F0]">
+                No WordPress. Just Next.js
+              </h3>
+              <p className="mt-3 text-[14px] leading-5 text-[#9797A1]">
+                We build with Next.js, not outdated templates or plugins. Fast, secure, and fully custom — built to last.
+              </p>
+            </div>
+          </article>
         </div>
 
-        {/* Parem - 1/3 */}
-        <div className="w-[515px] h-[390px] bg-gradient-to-r from-stone-900 to-black rounded-2xl border border-zinc-800">
-          <div className="items-center justify-center flex py-2">
-            <Image
-              src="/backgrounds/nextjs.png"
-              alt="Why Us Background"
-              width={476}
-              height={191.5}
-              className="mb-5 rounded-md"
-            />
-          </div>
-          <h3 className="text-2xl font-semibold mb-4 px-5">Crafted with Next.js</h3>
-          <p className="text-gray-300 px-5 mb-5">
-            We harness the full power of Next.js to deliver blazing fast sites with clean SSR/CSR, optimized for performance and SEO.
-          </p>
-        </div>
-      </div>
+        {/* Rida 2: Vasak väike, parem suur */}
+        <div className="flex flex-col lg:flex-row gap-5 w-full">
+          {/* Väike kaart */}
+          <article className="lg:w-[515px] lg:h-[310px] w-full rounded-[14px] border border-zinc-800 bg-gradient-to-r from-black to-stone-900">
+            <div className="h-full w-full p-5">
+              <div className="relative w-full h-[192px] overflow-hidden rounded-md mb-4">
+                <Image
+                  src="/backgrounds/design31.jpg"
+                  alt="Design-first"
+                  fill
+                  className="object-cover"
+                />
+              </div>
 
-      {/* Teine kastipaar: väike vasakul, suur paremal */}
-      <div className="flex flex-col lg:flex-row gap-5 max-w-7xl w-full">
-        {/* Vasak - 1/3 */}
-        <div className="w-[515px] h-[390px] bg-gradient-to-r from-stone-900 to-black rounded-2xl border border-zinc-800">
-          <div className="items-center justify-center flex py-2">
-            <Image
-              src="/backgrounds/nextjs.png"
-              alt="Next.js Highlight"
-              width={476}
-              height={191.5}
-              className="mb-5 rounded-md"
-            />
-          </div>
-          <h3 className="text-2xl font-semibold mb-4 px-5">Modern Tech Stack</h3>
-          <p className="text-gray-300 px-5 mb-5">
-            We use modern frameworks like Next.js and Tailwind to give you maintainable, scalable, and good-looking apps out of the box.
-          </p>
-        </div>
+              <h3 className="text-[16px] leading-[26px] font-medium text-[#F0F0F0]">
+                Design-first. Always.
+              </h3>
+              <p className="mt-3 text-[14px] leading-5 text-[#9797A1]">
+                We don’t just make it work — we make it look great. Every pixel is crafted to match your brand and convert visitors.
+              </p>
+            </div>
+          </article>
 
-        {/* Parem - 2/3 */}
-        <div className="w-[728px] h-[390px] bg-gradient-to-r from-black to-stone-900 rounded-2xl border border-zinc-800">
-          <div className="items-center justify-center flex px-2 py-2">
-            <Image
-              src="/backgrounds/whyus.png"
-              alt="Custom Dev"
-              width={690}
-              height={191.5}
-              className="mb-5"
-            />
-          </div>
-          <h3 className="text-2xl font-semibold mb-4 px-5">Tailored Solutions</h3>
-          <p className="text-gray-300 px-5 mb-5">
-            We dont use templates. Every solution is tailor-made for your business — designed to fit, scale, and stand out in the market.
-          </p>
+          {/* Suur kaart */}
+          <article className="lg:w-[728px] lg:h-[310px] w-full rounded-[14px] border border-zinc-800 bg-gradient-to-r from-black to-stone-900">
+            <div className="h-full w-full p-5">
+              <div className="relative w-full h-[192px] overflow-hidden rounded-md mb-4">
+                <Image
+                  src="/backgrounds/design4.jpg"
+                  alt="Tailored Solutions"
+                  fill
+                  className="object-cover"
+                />
+              </div>
+
+              <h3 className="text-[16px] leading-[26px] font-medium text-[#F0F0F0]">
+                Clear Communication & Support
+              </h3>
+              <p className="mt-3 text-[14px] leading-5 text-[#9797A1]">
+                We keep it simple and transparent — fast responses, clear roadmaps, and a partner who cares about outcomes.
+              </p>
+            </div>
+          </article>
         </div>
-        
       </div>
     </section>
   )
 }
-
-export default WhyUs
