@@ -1,0 +1,156 @@
+'use client';
+
+import React from 'react';
+import Link from 'next/link';
+import Image from 'next/image';
+
+type TabKey = 'duocom' | 'developer' | 'uiux';
+
+const TABS: { key: TabKey; label: string }[] = [
+  { key: 'duocom', label: 'Duocom' },
+  { key: 'developer', label: 'Developer' },
+  { key: 'uiux', label: 'UI/UX Designer' },
+];
+
+const CONTENT: Record<
+  TabKey,
+  { name: string; role: string; text: string; image?: string; portfolio?: string }
+> = {
+  duocom: {
+    name: 'DuoCom',
+    role: 'Software Company',
+    text:
+      'We redesigned and developed a brand-new website for Imuripoisid, focusing on clarity, trust, and usability. ' +
+      'We care about clean flows, measurable outcomes and maintainability.',
+    portfolio: '/portfolio',
+    image: '/backgrounds/duocomabout.png',
+  },
+  developer: {
+    name: 'Erik Ernits',
+    role: 'Full Stack',
+    text:
+      'I turn product ideas into reliable, fast web apps. Strong focus on DX, performance budgets and thoughtful abstractions. ' +
+      'Typescript, React/Next, testing-first mindset.',
+    portfolio: '/portfolio',
+    image: '/backgrounds/developerabout.jpg',
+  },
+  uiux: {
+    name: 'Aivar Ploom',
+    role: 'UI/UX Designer',
+    text:
+      'From wireframes to polished UI: research, information architecture, and high-fidelity components that convert. ' +
+      'I optimise for readability, hierarchy and micro-interactions.',
+    portfolio: '/portfolio',
+    image: '/backgrounds/designerabout.jpg',
+  },
+};
+
+export default function About() {
+  const [active, setActive] = React.useState<TabKey>('duocom');
+  const data = CONTENT[active];
+
+  return (
+    <section className="py-12 md:py-10">
+      <div className="mx-auto w-full max-w-[1200px] px-5 md:px-8">
+        {/* Pealkiri – gradient tekst */}
+        <h1
+          className="text-center text-4xl md:text-5xl font-medium leading-tight tracking-wide
+                     bg-[linear-gradient(90.73deg,#717186_26.17%,#FEFEFE_47.92%,#887AB4_73.68%)]
+                     bg-clip-text text-transparent select-none"
+        >
+          About Us
+        </h1>
+
+        {/* Tabs + jooned (000000 → 616161 → 000000) */}
+        <div className="mt-6 md:mt-8">
+          <div className="h-px w-full bg-gradient-to-r from-black via-[#616161] to-black" />
+          <div className="flex items-center justify-center gap-8 md:gap-12 py-3">
+            {TABS.map((t) => {
+              const isActive = t.key === active;
+              return (
+                <button
+                  key={t.key}
+                  onClick={() => setActive(t.key)}
+                  className={[
+                    'text-sm md:text-base font-medium transition-colors',
+                    isActive ? 'text-[#A76BF2]' : 'text-white',
+                  ].join(' ')}
+                >
+                  {t.label}
+                </button>
+              );
+            })}
+          </div>
+          <div className="h-px w-full bg-gradient-to-r from-black via-[#616161] to-black" />
+        </div>
+
+        {/* Sisu – 2 veergu; parem veerg joondub vertikaalselt pildi keskele */}
+        <div className="mt-20 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-start lg:items-center">
+          {/* Vasak: pildiraam (crop + focus) */}
+          <div className="w-full max-w-[420px] justify-self-center lg:justify-self-start">
+            <div className="rounded-2xl border border-white/15 bg-white/[0.04] backdrop-blur-xl shadow-[0_10px_30px_rgba(0,0,0,0.35)]">
+              <div className="relative h-[520px] rounded-2xl overflow-hidden">
+                {data.image ? (
+                  <Image
+  src={data.image}
+  alt={data.name}
+  fill
+  priority
+ className={`rounded-2xl object-cover transition-transform duration-500 will-change-transform
+  ${active === 'developer'
+    ? 'scale-[1.25] object-[20%_50%]'
+    : active === 'duocom'
+    ? 'scale-[1.10] object-[50%_40%]'   // ← DUOCOM eraldi suurus/fookus
+    : 'scale-100 object-[50%_90%]'
+  }`}
+
+/>
+
+                ) : (
+                  <div className="absolute inset-0 grid place-items-center text-white/40 text-sm">
+                    Image placeholder
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+
+          {/* Parem: nimi, alanimi, tekst, nupud */}
+          <div className="lg:pl-4 lg:self-center">
+            <h2 className="text-3xl md:text-4xl font-medium text-white">{data.name}</h2>
+            <p className="mt-1 text-sm md:text-[13px] font-medium text-[#A4A4A4]">{data.role}</p>
+
+            <p className="mt-6 text-base md:text-lg leading-7 text-[#A4A4A4] max-w-[640px]">
+              {data.text}
+            </p>
+
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              {/* Lets Talk — õõnes, gradient-stroke: C22B89 → 498DAA → A76BF2 */}
+              <Link
+                href="/contact"
+                className="relative flex items-center justify-center w-[150px] h-[50px] rounded-full p-[1.5px]
+                           bg-[linear-gradient(90deg,#C22B89_0%,#498DAA_50%,#A76BF2_100%)]
+                           hover:opacity-90 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A76BF2]/40"
+                aria-label="Go to contact page"
+              >
+                <span className="w-full h-full rounded-full bg-black text-white font-medium flex items-center justify-center">
+                  Lets Talk
+                </span>
+              </Link>
+
+              {/* Portfolio — valge outline */}
+              <Link
+                href={data.portfolio ?? '#'}
+                className="inline-flex items-center justify-center w-[150px] h-[50px] px-6 rounded-[40px]
+                           border border-white text-white hover:bg-white/10 transition
+                           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
+              >
+                Portfolio
+              </Link>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

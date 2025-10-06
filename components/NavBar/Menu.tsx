@@ -1,4 +1,5 @@
 'use client'
+
 import React, { useRef, useState } from 'react'
 import { Calculator, Menu as MenuIcon, X, ChevronDown } from 'lucide-react'
 import Link from 'next/link'
@@ -22,7 +23,7 @@ export default function Menu() {
   const [mobileOpen, setMobileOpen] = useState(false)
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false)
 
-  // --- Lihtne "hover intent": viivitus + hover-buffer ---
+  // Hover-intent dropdownile
   const closeTimerRef = useRef<number | null>(null)
   const openNow = () => {
     if (closeTimerRef.current) {
@@ -40,11 +41,11 @@ export default function Menu() {
   }
 
   return (
-    <div className="relative">
-      {/* Top bar */}
-      <div className="flex items-center justify-between gap-4">
-        {/* Desktop nav */}
-        <nav className="hidden md:flex items-center justify-between gap-6 text-sm text-white font-medium">
+    <div className="relative w-full">
+      {/* Top bar: keskjoondatud desktop menüü */}
+      <div className="flex items-center justify-center gap-4">
+        {/* Desktop nav – ainult keskmine grupp */}
+        <nav className="hidden md:flex items-center justify-center gap-6 text-sm text-white font-medium">
           {menuItems.map((item, idx) => {
             if (!('dropdown' in item)) {
               return (
@@ -60,7 +61,6 @@ export default function Menu() {
               <div
                 key={idx}
                 className="relative"
-                // NB: kasutame pointer- sündmusi; lihtsalt hoia või lahku
                 onPointerEnter={openNow}
                 onPointerLeave={() => scheduleClose(220)}
               >
@@ -73,10 +73,9 @@ export default function Menu() {
                   <ChevronDown size={14} className="opacity-70" />
                 </button>
 
-                {/* Hover-buffer: katab mt-2 tühimiku, et mouseleave ei laksaks kohe */}
+                {/* buffer riba */}
                 {desktopServicesOpen && (
                   <div
-                    // sama lai kui dropdown; h=8px (mt-2)
                     className="absolute left-0 top-full w-52 h-2"
                     onPointerEnter={openNow}
                     onPointerLeave={() => scheduleClose(220)}
@@ -87,7 +86,6 @@ export default function Menu() {
                 {desktopServicesOpen && (
                   <div
                     role="menu"
-                    // mt-2 jääb alles (ruum + varju jaoks); buffer katab selle augu
                     className="absolute top-full left-0 mt-2 w-52 bg-[#0b0b0b] border border-gray-800 rounded-md shadow-lg z-50 overflow-hidden"
                     onPointerEnter={openNow}
                     onPointerLeave={() => scheduleClose(180)}
@@ -107,9 +105,10 @@ export default function Menu() {
             )
           })}
 
+          {/* Price Calculator – jääb keskgruppi */}
           <Link
             href="/calculator"
-            className="ml-2 flex items-center gap-2 px-4 py-2 border border-[#B89EFF] text-[#B89EFF] rounded-[8px] hover:bg-[#B89EFF]/10 transition"
+            className="flex items-center gap-2 px-4 py-2 border border-[#B89EFF] text-[#B89EFF] rounded-[8px] hover:bg-[#B89EFF]/10 transition"
           >
             <Calculator size={16} />
             <span className="text-sm">Price Calculator</span>
@@ -187,11 +186,20 @@ export default function Menu() {
               )
             })}
 
-            <div className="mt-8">
+            {/* Mobiilis CTA jääb menüüsse */}
+            <div className="mt-8 space-y-3">
+              <Link
+                href="/contact"
+                onClick={() => setMobileOpen(false)}
+                className="w-full inline-flex items-center justify-center px-5 py-3 rounded-full bg-white text-[#0B0A10] font-medium shadow hover:bg-white/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B89EFF] transition"
+              >
+                Let’s Talk
+              </Link>
+
               <Link
                 href="/calculator"
                 onClick={() => setMobileOpen(false)}
-                className="w-full flex items-center justify-center gap-2 px-4 py-3 border border-[#B89EFF] text-[#B89EFF] rounded-[8px] hover:bg-[#B89EFF]/10 transition"
+                className="w-full flex items-center justify-center gap-2 px-4 py-3 border border-[#B89EFF] text-[#B89EFF] rounded-[10px] hover:bg-[#B89EFF]/10 transition"
               >
                 <Calculator size={18} />
                 <span className="text-base">Price Calculator</span>
