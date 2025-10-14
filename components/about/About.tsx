@@ -9,7 +9,7 @@ type TabKey = 'duocom' | 'developer' | 'uiux';
 const TABS: { key: TabKey; label: string }[] = [
   { key: 'duocom', label: 'Duocom' },
   { key: 'developer', label: 'Developer' },
-  { key: 'uiux', label: 'UI/UX Designer' },
+  { key: 'uiux', label: 'Designer' },
 ];
 
 const CONTENT: Record<
@@ -22,7 +22,7 @@ const CONTENT: Record<
     text:
       'We redesigned and developed a brand-new website for Imuripoisid, focusing on clarity, trust, and usability. ' +
       'We care about clean flows, measurable outcomes and maintainability.',
-    portfolio: '/portfolio',
+    portfolio: '/clients',
     image: '/backgrounds/duocomabout.png',
   },
   developer: {
@@ -31,16 +31,16 @@ const CONTENT: Record<
     text:
       'I turn product ideas into reliable, fast web apps. Strong focus on DX, performance budgets and thoughtful abstractions. ' +
       'Typescript, React/Next, testing-first mindset.',
-    portfolio: '/portfolio',
+    portfolio: '/clients',
     image: '/backgrounds/developerabout.jpg',
   },
   uiux: {
     name: 'Aivar Ploom',
-    role: 'UI/UX Designer',
+    role: 'UI/UX & Frontend Designer',
     text:
       'From wireframes to polished UI: research, information architecture, and high-fidelity components that convert. ' +
       'I optimise for readability, hierarchy and micro-interactions.',
-    portfolio: '/portfolio',
+    portfolio: '/clients',
     image: '/backgrounds/designerabout.jpg',
   },
 };

@@ -11,7 +11,7 @@ export default function AboutPage() {
           backgroundColor: "#000",
       }}
     >
-      <div className="bg-black/40 min-h-screen">
+      <div className="bg-black/57 min-h-screen">
         <About />
 
         {/* Study Cases blokk */}

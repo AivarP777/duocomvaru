@@ -40,11 +40,37 @@ export default function PortfolioPage() {
           />
 
           {/* --- Portfolio kaardid (demo) --- */}
-          <div className="mt-10 space-y-8 py-100">
+          <div className="mt-10 space-y-8 pt-[400px] pb-10">
+            <PortfolioTriple
+              title="Sixapples"
+              siteLabel="www.sixapples.ee"
+              siteHref="https://sixapples.ee"
+              readMoreHref="/clients/intweb"
+              images={[
+                { src: '/backgrounds/sixmockup.jpg' }, // vasak suur
+                { src: '/backgrounds/sixmockup2.jpg' }, // parem-ülemine
+                { src: '/backgrounds/sixmockup3.png' }, // parem-alumine
+              ]}
+            />
+          </div>
+          <div className="mt-10 space-y-8 py-10">
             <PortfolioTriple
               title="Leigri Puukoda"
               siteLabel="www.leigri.ee"
               siteHref="https://leigri.ee"
+              readMoreHref="/clients/intweb"
+              images={[
+                { src: '/backgrounds/leigrimockup6.jpg' }, // vasak suur
+                { src: '/backgrounds/leigrimockup5.jpg' }, // parem-ülemine
+                { src: '/backgrounds/leigrimockup7.png' }, // parem-alumine
+              ]}
+            />
+          </div>
+          <div className="mt-10 space-y-8 py-10">
+            <PortfolioTriple
+              title="Puidubutiik"
+              siteLabel="www.puidubutiik.ee"
+              siteHref="https://puidubutiik.ee"
               readMoreHref="/clients/intweb"
               images={[
                 { src: '/backgrounds/portfoliobg.jpg' }, // vasak suur

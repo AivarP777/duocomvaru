@@ -23,11 +23,11 @@ function LatestWork() {
         <div className="lg:w-[446px] w-full text-white lg:translate-x-[60px] xl:translate-x-[50px] will-change-transform ml-55">
 
 
-          <h3 className="text-xl mb-6 text-center lg:text-center">www.IntWeb.eu</h3>
+          <h3 className="text-xl mb-14 text-center lg:text-center">www.IntWeb.eu</h3>
          <p
-  className="text-[#9797A1] mb-6 w-[446px] max-w-full
-             text-[17px] sm:text-[18px] md:text-[19px] lg:text-[20px]
-             leading-[28px] md:leading-[30px] lg:leading-[33px]
+  className="text-[#e2e2eb] mb-12 w-[446px] max-w-full
+             text-[17px] sm:text-[18px] md:text-[16px] lg:text-[16px]
+             leading-[28px] md:leading-[25px] lg:leading-[33px]
              text-center">
             We redesigned and developed a brand-new website for Imuripoisid,
             focusing on clarity, trust, and usability. The result is a clean,
