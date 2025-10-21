@@ -16,9 +16,17 @@ const slides: CarouselCardProps[] = [
   { title: 'CMS integratsioon', content: 'Sanity + Next.js 15 + Montonio = 🔥', author: 'Mikk', company: 'Intweb' },
 ];
 
+type SwiperCSSVars = {
+  '--swiper-wrapper-transition-timing-function'?: string;
+};
+
 export default function SwiperCarousel() {
   const [active, setActive] = useState(0);
   const [swiper, setSwiper] = useState<SwiperType | null>(null);
+
+  const swiperStyle: React.CSSProperties & SwiperCSSVars = {
+    '--swiper-wrapper-transition-timing-function': 'cubic-bezier(.22,.61,.36,1)',
+  };
 
   return (
     <Swiper
@@ -28,9 +36,9 @@ export default function SwiperCarousel() {
       slidesPerView={2}
       spaceBetween={-50}
       loop
-      speed={700}                         // ⬅️ pehmem kestus
-      resistanceRatio={0.55}              // ⬅️ drag “kummisem”
-      longSwipesMs={320}                  // ⬅️ pikema swipe'i kestus
+      speed={700}
+      resistanceRatio={0.55}
+      longSwipesMs={320}
       coverflowEffect={{
         rotate: 0,
         stretch: 0,
@@ -44,17 +52,16 @@ export default function SwiperCarousel() {
       }}
       onSwiper={setSwiper}
       onSlideChange={(sw) => setActive(sw.realIndex)}
-      slideToClickedSlide                 // ⬅️ klikk viib slide'i keskmesse
+      slideToClickedSlide
       modules={[EffectCoverflow]}
       className="w-screen px-8 py-16"
-      // ⬇️ üksikasjalik easing slidi üleminekule
-      style={{ ['--swiper-wrapper-transition-timing-function' as any]: 'cubic-bezier(.22,.61,.36,1)' }}
+      style={swiperStyle}
     >
       {slides.map((slide, i) => (
         <SwiperSlide
           key={i}
           className="!flex justify-center mt-20 cursor-pointer"
-          onClick={() => swiper?.slideToLoop(i)}   // ⬅️ loop-režiimis kindel klikk-keskmesse
+          onClick={() => swiper?.slideToLoop(i)}
         >
           <div className="w-[513px]">
             <CarouselCard {...slide} isActive={i === active} />
