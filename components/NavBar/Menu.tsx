@@ -1,8 +1,10 @@
-'use client'
+'use client';
 
 import React, { useRef, useState } from 'react'
 import { Calculator, Menu as MenuIcon, X, ChevronDown } from 'lucide-react'
 import Link from 'next/link'
+
+type Variant = 'all' | 'desktop' | 'mobile';
 
 const menuItems = [
   { label: 'About Us', href: '/about' },
@@ -18,12 +20,12 @@ const menuItems = [
   { label: 'Blog', href: '/blog' },
 ]
 
-export default function Menu() {
+export default function Menu({ variant = 'all' }: { variant?: Variant }) {
   const [desktopServicesOpen, setDesktopServicesOpen] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false)
 
-  // Hover-intent dropdownile
+  // Hover intent for desktop dropdown
   const closeTimerRef = useRef<number | null>(null)
   const openNow = () => {
     if (closeTimerRef.current) {
@@ -40,96 +42,98 @@ export default function Menu() {
     }, delay)
   }
 
+  const showDesktop = variant !== 'mobile'
+  const showMobile = variant !== 'desktop'
+
   return (
     <div className="relative w-full">
-      {/* Top bar: keskjoondatud desktop menüü */}
       <div className="flex items-center justify-center gap-4">
-        {/* Desktop nav – ainult keskmine grupp */}
-        <nav className="hidden md:flex items-center justify-center gap-6 text-sm text-white font-medium">
-          {menuItems.map((item, idx) => {
-            if (!('dropdown' in item)) {
+        {/* Desktop nav */}
+        {showDesktop && (
+          <nav className="hidden md:flex items-center justify-center gap-6 text-sm text-white font-medium">
+            {menuItems.map((item, idx) => {
+              if (!('dropdown' in item)) {
+                return (
+                  <div key={idx} className="relative">
+                    <Link href={item.href} className="px-3 py-2 hover:text-[#B89EFF] transition">
+                      <p className="font-normal">{item.label}</p>
+                    </Link>
+                  </div>
+                )
+              }
               return (
-                <div key={idx} className="relative">
-                  <Link href={item.href} className="px-3 py-2 hover:text-[#B89EFF] transition">
-                    <p className="font-normal">{item.label}</p>
-                  </Link>
+                <div
+                  key={idx}
+                  className="relative"
+                  onPointerEnter={openNow}
+                  onPointerLeave={() => scheduleClose(220)}
+                >
+                  <button
+                    className="px-3 py-2 hover:text-[#B89EFF] transition inline-flex items-center gap-1"
+                    aria-haspopup="menu"
+                    aria-expanded={desktopServicesOpen}
+                  >
+                    {item.label}
+                    <ChevronDown size={14} className="opacity-70" />
+                  </button>
+
+                  {desktopServicesOpen && (
+                    <>
+                      <div
+                        className="absolute left-0 top-full w-52 h-2"
+                        onPointerEnter={openNow}
+                        onPointerLeave={() => scheduleClose(220)}
+                        aria-hidden
+                      />
+                      <div
+                        role="menu"
+                        className="absolute top-full left-0 mt-2 w-52 bg-[#0b0b0b] border border-gray-800 rounded-md shadow-lg z-50 overflow-hidden"
+                        onPointerEnter={openNow}
+                        onPointerLeave={() => scheduleClose(180)}
+                      >
+                        {item.dropdown?.map((sub, i) => (
+                          <Link
+                            key={i}
+                            href={sub.href}
+                            className="block px-4 py-2 text-sm text-gray-200 hover:bg-[#1a1a1a] hover:text-white transition"
+                          >
+                            {sub.label}
+                          </Link>
+                        ))}
+                      </div>
+                    </>
+                  )}
                 </div>
               )
-            }
+            })}
 
-            return (
-              <div
-                key={idx}
-                className="relative"
-                onPointerEnter={openNow}
-                onPointerLeave={() => scheduleClose(220)}
-              >
-                <button
-                  className="px-3 py-2 hover:text-[#B89EFF] transition inline-flex items-center gap-1"
-                  aria-haspopup="menu"
-                  aria-expanded={desktopServicesOpen}
-                >
-                  {item.label}
-                  <ChevronDown size={14} className="opacity-70" />
-                </button>
+            <Link
+              href="/calculator"
+              className="flex items-center gap-2 px-4 py-2 border border-[#B89EFF] text-[#B89EFF] rounded-[8px] hover:bg-[#B89EFF]/10 transition"
+            >
+              <Calculator size={16} />
+              <span className="text-sm">Price Calculator</span>
+            </Link>
+          </nav>
+        )}
 
-                {/* buffer riba */}
-                {desktopServicesOpen && (
-                  <div
-                    className="absolute left-0 top-full w-52 h-2"
-                    onPointerEnter={openNow}
-                    onPointerLeave={() => scheduleClose(220)}
-                    aria-hidden
-                  />
-                )}
-
-                {desktopServicesOpen && (
-                  <div
-                    role="menu"
-                    className="absolute top-full left-0 mt-2 w-52 bg-[#0b0b0b] border border-gray-800 rounded-md shadow-lg z-50 overflow-hidden"
-                    onPointerEnter={openNow}
-                    onPointerLeave={() => scheduleClose(180)}
-                  >
-                    {item.dropdown?.map((sub, i) => (
-                      <Link
-                        key={i}
-                        href={sub.href}
-                        className="block px-4 py-2 text-sm text-gray-200 hover:bg-[#1a1a1a] hover:text-white transition"
-                      >
-                        {sub.label}
-                      </Link>
-                    ))}
-                  </div>
-                )}
-              </div>
-            )
-          })}
-
-          {/* Price Calculator – jääb keskgruppi */}
-          <Link
-            href="/calculator"
-            className="flex items-center gap-2 px-4 py-2 border border-[#B89EFF] text-[#B89EFF] rounded-[8px] hover:bg-[#B89EFF]/10 transition"
-          >
-            <Calculator size={16} />
-            <span className="text-sm">Price Calculator</span>
-          </Link>
-        </nav>
-
-        {/* Mobile controls */}
-        <div className="md:hidden flex items-center">
-          <button
-            aria-label="Open menu"
-            aria-expanded={mobileOpen}
-            onClick={() => setMobileOpen((v) => !v)}
-            className="p-2 rounded-md border border-white/10 hover:bg-white/5"
-          >
-            {mobileOpen ? <X size={24} /> : <MenuIcon size={24} />}
-          </button>
-        </div>
+        {/* Mobile burger */}
+        {showMobile && (
+          <div className="md:hidden flex items-center">
+            <button
+              aria-label="Open menu"
+              aria-expanded={mobileOpen}
+              onClick={() => setMobileOpen(v => !v)}
+              className="p-2 rounded-md border border-white/10 hover:bg-white/5"
+            >
+              {mobileOpen ? <X size={24} /> : <MenuIcon size={24} />}
+            </button>
+          </div>
+        )}
       </div>
 
       {/* Fullscreen mobile menu */}
-      {mobileOpen && (
+      {showMobile && mobileOpen && (
         <div className="fixed inset-0 z-50 bg-[#0b0b0b] text-white flex flex-col p-6">
           <div className="flex justify-end">
             <button
@@ -155,11 +159,10 @@ export default function Menu() {
                   </Link>
                 )
               }
-
               return (
                 <div key={idx} className="flex flex-col">
                   <button
-                    onClick={() => setMobileServicesOpen((v) => !v)}
+                    onClick={() => setMobileServicesOpen(v => !v)}
                     className="flex items-center justify-between hover:text-[#B89EFF] transition"
                   >
                     <span>{item.label}</span>
@@ -186,7 +189,7 @@ export default function Menu() {
               )
             })}
 
-            {/* Mobiilis CTA jääb menüüsse */}
+            {/* Mobiilis CTA-d menüüs (soovi korral) */}
             <div className="mt-8 space-y-3">
               <Link
                 href="/contact"

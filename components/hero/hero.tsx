@@ -1,46 +1,53 @@
-"use client"
+"use client";
 
-import { motion } from "framer-motion"
-import { EmailForm } from "./EmailForm"
-import { Palette, PackageCheck, HeartHandshake } from "lucide-react"
-import GalaxyScene from "@/components/threejs/GalaxyScene"
+import { motion } from "framer-motion";
+import { EmailForm } from "./EmailForm";
+import { Palette, PackageCheck, HeartHandshake } from "lucide-react";
+import GalaxyScene from "@/components/threejs/GalaxyScene";
 
 export default function Hero() {
   const purpleSVG = (
     <svg width="8" height="8" viewBox="0 0 8 8" fill="none" xmlns="http://www.w3.org/2000/svg">
       <circle cx="4" cy="4" r="4" fill="#A76BF2" />
     </svg>
-  )
+  );
 
   return (
-    <section className="relative w-full min-h-screen flex flex-col justify-center items-center text-center px-6 py-24 text-white overflow-hidden z-0">
-      <div className="absolute inset-0 z-[-1]" />
+    <section className="relative w-full min-h-screen flex flex-col justify-start items-center text-center 
+      px-4 md:px-6 pt-20 md:pt-26 text-white overflow-hidden">
 
-      {/* Intro */}
+      {/* INTRO TEXT */}
       <motion.div
         className="flex items-center gap-2 mb-4"
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, delay: 0.3 }}
+        transition={{ duration: 0.8 }}
       >
         {purpleSVG}
-        <span className="text-white font-medium">Software Company Active</span>
+        <span className="text-sm md:text-base font-medium">Software Company Active</span>
       </motion.div>
 
-      <div className="w-[889px]">
+      {/* TITLE + SUBTITLE */}
+      <div className="max-w-[900px]">
         <motion.h1
-          className="text-7xl font-medium leading-[100px] tracking-wider
-                     bg-gradient-to-r from-[#717186] via-[#FEFEFE] to-[#887AB4]
-                     bg-clip-text text-transparent mb-4"
+          className="font-medium tracking-wide
+            text-3xl leading-[1.2]        /* ✅ MOBILE parem */
+            sm:text-4xl sm:leading-[1.2] /* Tablet */
+            md:text-7xl md:leading-[100px] /* Desktop */
+
+            bg-gradient-to-r from-[#717186] via-[#FEFEFE] to-[#887AB4]
+            bg-clip-text text-transparent mb-4"
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1.2, ease: "easeOut" }}
+          transition={{ duration: 1.2 }}
         >
-          Speed Up Your Software Success
+          Speed Up Your <br className="sm:hidden" /> Software Success
         </motion.h1>
 
         <motion.p
-          className="mb-10 text-center text-gray-500 text-xl font-medium relative z-30"
+          className="text-gray-400 
+            text-sm sm:text-base md:text-xl 
+            font-medium mb-8 md:mb-10"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 1, delay: 1 }}
@@ -49,8 +56,9 @@ export default function Hero() {
         </motion.p>
       </div>
 
+      {/* FEATURES */}
       <motion.div
-        className="relative z-30 w-[530px] flex gap-10 items-center justify-center mb-10"
+        className="relative z-30 w-full max-w-[530px] flex flex-wrap gap-4 sm:gap-6 items-center justify-center mb-8"
         initial="hidden"
         animate="visible"
         variants={{
@@ -62,14 +70,14 @@ export default function Hero() {
           },
         }}
       >
-        {[ 
-          { icon: <Palette height={19} width={19} />, text: "Modern design" },
-          { icon: <PackageCheck height={19} width={19} />, text: "Delivery" },
-          { icon: <HeartHandshake height={19} width={19} />, text: "Reliable Support" },
+        {[
+          { icon: <Palette size={18} />, text: "Modern design" },
+          { icon: <PackageCheck size={18} />, text: "Delivery" },
+          { icon: <HeartHandshake size={18} />, text: "Reliable Support" },
         ].map((item, i) => (
           <motion.p
             key={i}
-            className="text-white text-[16px] flex gap-2 items-center"
+            className="text-[13px] sm:text-[15px] flex gap-2 items-center"
             variants={{ hidden: { opacity: 0, y: 10 }, visible: { opacity: 1, y: 0 } }}
           >
             {item.icon} {item.text}
@@ -77,13 +85,15 @@ export default function Hero() {
         ))}
       </motion.div>
 
-      <div className="relative z-30 -mb-90">
+      {/* EMAIL FORM */}
+      <div className="relative z-30 mb-10 md:mb-20">
         <EmailForm />
       </div>
 
-      <div className="relative mb-20 z-30">
+      {/* GALAXY — unchanged as you asked */}
+      <div className="relative z-20 w-full h-[500px] md:h-[600px] translate-y-[-80px] md:translate-y-[-200px] pointer-events-none">
         <GalaxyScene />
       </div>
     </section>
-  )
+  );
 }

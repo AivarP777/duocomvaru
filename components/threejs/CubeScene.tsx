@@ -80,12 +80,18 @@ export default function CubeScene() {
     <Canvas
       camera={{ position: [6, 6, 6], fov: 50, near: 0.1, far: 40 }}
       gl={{ antialias: true, alpha: true }}
-      style={{ width: '100vw', height: '100vh' }}
+      style={{ width: "100%", height: "100%" }}   // ⬅️ mitte 100vh
+      className="block"
     >
       <ambientLight intensity={0.2} />
       <PurpleLights />
-      <CubeCluster />
+      {/* ⬇️ nihuta mudelit veidi üles */}
+      <group position={[0, 0.6, 0]}>
+        <CubeCluster />
+      </group>
       <OrbitControls enableZoom={false} />
     </Canvas>
-  )
+  );
 }
+
+

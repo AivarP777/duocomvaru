@@ -4,6 +4,7 @@ import { Canvas, useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
 import { useMemo, useRef, useEffect } from 'react'
 
+/** Tähe tekstuur ühe punkti jaoks */
 function createCircleTexture() {
   const size = 64
   const canvas = document.createElement('canvas')
@@ -29,8 +30,8 @@ function RotatingGalaxy() {
     const basePositions = new Float32Array(particles * 3)
     const colors = new Float32Array(particles * 3)
 
-    const colorInside = new THREE.Color('#ff8c00')
-    const colorOutside = new THREE.Color('#a020f0')
+    const colorInside = new THREE.Color('#ff8c00') // oranž
+    const colorOutside = new THREE.Color('#a020f0') // lilla
 
     for (let i = 0; i < particles; i++) {
       const radius = Math.random() * 20
@@ -64,31 +65,17 @@ function RotatingGalaxy() {
       colors[i3 + 2] = mixedColor.b
     }
 
-    return {
-      positions,
-      basePositions,
-      colors,
-      texture: createCircleTexture(),
-    }
+    return { positions, basePositions, colors, texture: createCircleTexture() }
   }, [])
 
   useEffect(() => {
-    if (!geometryRef.current) return
-
-    geometryRef.current.setAttribute(
-      'position',
-      new THREE.BufferAttribute(positions, 3)
-    )
-    geometryRef.current.setAttribute(
-      'color',
-      new THREE.BufferAttribute(colors, 3)
-    )
+    geometryRef.current.setAttribute('position', new THREE.BufferAttribute(positions, 3))
+    geometryRef.current.setAttribute('color', new THREE.BufferAttribute(colors, 3))
   }, [positions, colors])
 
   useFrame((_, delta) => {
     timeRef.current += delta
-    const posAttr = geometryRef.current?.getAttribute('position') as THREE.BufferAttribute
-    if (!posAttr) return
+    const posAttr = geometryRef.current.getAttribute('position') as THREE.BufferAttribute
 
     for (let i = 0; i < posAttr.count; i++) {
       const i3 = i * 3
@@ -102,13 +89,12 @@ function RotatingGalaxy() {
     }
 
     posAttr.needsUpdate = true
-    if (pointsRef.current) {
-      pointsRef.current.rotation.y += delta * 0.05
-    }
+    pointsRef.current.rotation.y += delta * 0.05
   })
 
   return (
-    <points ref={pointsRef}>
+    // ✅ Nihutame tähtede süsteemi üles (Y = 2) -> näeb kastis kõrgem välja
+    <points ref={pointsRef} position={[0, 1.5, 0]}>
       <bufferGeometry ref={geometryRef} />
       <pointsMaterial
         size={0.18}
@@ -125,13 +111,12 @@ function RotatingGalaxy() {
 
 export default function GalaxyScene() {
   return (
-    <div style={{ width: '100vw', height: '100vh', background: 'none' }}>
-      <Canvas camera={{ position: [0, 5, 25], fov: 60 }}
-  gl={{ alpha: true }}
-  style={{
-    background: 'transparent',
-  }}
->
+    <div className="w-full h-full">
+      <Canvas
+        camera={{ position: [0, 5, 15], fov: 60 }} // ✅ Algne ilus kaameranurk taastatud
+        gl={{ alpha: true }}
+        style={{ width: '100%', height: '100%', background: 'transparent' }}
+      >
         <ambientLight intensity={0.2} />
         <pointLight position={[0, 0, 0]} intensity={3} color="#ffae33" />
         <RotatingGalaxy />

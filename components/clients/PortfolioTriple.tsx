@@ -11,7 +11,7 @@ type Props = {
   siteLabel?: string;
   siteHref?: string;
   readMoreHref?: string;
-  images: [Img, Img, Img]; // [left, topRight, bottomRight]
+  images: [Img, Img, Img];
   className?: string;
 };
 
@@ -27,9 +27,10 @@ export default function PortfolioTriple({
 
   return (
     <CardShell className={`rounded-[25px] p-4 md:p-5 ${className}`}>
-      {/* ülemine rida – võrdsed paddings, tiitel keskel */}
-      <div className="grid grid-cols-[1fr_auto_1fr] items-center">
-        <div className="justify-self-start">
+      {/* === Ülemine rida: mobiilis ainult pealkiri säilib === */}
+      <div className="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-center">
+        {/* Vasak (siteLabel) – ainult md+ */}
+        <div className="justify-self-start hidden md:block">
           {siteLabel && (
             <Link
               href={siteHref ?? '#'}
@@ -42,15 +43,23 @@ export default function PortfolioTriple({
           )}
         </div>
 
+        {/* Pealkiri – jääb alati keskele, mobiilis väiksem */}
         <h3
-          className="justify-self-center text-[28px] md:text-[36px] leading-[36px] md:leading-[44px] font-medium
-                     bg-[linear-gradient(92.55deg,#717186_-14.53%,#FEFEFE_52.61%,#887AB4_132.13%)]
-                     bg-clip-text text-transparent"
+          className="
+            justify-self-center 
+            text-[24px] leading-[30px]   /* mobiil väiksem */
+            sm:text-[28px] sm:leading-[34px]
+            md:text-[36px] md:leading-[44px]
+            font-medium
+            bg-[linear-gradient(92.55deg,#717186_-14.53%,#FEFEFE_52.61%,#887AB4_132.13%)]
+            bg-clip-text text-transparent
+          "
         >
           {title}
         </h3>
 
-        <div className="justify-self-end">
+        {/* Paremal Read More – ainult desktopil */}
+        <div className="justify-self-end hidden md:block">
           {readMoreHref && (
             <Link
               href={readMoreHref}
@@ -64,11 +73,8 @@ export default function PortfolioTriple({
         </div>
       </div>
 
-     
-
-      {/* pildigrid – võrdsed VAHED igal pool */}
+      {/* === Pildid === */}
       <div className="mt-4 grid gap-4 md:gap-5 lg:grid-cols-2">
-        {/* vasak suur – kõrgus sünkroonis parempoolse kahega */}
         <Link href={left.href ?? '#'} className="block">
           <div className="relative h-[420px] md:h-[680px] rounded-[24px] overflow-hidden border border-[#2B2A2A]">
             <Image
@@ -80,7 +86,6 @@ export default function PortfolioTriple({
           </div>
         </Link>
 
-        {/* paremal kaks – nii et 202*2 + 16 (gap-4) = 420  |  328*2 + 20 (gap-5) = 676~680 */}
         <div className="grid gap-4 md:gap-5">
           {[topRight, bottomRight].map((img, i) => (
             <Link href={img.href ?? '#'} key={i} className="block">
@@ -96,6 +101,24 @@ export default function PortfolioTriple({
           ))}
         </div>
       </div>
+
+      {/* === Read More – mobiilis piltide ALL keskel === */}
+      {readMoreHref && (
+        <div className="mt-4 text-center md:hidden">
+          <Link
+            href={readMoreHref}
+            className="
+              inline-flex items-center justify-center
+              h-[36px] px-5 rounded-full
+              text-[14px] font-medium
+              border border-white/70 hover:border-white
+              text-white hover:bg-white/10 transition
+            "
+          >
+            Read More
+          </Link>
+        </div>
+      )}
     </CardShell>
   );
 }

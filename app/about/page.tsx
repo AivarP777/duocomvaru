@@ -6,8 +6,8 @@ export default function AboutPage() {
     <main
       className="min-h-screen bg-cover bg-center bg-no-repeat text-white"
       style={{
-        backgroundImage: "url('/backgrounds/design21.jpg')", // 👈 siia oma pildi tee
-        backgroundPosition: "-800px -50px", // 👈 tõstab taustapilti ülespoole
+        backgroundImage: "url('/backgrounds/design2.jpg')", // 👈 siia oma pildi tee
+        backgroundPosition: "-0px -0px", // 👈 tõstab taustapilti ülespoole
           backgroundColor: "#000",
       }}
     >

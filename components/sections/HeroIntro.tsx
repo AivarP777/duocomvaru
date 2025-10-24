@@ -4,13 +4,13 @@ import Link from 'next/link';
 import * as React from 'react';
 
 type Props = {
-  title: string;               // "Portfolio" / "Our Clients" jne
-  label?: string;              // "Latest Project: Imuripoisid"
-  dotColorClass?: string;      // Tailwind värv, nt 'bg-[#A76BF2]'
-  body: React.ReactNode;       // gradient-tekst (võib olla <p> koos <br/>-dega)
-  ctaHref?: string;            // nupu link
-  ctaText?: string;            // nupu tekst, nt "Read more"
-  className?: string;          // lisaklassid wrapperile
+  title: string;
+  label?: string;
+  dotColorClass?: string;
+  body: React.ReactNode;
+  ctaHref?: string;
+  ctaText?: string;
+  className?: string;
 };
 
 export default function HeroIntro({
@@ -24,10 +24,12 @@ export default function HeroIntro({
 }: Props) {
   return (
     <div className={`w-full max-w-[544px] ${className}`}>
-      {/* Pealkiri (gradient) */}
+      {/* Pealkiri */}
       <h1
         className="
-          text-[40px] leading-[48px] md:text-[48px] md:leading-[60px] font-medium
+          text-[32px] leading-[38px]
+          md:text-[48px] md:leading-[60px]
+          font-medium
           bg-[linear-gradient(92.74deg,#717186_-6.62%,#FEFEFE_37.7%,#887AB4_90.18%)]
           bg-clip-text text-transparent
         "
@@ -35,18 +37,22 @@ export default function HeroIntro({
         {title}
       </h1>
 
-      {/* Väike täpp + label */}
+      {/* Label */}
       {label && (
-        <div className="mt-4 flex items-center gap-3">
-          <span className={`inline-block w-3 h-3 rounded-full ${dotColorClass}`} />
-          <p className="font-[500] text-white text-[18px] leading-[22px]">{label}</p>
+        <div className="mt-3 md:mt-4 flex items-center gap-3">
+          <span className={`inline-block w-2.5 h-2.5 md:w-3 md:h-3 rounded-full ${dotColorClass}`} />
+          <p className="font-[500] text-white text-[16px] md:text-[18px] leading-[22px]">
+            {label}
+          </p>
         </div>
       )}
 
-      {/* Gradient-tekst */}
+      {/* Body tekst */}
       <div
         className="
-          mt-6 font-medium text-[18px] leading-[30px]
+          mt-4 md:mt-6 font-medium 
+          text-[16px] leading-[26px]
+          md:text-[18px] md:leading-[30px]
           bg-[linear-gradient(93.16deg,#717186_-2.91%,#F1F1F3_12.83%,#FEFEFE_67.95%,#887AB4_100%)]
           bg-clip-text text-transparent
         "
@@ -54,18 +60,19 @@ export default function HeroIntro({
         {body}
       </div>
 
-      {/* CTA (õhuke valge outline) */}
+      {/* CTA – Kriips eemaldatud */}
       {ctaHref && ctaText && (
         <Link
           href={ctaHref}
           className="
-            mt-6 inline-flex h-[32px] items-center gap-2 rounded-[16px]
-            border border-white px-4 text-[16px] font-medium
+            mt-5 md:mt-6 inline-flex h-[36px] md:h-[40px] items-center
+            rounded-[20px] border border-white px-5 
+            text-[15px] md:text-[16px] font-medium
             hover:bg-white/10 transition
           "
         >
           {ctaText}
-          <span className="inline-block rotate-[-40deg] w-4 h-px bg-white" />
+          {/* Kui tahad noolt tagasi panna, lisa siia näiteks → ikoon */}
         </Link>
       )}
     </div>

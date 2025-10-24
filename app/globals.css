@@ -200,3 +200,15 @@ body {
 .no-scrollbar::-webkit-scrollbar {
   display: none;                /* Chrome/Safari */
 }
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.8s ease-out 2.55s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up { animation: none !important; }
+}
