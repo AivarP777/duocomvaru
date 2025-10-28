@@ -23,31 +23,31 @@ export default function Footer() {
 
       {/* ✅ Taustapilt */}
       <div className="absolute inset-0 -z-10 overflow-visible">
+        <Image
+          src="/backgrounds/eclipse.jpg"
+          alt=""
+          fill
+          priority={false}
+          sizes="100vw"
+          className="object-cover object-[50%_35%] opacity-50 md:opacity-60 transition-transform duration-[100ms]"
+        />
+      </div>
 
-  <Image
-    src="/backgrounds/eclipse.jpg"
-    alt=""
-    fill
-    priority={false}
-    sizes="100vw"
-    className="object-cover object-[50%_35%] opacity-60 scale-[] rotate-[-0deg] transition-transform duration-[100ms]"
-  />
-</div>
-
-
-      {/* overlay'd kontrasti jaoks (jäta alles / kohanda) */}
+      {/* overlay */}
       <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(60%_80%_at_50%_0%,rgba(167,107,242,0.15)_0%,rgba(0,0,0,0)_70%)]" />
       <div className="absolute inset-0 pointer-events-none bg-gradient-to-b from-transparent via-black/10 to-black" />
 
-      {/* ülemine joon (Figma Line 23 vibe) */}
+      {/* ülemine joon */}
       <div className="h-px w-full bg-gradient-to-r from-black via-[#616161] to-black" />
 
-      <div className="relative mx-auto w-full max-w-[1200px] px-5 md:px-8 py-12 md:py-15">
+      <div className="relative mx-auto w-full max-w-[1200px] px-4 md:px-8 py-8 md:py-15">
+        
         {/* Pealkiri + e-maili rida */}
-        <div className="grid grid-cols-1 md:grid-cols-[1fr_auto] items-center gap-6 md:gap-10 mb-25">
+        <div className="grid grid-cols-1 md:grid-cols-[1fr_auto] items-center gap-6 md:gap-10 mb-10 md:mb-25">
           <h2
             className="font-[500] leading-tight 
-                       text-3xl sm:text-4xl md:text-5xl 
+                       text-2xl sm:text-3xl md:text-5xl 
+                       text-center md:text-left
                        bg-[linear-gradient(92.46deg,#717186_-14.53%,#FEFEFE_45.84%,#887AB4_117.34%)]
                        bg-clip-text text-transparent select-none"
             style={{ fontFamily: 'var(--font-orbitron)' }}
@@ -57,43 +57,42 @@ export default function Footer() {
           </h2>
 
           <form
-            className="w-full md:w-[380px] justify-self-start md:justify-self-end"
-            onSubmit={(e) => {
-              e.preventDefault();
-              // submit loogika
-            }}
-          >
-            <label className="block">
-              <div
-                className="rounded-[24px] p-[2px] 
-                           bg-[linear-gradient(92.41deg,#717186_0%,#FEFEFE_45.6%,#887AB4_99.61%)]"
-              >
-                <input
-                  type="email"
-                  required
-                  placeholder="Enter Your Email"
-                  className="w-full h-[50px] rounded-[22px] px-5 
-                             bg-black/70 text-white/90 placeholder:text-[#D2D0D0] 
-                             outline-none"
-                  style={{ fontFamily: 'var(--font-inter)' }}
-                />
-              </div>
-            </label>
+  method="get"
+  action="/contact"
+  className="w-full md:w-[380px] justify-self-center md:justify-self-end"
+>
+  <label className="block">
+    <div
+      className="rounded-[20px] md:rounded-[24px] p-[2px] 
+                 bg-[linear-gradient(92.41deg,#717186_0%,#FEFEFE_45.6%,#887AB4_99.61%)]"
+    >
+      <input
+        type="email"
+        name="email"               // 👈 OLULINE
+        required
+        placeholder="Enter Your Email"
+        className="w-full h-12 md:h-[50px] rounded-[18px] md:rounded-[22px] px-4 md:px-5 
+                   bg-black/70 text-white/90 placeholder:text-[#D2D0D0] 
+                   outline-none"
+        style={{ fontFamily: 'var(--font-inter)' }}
+      />
+    </div>
+  </label>
 
-            <button
-              type="submit"
-              className="mt-3 w-full h-[50px] rounded-[22px] 
-                         bg-[#E2DEDE] text-[#2C2C2C] 
-                         font-[500]"
-              style={{ fontFamily: 'var(--font-orbitron)' }}
-            >
-              Send!
-            </button>
-          </form>
+  <button
+    type="submit"
+    className="mt-3 w-full h-12 md:h-[50px] rounded-[18px] md:rounded-[22px]
+               bg-[#E2DEDE] text-[#2C2C2C] font-[500]"
+    style={{ fontFamily: 'var(--font-orbitron)' }}
+  >
+    Send!
+  </button>
+</form>
         </div>
 
+        {/* ===== Desktop nav (ainult desktopil) ===== */}
         <nav
-          className="mt-10 md:mt-12 flex flex-wrap items-center justify-center gap-8 md:gap-12 
+          className="hidden md:flex mt-10 md:mt-12 flex-wrap items-center justify-center gap-8 md:gap-12 
                      text-[20px] leading-[25px] font-[500]
                      bg-clip-text text-transparent
                      bg-[linear-gradient(92.41deg,#717186_0%,#FEFEFE_45.6%,#887AB4_99.61%)]"
@@ -107,8 +106,19 @@ export default function Footer() {
           <Link href="/contact">Contact</Link>
         </nav>
 
+        {/* ===== Poliitika lingid: mobiil ===== */}
         <div
-          className="mt-8 flex items-center justify-center gap-8 text-[15px] leading-[18px] font-[500] text-[#717186]"
+          className="md:hidden mt-8 flex flex-col items-center text-center gap-2 text-sm font-[500] text-[#9A98A7]"
+          style={{ fontFamily: 'var(--font-inter)' }}
+        >
+          <Link href="/privacy" className="block px-3 py-1 hover:text-white transition">Privacy Policy</Link>
+          <Link href="/terms" className="block px-3 py-1 hover:text-white transition">Terms of use</Link>
+          <Link href="/cookies" className="block px-3 py-1 hover:text-white transition">Cookies</Link>
+        </div>
+
+        {/* ===== Poliitika lingid: desktop ===== */}
+        <div
+          className="hidden md:flex mt-8 items-center justify-center gap-8 text-[15px] leading-[18px] font-[500] text-[#717186]"
           style={{ fontFamily: 'var(--font-inter)' }}
         >
           <Link href="/privacy">Privacy Policy</Link>
@@ -116,8 +126,9 @@ export default function Footer() {
           <Link href="/cookies">Cookies</Link>
         </div>
 
+        {/* Copyright */}
         <div
-          className="mt-6 text-center text-[15px] leading-[18px] font-[500] text-[#717186]"
+          className="mt-6 text-center text-sm md:text-[15px] leading-[18px] font-[500] text-[#717186]"
           style={{ fontFamily: 'var(--font-inter)' }}
         >
           All rights reserved {year} copyright

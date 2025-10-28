@@ -27,22 +27,21 @@ function AboutUs() {
 <div className="order-2 flex w-full items-center justify-center lg:order-1 lg:w-1/2">
   {/* 📱 Mobiilis suur ja keskel, 💻 Desktopil fikseeritud suurus + saab nihutada */}
   <div
-    className="
-      aspect-square
-      w-[100vw]              /* ✅ Mobiilis suur - võtab 75% ekraanist */
-      max-w-[400px]         /* ✅ Ei lähe liiga suureks väikestel telefonidel */
-      sm:w-[60vw] sm:max-w-[450px]
-      md:w-[50vw] md:max-w-[500px]
+  className="
+    w-full
+    h-[65vh] max-h-[520px]    /* ✅ mobiilis madalam raam, tühimik kaob */
+    sm:h-[60vh] sm:max-h-[560px]
+    md:h-[55vh] md:max-h-[600px]
 
-      lg:w-[800px]          /* ✅ Desktopi suurus */
-      lg:h-[800px]
-      lg:max-w-none
-      lg:overflow-visible
-      lg:mt-32              /* ✅ Liiguta desktopis allapoole (vajadusel muuda) */
-    "
-  >
-    <CubeScene />
-  </div>
+    lg:w-[800px]              /* ✅ desktop täpselt endine */
+    lg:h-[800px]
+    lg:max-w-none
+    lg:overflow-visible
+    lg:mt-32
+  "
+>
+  <CubeScene />
+</div>
 </div>
 
         {/* 📝 Tekstiplokk – mobiilis kolmandaks, desktopil paremas veerus */}

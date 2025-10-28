@@ -1,8 +1,9 @@
 'use client';
 
-import React, { useRef, useState } from 'react'
-import { Calculator, Menu as MenuIcon, X, ChevronDown } from 'lucide-react'
-import Link from 'next/link'
+import React, { useEffect, useRef, useState } from 'react';
+import { Calculator, X, ChevronDown } from 'lucide-react';
+import Link from 'next/link';
+import { createPortal } from 'react-dom';
 
 type Variant = 'all' | 'desktop' | 'mobile';
 
@@ -18,32 +19,44 @@ const menuItems = [
   },
   { label: 'Our Clients', href: '/clients' },
   { label: 'Blog', href: '/blog' },
-]
+];
 
 export default function Menu({ variant = 'all' }: { variant?: Variant }) {
-  const [desktopServicesOpen, setDesktopServicesOpen] = useState(false)
-  const [mobileOpen, setMobileOpen] = useState(false)
-  const [mobileServicesOpen, setMobileServicesOpen] = useState(false)
+  const [desktopServicesOpen, setDesktopServicesOpen] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
 
-  // Hover intent for desktop dropdown
-  const closeTimerRef = useRef<number | null>(null)
+  // SSR-safe portal mount
+  useEffect(() => setMounted(true), []);
+
+  // Lukusta body-scroll kui mobiilimenüü on avatud
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => { document.body.style.overflow = prev; };
+  }, [mobileOpen]);
+
+  // Hover intent desktopi dropdownile
+  const closeTimerRef = useRef<number | null>(null);
   const openNow = () => {
     if (closeTimerRef.current) {
-      window.clearTimeout(closeTimerRef.current)
-      closeTimerRef.current = null
+      window.clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
     }
-    setDesktopServicesOpen(true)
-  }
+    setDesktopServicesOpen(true);
+  };
   const scheduleClose = (delay = 220) => {
-    if (closeTimerRef.current) window.clearTimeout(closeTimerRef.current)
+    if (closeTimerRef.current) window.clearTimeout(closeTimerRef.current);
     closeTimerRef.current = window.setTimeout(() => {
-      setDesktopServicesOpen(false)
-      closeTimerRef.current = null
-    }, delay)
-  }
+      setDesktopServicesOpen(false);
+      closeTimerRef.current = null;
+    }, delay);
+  };
 
-  const showDesktop = variant !== 'mobile'
-  const showMobile = variant !== 'desktop'
+  const showDesktop = variant !== 'mobile';
+  const showMobile = variant !== 'desktop';
 
   return (
     <div className="relative w-full">
@@ -59,7 +72,7 @@ export default function Menu({ variant = 'all' }: { variant?: Variant }) {
                       <p className="font-normal">{item.label}</p>
                     </Link>
                   </div>
-                )
+                );
               }
               return (
                 <div
@@ -104,7 +117,7 @@ export default function Menu({ variant = 'all' }: { variant?: Variant }) {
                     </>
                   )}
                 </div>
-              )
+              );
             })}
 
             <Link
@@ -121,96 +134,145 @@ export default function Menu({ variant = 'all' }: { variant?: Variant }) {
         {showMobile && (
           <div className="md:hidden flex items-center">
             <button
-              aria-label="Open menu"
+              aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={mobileOpen}
               onClick={() => setMobileOpen(v => !v)}
-              className="p-2 rounded-md border border-white/10 hover:bg-white/5"
+              className="relative w-10 h-10 flex items-center justify-center rounded-md hover:bg-white/5 transition"
             >
-              {mobileOpen ? <X size={24} /> : <MenuIcon size={24} />}
+              {mobileOpen ? (
+                <X size={26} stroke="white" strokeWidth={1.5} />
+              ) : (
+                // Figma-stiilis burger (kolm kapslit)
+                <svg
+                  width="35"
+                  height="25"
+                  viewBox="0 0 25 20"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M20.8413 0.75H3.44597L1.14365 2.75L3.44597 4.75H20.8413L23.1436 2.75L20.8413 0.75Z"
+                    stroke="white"
+                    strokeWidth="1.5"
+                  />
+                  <path
+                    d="M20.8413 7.75H3.44597L1.14365 9.75L3.44597 11.75H20.8413L23.1436 9.75L20.8413 7.75Z"
+                    stroke="white"
+                    strokeWidth="1.5"
+                  />
+                  <path
+                    d="M20.8413 14.75H3.44597L1.14365 16.75L3.44597 18.75H20.8413L23.1436 16.75L20.8413 14.75Z"
+                    stroke="white"
+                    strokeWidth="1.5"
+                  />
+                </svg>
+              )}
             </button>
           </div>
         )}
       </div>
 
-      {/* Fullscreen mobile menu */}
-      {showMobile && mobileOpen && (
-        <div className="fixed inset-0 z-50 bg-[#0b0b0b] text-white flex flex-col p-6">
-          <div className="flex justify-end">
-            <button
-              aria-label="Close menu"
-              onClick={() => setMobileOpen(false)}
-              className="p-2 rounded-md border border-white/10 hover:bg-white/5"
-            >
-              <X size={24} />
-            </button>
-          </div>
+      {/* Mobile FULLSCREEN MENU via PORTAL (vältimaks transform-stacking probleemi) */}
+      {mounted && showMobile && mobileOpen && createPortal(
+        <div
+          className="fixed inset-0 z-[999] text-white"
+          role="dialog"
+          aria-modal="true"
+        >
+          {/* taust: tume + blur */}
+          <div className="absolute inset-0 bg-black/70 backdrop-blur-xl" />
 
-          <div className="flex flex-col gap-4 mt-10 text-lg">
-            {menuItems.map((item, idx) => {
-              if (!('dropdown' in item)) {
+          {/* sisu */}
+          <div className="relative h-full w-full flex flex-col p-6">
+            <div className="flex justify-end">
+              <button
+                aria-label="Close menu"
+                onClick={() => setMobileOpen(false)}
+                className="p-2 rounded-md border border-white/10 hover:bg-white/5"
+              >
+                <X size={24} stroke="white" strokeWidth={1.5} />
+              </button>
+            </div>
+
+            <div className="flex flex-col gap-4 mt-10 text-lg overflow-y-auto overscroll-contain">
+              {/* Home esimesena */}
+              <Link
+                href="/"
+                onClick={() => setMobileOpen(false)}
+                className="hover:text-[#B89EFF] transition"
+              >
+                Home
+              </Link>
+
+              {/* ülejäänud menüüelemendid */}
+              {menuItems.map((item, idx) => {
+                if (!('dropdown' in item)) {
+                  return (
+                    <Link
+                      key={idx}
+                      href={item.href}
+                      onClick={() => setMobileOpen(false)}
+                      className="hover:text-[#B89EFF] transition"
+                    >
+                      {item.label}
+                    </Link>
+                  );
+                }
                 return (
-                  <Link
-                    key={idx}
-                    href={item.href}
-                    onClick={() => setMobileOpen(false)}
-                    className="hover:text-[#B89EFF] transition"
-                  >
-                    {item.label}
-                  </Link>
-                )
-              }
-              return (
-                <div key={idx} className="flex flex-col">
-                  <button
-                    onClick={() => setMobileServicesOpen(v => !v)}
-                    className="flex items-center justify-between hover:text-[#B89EFF] transition"
-                  >
-                    <span>{item.label}</span>
-                    <ChevronDown
-                      size={18}
-                      className={`transition-transform ${mobileServicesOpen ? 'rotate-180' : ''}`}
-                    />
-                  </button>
-                  {mobileServicesOpen && (
-                    <div className="flex flex-col mt-2 ml-4 gap-2 text-base text-gray-300">
-                      {item.dropdown?.map((sub, i) => (
-                        <Link
-                          key={i}
-                          href={sub.href}
-                          onClick={() => setMobileOpen(false)}
-                          className="hover:text-white transition"
-                        >
-                          {sub.label}
-                        </Link>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              )
-            })}
+                  <div key={idx} className="flex flex-col">
+                    <button
+                      onClick={() => setMobileServicesOpen(v => !v)}
+                      className="flex items-center justify-between hover:text-[#B89EFF] transition"
+                      aria-expanded={mobileServicesOpen}
+                    >
+                      <span>{item.label}</span>
+                      <ChevronDown
+                        size={18}
+                        className={`transition-transform ${mobileServicesOpen ? 'rotate-180' : ''}`}
+                      />
+                    </button>
+                    {mobileServicesOpen && (
+                      <div className="flex flex-col mt-2 ml-4 gap-2 text-base text-gray-300">
+                        {item.dropdown?.map((sub, i) => (
+                          <Link
+                            key={i}
+                            href={sub.href}
+                            onClick={() => setMobileOpen(false)}
+                            className="hover:text-white transition"
+                          >
+                            {sub.label}
+                          </Link>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
 
-            {/* Mobiilis CTA-d menüüs (soovi korral) */}
-            <div className="mt-8 space-y-3">
-              <Link
-                href="/contact"
-                onClick={() => setMobileOpen(false)}
-                className="w-full inline-flex items-center justify-center px-5 py-3 rounded-full bg-white text-[#0B0A10] font-medium shadow hover:bg-white/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B89EFF] transition"
-              >
-                Let’s Talk
-              </Link>
+              {/* CTA-d menüüs */}
+              <div className="mt-8 space-y-3">
+                <Link
+                  href="/contact"
+                  onClick={() => setMobileOpen(false)}
+                  className="w-full inline-flex items-center justify-center px-5 py-3 rounded-full bg-white text-[#0B0A10] font-medium shadow hover:bg-white/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B89EFF] transition"
+                >
+                  Let’s Talk
+                </Link>
 
-              <Link
-                href="/calculator"
-                onClick={() => setMobileOpen(false)}
-                className="w-full flex items-center justify-center gap-2 px-4 py-3 border border-[#B89EFF] text-[#B89EFF] rounded-[10px] hover:bg-[#B89EFF]/10 transition"
-              >
-                <Calculator size={18} />
-                <span className="text-base">Price Calculator</span>
-              </Link>
+                <Link
+                  href="/calculator"
+                  onClick={() => setMobileOpen(false)}
+                  className="w-full flex items-center justify-center gap-2 px-4 py-3 border border-[#B89EFF] text-[#B89EFF] rounded-[10px] hover:bg-[#B89EFF]/10 transition"
+                >
+                  <Calculator size={18} />
+                  <span className="text-base">Price Calculator</span>
+                </Link>
+              </div>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </div>
-  )
+  );
 }
