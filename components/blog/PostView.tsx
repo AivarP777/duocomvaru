@@ -2,6 +2,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { PortableText, type PortableTextComponents } from "@portabletext/react";
+import type { PortableTextBlock } from '@portabletext/types' // ✅ add this
+
 
 type Category = { title: string; slug: string };
 export type PostViewProps = {
@@ -10,7 +12,7 @@ export type PostViewProps = {
   author?: string;
   date?: string;              // already formatted like "30/10/2025"
   categories?: Category[];
-  body: any;                  // Portable Text value
+  body: PortableTextBlock[];             // Portable Text value
 };
 
 export default function PostView({
