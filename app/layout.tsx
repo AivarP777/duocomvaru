@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Orbitron } from "next/font/google";
-import { Inter } from "next/font/google"
+import { Inter } from "next/font/google";
 import "./globals.css";
 import NavBar from "@/components/NavBar/NavBar";
 import Footer from "@/components/footer/Footer";
@@ -13,8 +13,7 @@ const orbitronSans = Orbitron({
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
-})
-
+});
 
 export const metadata: Metadata = {
   title: "Create Next App",
@@ -27,15 +26,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body
-        className={`${orbitronSans.variable} ${inter.variable}  antialiased`}
-      >
+    // ⬇️ Lülitame kogu saidi dark-teemasse (kasutab .dark muutujad globals.css-is)
+    <html lang="en" className="dark">
+      {/* NB! Footer peab olema body sees (õige HTML struktuur) */}
+      <body className={`${orbitronSans.variable} ${inter.variable} antialiased`}>
         <NavBar />
         {children}
+        <Footer />
       </body>
-
-      <Footer/>
     </html>
   );
 }

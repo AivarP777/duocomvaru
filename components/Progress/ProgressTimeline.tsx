@@ -104,7 +104,7 @@ function Card({ step, align }: { step: Step; align: 'left' | 'right' }) {
 
 export default function ProgressTimeline() {
   return (
-    <section className="relative mx-auto w-full max-w-none px-4 py-12 md:py-28">
+    <section className="relative mx-auto w-full max-w-none px-4 pt-0 pb-12 md:py-28">
       {/* ✅ Keskjõn mobiilis */}
       <div className="pointer-events-none absolute inset-y-0 left-1/2 -translate-x-1/2 md:hidden">
         <div className="relative z-10 h-full w-px bg-[linear-gradient(to_bottom,transparent,rgba(255,255,255,0.16)_12%,rgba(255,255,255,0.16)_88%,transparent)]" />
@@ -121,7 +121,7 @@ export default function ProgressTimeline() {
       </div>
 
       {/* Kaardid – mobiilis väiksem vahe */}
-      <div className="relative z-10 space-y-14 md:space-y-32 lg:space-y-40">
+      <div className="relative z-10 space-y-50 sm:space-y-14 md:space-y-32 lg:space-y-40">
         {steps.map((s, i) => (
           <StepCard key={s.number} step={s} side={i % 2 === 0 ? 'left' : 'right'} />
         ))}

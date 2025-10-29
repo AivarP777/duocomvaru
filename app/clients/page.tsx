@@ -12,7 +12,7 @@ export default function PortfolioPage() {
           min-h-[80vh] md:min-h-screen
 
           /* --- taust: mobiilil cover/center; md+ peal sinu custom size/pos --- */
-          bg-[url('/backgrounds/portfoliobg2.jpg')]
+          bg-[url('/portfolio/ourclients.png')]
           bg-no-repeat bg-upper
           bg-[length:100%_auto]
           bg-[position:50%_470px]
@@ -31,18 +31,17 @@ export default function PortfolioPage() {
             label="Latest Project: Imuripoisid"
             body={
               <>
-                This project involved creating a modern, responsive website that blends clean design
-                with smooth functionality. We focused on user experience, visual clarity, and performance
-                across all devices. <br /><br />
-                • Visual design and layout (Figma) <br />
-                • Front-end development (e.g. Next.js) <br />
-                • Responsive structure for all devices <br />
-                • Speed optimization and SEO-ready setup
-              </>
+                 For Leigri Puukoda, we designed and developed a completely new website that reflects their craftsmanship and attention to detail.  
+  The goal was to capture the warmth and authenticity of woodwork while giving the brand a clean, professional online presence that works flawlessly on every device. <br /><br />
+  • Next.js and Tailwind CSS <br />
+  • Loading and fast performance <br />
+  • Responsive layout and SEO-ready structure <br />
+  • Smooth animations and clear visuals
+</>
             }
             ctaHref="/clients/imuripoisid"
             ctaText="Read more"
-            className="mt-12 md:mt-24"
+            className="mt-0 md:mt-24"
           />
 
           {/* --- Portfolio kaardid --- */}

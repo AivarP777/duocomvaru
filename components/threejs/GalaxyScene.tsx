@@ -110,10 +110,18 @@ function RotatingGalaxy() {
 }
 
 export default function GalaxyScene() {
+  // 📱 Telefoni jaoks veidi "zoom out": suurem FOV ja kaugem z
+  const cameraSettings = useMemo(() => {
+    if (typeof window !== 'undefined' && window.innerWidth < 640) {
+      return { position: [0, 5, 17] as [number, number, number], fov: 65 } // mobile
+    }
+    return { position: [0, 5, 15] as [number, number, number], fov: 60 } // desktop/tablet (originaal)
+  }, [])
+
   return (
     <div className="w-full h-full">
       <Canvas
-        camera={{ position: [0, 5, 15], fov: 60 }} // ✅ Algne ilus kaameranurk taastatud
+        camera={cameraSettings} // ✅ responsive kaamera
         gl={{ alpha: true }}
         style={{ width: '100%', height: '100%', background: 'transparent' }}
       >

@@ -52,7 +52,7 @@ export default function SwiperCarousel() {
   onSlideChange={(sw) => setActive(sw.realIndex)}
   slideToClickedSlide
   modules={[EffectCoverflow]}
-  className="w-screen px-4 sm:px-8 py-12 sm:py-16"
+  className="w-screen px-4 sm:px-8 py-12 sm:py-16 -mt-6 sm:mt-0 -mb-40 sm:mb-0"
   style={swiperStyle}
   // ✅ ainult siin lisame breakpointsid
   breakpoints={{

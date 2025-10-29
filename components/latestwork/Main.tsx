@@ -11,7 +11,7 @@ function LatestWork() {
       </div>
 
       {/* pealkiri */}
-      <div className="mb-1 text-center">
+      <div className="mb-0 lg:-mb-25 text-center">
         <h2 className="text-4xl md:text-5xl font-medium tracking-wider bg-gradient-to-r from-[#717186] via-[#FEFEFE] to-[#887AB4] bg-clip-text text-transparent">
           Our Latest Work
         </h2>
@@ -26,13 +26,16 @@ function LatestWork() {
     flex flex-col justify-center
     min-h-[70vh]                 /* Mobiilis vertikaalne keskpaik */
     items-center
-    lg:min-h-0 lg:items-start
+    
+    -mt-16                /* ↑ ainult mobiilis tõstetud */
+    lg:mt-0              /* desktopil jääb algasendisse */
 
     lg:w-[446px]
     lg:ml-[200px]                /* ← MUUDA SEDA NUMBRIT, et tuua teksti läpakale lähemale */
   "
 >
-  <h3 className="text-xl mb-14 text-center lg:text-left">www.IntWeb.eu</h3>
+  <h3 className="text-xl mb-14 text-center">www.Leigri.ee</h3>
+
 
   <p
     className="
@@ -40,11 +43,11 @@ function LatestWork() {
       max-w-full
       text-[17px] sm:text-[18px] md:text-[16px] lg:text-[16px]
       leading-[28px] md:leading-[25px] lg:leading-[33px]
-      text-center lg:text-left
+      text-center lg:text-center
       lg:w-[446px]
     "
   >
-    We redesigned and developed a brand-new website for Imuripoisid, focusing on clarity, trust, and usability. The result is a clean, modern site that makes their services easy to understand and even easier to find. Simple, fast, and built to support their business goals.
+    We redesigned and built a new website for Leigri Puukoda, a woodworking company known for high-quality craftsmanship and timeless design. The new site highlights their work through clean visuals, warm tones, and a structure that reflects their precision and reliability. It’s simple, elegant, and fast — making it easy for visitors to explore their portfolio and get inspired by authentic Estonian woodwork.
   </p>
 
   <div className="flex justify-center lg:justify-start">
@@ -62,7 +65,7 @@ function LatestWork() {
         <div className="w-full flex justify-center lg:justify-end overflow-visible">
           <div className="relative aspect-square w-[520px] sm:w-[780px] md:w-[960px] lg:w-[1245px] shrink-0 lg:-mr-25">
             <Image
-              src="/portfolio/duocom.png"
+              src="/portfolio/duocomleigri.png"
               alt="Laptop mockup"
               fill
               priority

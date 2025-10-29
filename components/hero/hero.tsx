@@ -13,28 +13,32 @@ export default function Hero() {
   );
 
   return (
-    <section className="relative w-full min-h-screen flex flex-col justify-start items-center text-center 
-      px-4 md:px-6 pt-20 md:pt-26 text-white overflow-hidden">
-
+    <section
+      className="
+        relative w-full min-h-screen flex flex-col justify-start items-center text-center
+        px-4 md:px-6 pt-20 md:pt-26 text-white overflow-hidden
+        -translate-y-[40px] md:translate-y-0   /* mobiilis tõsta kogu hero sisu veidi üles */
+      "
+    >
       {/* INTRO TEXT */}
       <motion.div
-        className="flex items-center gap-2 mb-4"
-        initial={{ opacity: 0, y: -10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8 }}
-      >
-        {purpleSVG}
-        <span className="text-sm md:text-base font-medium">Software Company Active</span>
-      </motion.div>
+  className="flex items-center gap-2 mb-2 md:mb-4 scale-[0.9] sm:scale-100"
+  initial={{ opacity: 0, y: -10 }}
+  animate={{ opacity: 1, y: 0 }}
+  transition={{ duration: 0.8 }}
+>
+  {purpleSVG}
+  <span className="text-xs sm:text-sm md:text-base font-medium">Software Company Active</span>
+</motion.div>
+
 
       {/* TITLE + SUBTITLE */}
       <div className="max-w-[900px]">
         <motion.h1
           className="font-medium tracking-wide
             text-3xl leading-[1.2]        /* ✅ MOBILE parem */
-            sm:text-4xl sm:leading-[1.2] /* Tablet */
+            sm:text-4xl sm:leading-[1.2]  /* Tablet */
             md:text-7xl md:leading-[100px] /* Desktop */
-
             bg-gradient-to-r from-[#717186] via-[#FEFEFE] to-[#887AB4]
             bg-clip-text text-transparent mb-4"
           initial={{ opacity: 0, y: 40 }}
@@ -47,7 +51,7 @@ export default function Hero() {
         <motion.p
           className="text-gray-400 
             text-sm sm:text-base md:text-xl 
-            font-medium mb-8 md:mb-10"
+            font-medium mb-5 md:mb-10"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 1, delay: 1 }}
@@ -71,13 +75,13 @@ export default function Hero() {
         }}
       >
         {[
-          { icon: <Palette size={18} />, text: "Modern design" },
-          { icon: <PackageCheck size={18} />, text: "Delivery" },
-          { icon: <HeartHandshake size={18} />, text: "Reliable Support" },
+ { icon: <Palette className="w-[14px] h-[14px] sm:w-[18px] sm:h-[18px]" />, text: "Modern design" },
+  { icon: <PackageCheck className="w-[14px] h-[14px] sm:w-[18px] sm:h-[18px]" />, text: "Delivery" },
+  { icon: <HeartHandshake className="w-[14px] h-[14px] sm:w-[18px] sm:h-[18px]" />, text: "Reliable Support" },
         ].map((item, i) => (
           <motion.p
             key={i}
-            className="text-[13px] sm:text-[15px] flex gap-2 items-center"
+            className="text-[8px] sm:text-[15px] flex gap-2 items-center -mb-3 md:mb-0"
             variants={{ hidden: { opacity: 0, y: 10 }, visible: { opacity: 1, y: 0 } }}
           >
             {item.icon} {item.text}
@@ -90,8 +94,16 @@ export default function Hero() {
         <EmailForm />
       </div>
 
-      {/* GALAXY — unchanged as you asked */}
-      <div className="relative z-20 w-full h-[500px] md:h-[600px] translate-y-[-80px] md:translate-y-[-200px] pointer-events-none">
+      {/* GALAXY */}
+      <div  className="
+    relative z-20
+    h-[500px] md:h-[600px]
+    translate-y-[-180px]  /* mobiilis tugevam üles nihutus */
+    md:translate-y-[-200px]  /* desktop jääb samaks */
+    pointer-events-none
+    w-screen max-w-none
+     -ml-[100vw] -mr-[100vw]  /* ← full-bleed */
+  ">
         <GalaxyScene />
       </div>
     </section>
