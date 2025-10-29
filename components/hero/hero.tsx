@@ -16,7 +16,7 @@ export default function Hero() {
     <section
       className="
         relative w-full min-h-screen flex flex-col justify-start items-center text-center
-        px-4 md:px-6 pt-20 md:pt-26 text-white overflow-hidden
+        px-4 md:px-6 pt-30 md:pt-26 text-white overflow-hidden
         -translate-y-[40px] md:translate-y-0   /* mobiilis tõsta kogu hero sisu veidi üles */
       "
     >
@@ -28,7 +28,7 @@ export default function Hero() {
   transition={{ duration: 0.8 }}
 >
   {purpleSVG}
-  <span className="text-xs sm:text-sm md:text-base font-medium">Software Company Active</span>
+  <span className="text-sm sm:text-sm md:text-base font-medium">Software Company Active</span>
 </motion.div>
 
 
@@ -81,7 +81,7 @@ export default function Hero() {
         ].map((item, i) => (
           <motion.p
             key={i}
-            className="text-[8px] sm:text-[15px] flex gap-2 items-center -mb-3 md:mb-0"
+            className="text-[11px] sm:text-[15px] flex gap-2 items-center -mb-3 md:mb-0"
             variants={{ hidden: { opacity: 0, y: 10 }, visible: { opacity: 1, y: 0 } }}
           >
             {item.icon} {item.text}

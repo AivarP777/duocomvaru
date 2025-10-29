@@ -39,7 +39,7 @@ export default function HomePage() {
       </section>
 
       {/* 💎 Services Section overlay */}
-      <section className="relative z-[20] -mt-100 md:-mt-80">
+      <section className="relative z-[20] -mt-80 md:-mt-80">
   {/* Pehme must gradient hero peale (üleminek) */}
   <div className="absolute -top-40 left-0 right-0 h-0 bg-gradient-to-b from-black to-transparent pointer-events-none" />
 
