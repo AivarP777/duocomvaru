@@ -30,28 +30,48 @@ function formatMoney(value: number, currency: Currency) {
   return new Intl.NumberFormat(locale, { style: "currency", currency }).format(value);
 }
 
+// Narrowly extend your settings so we don't use `any`
+type SettingsExt =
+  | (NonNullable<CalcData["settings"]> & { eurToUsd?: number })
+  | undefined;
+
 export default function PriceCalculator({ data }: { data: CalcData }) {
-  const parents = data.parents ?? [];
-  const [currentParentKey, setCurrentParentKey] = useState<string>(parents[0]?.key ?? "epood");
+  // Stabilize array fallbacks so memo deps don't churn
+  const parents = useMemo(() => data.parents ?? [], [data.parents]);
+
+  const [currentParentKey, setCurrentParentKey] = useState<string>(
+    parents[0]?.key ?? "epood"
+  );
 
   const parent: CalcParent | undefined = useMemo(
     () => parents.find((p) => p.key === currentParentKey),
     [parents, currentParentKey]
   );
 
-  const categories: CalcCategory[] = parent?.categories ?? [];
+  const categories: CalcCategory[] = useMemo(
+    () => parent?.categories ?? [],
+    [parent]
+  );
+
   const catsPerStep = useCatsPerStep();
-  const steps = useMemo(() => chunk(categories, Math.max(1, catsPerStep)), [categories, catsPerStep]);
+  const steps = useMemo(
+    () => chunk(categories, Math.max(1, catsPerStep)),
+    [categories, catsPerStep]
+  );
   const [step, setStep] = useState(0);
   const totalSteps = steps.length || 1;
 
-  // Currency UI — support backward compatibility if eurToUsd not defined
-  const eurToUsd = (data.settings as any)?.eurToUsd ?? 1.1;
+  // Currency UI — typed, no `any`
+  const eurToUsd = (data.settings as SettingsExt)?.eurToUsd ?? 1.1;
   const [currency, setCurrency] = useState<Currency>("EUR");
-  const convert = (eur: number) => (currency === "EUR" ? eur : Math.round(eur * eurToUsd));
+  const convert = (eur: number) =>
+    currency === "EUR" ? eur : Math.round(eur * eurToUsd);
 
-  const [selection, setSelection] = useState<Record<string, string | string[]>>({});
+  const [selection, setSelection] = useState<Record<string, string | string[]>>(
+    {}
+  );
 
+  // Include `categories` in deps since we read it inside
   useEffect(() => {
     const next: Record<string, string | string[]> = {};
     for (const cat of categories) {
@@ -60,7 +80,7 @@ export default function PriceCalculator({ data }: { data: CalcData }) {
     }
     setSelection(next);
     setStep(0);
-  }, [parent?.key]);
+  }, [parent?.key, categories]);
 
   const toggle = (cat: CalcCategory, id: string) => {
     setSelection((prev) => {
@@ -71,13 +91,13 @@ export default function PriceCalculator({ data }: { data: CalcData }) {
         if (i >= 0) arr.splice(i, 1);
         else arr.push(id);
         if (arr.length === 0) {
-          const { [cat.key]: _, ...rest } = prev;
+          const { [cat.key]: _omit, ...rest } = prev; // avoid unused var warning
           return rest;
         }
         return { ...prev, [cat.key]: arr };
       }
       if (cur === id) {
-        const { [cat.key]: _, ...rest } = prev;
+        const { [cat.key]: _omit, ...rest } = prev; // avoid unused var warning
         return rest;
       }
       return { ...prev, [cat.key]: id };
@@ -90,7 +110,13 @@ export default function PriceCalculator({ data }: { data: CalcData }) {
     let hours = 0;
     for (const cat of categories) {
       const sel = selection[cat.key];
-      const ids = cat.multiple ? (Array.isArray(sel) ? (sel as string[]) : []) : sel ? [sel as string] : [];
+      const ids = cat.multiple
+        ? Array.isArray(sel)
+          ? (sel as string[])
+          : []
+        : sel
+        ? [sel as string]
+        : [];
       for (const id of ids) {
         const opt = (cat.options ?? []).find((o) => o.id === id);
         if (opt) {
@@ -123,7 +149,9 @@ export default function PriceCalculator({ data }: { data: CalcData }) {
                   onClick={() => setCurrentParentKey(p.key)}
                   className={cx(
                     "px-3 py-1 rounded-full text-xs md:text-sm border transition whitespace-nowrap",
-                    currentParentKey === p.key ? "bg-white text-black" : "border-white/20 hover:border-white/40"
+                    currentParentKey === p.key
+                      ? "bg-white text-black"
+                      : "border-white/20 hover:border-white/40"
                   )}
                 >
                   {p.title || p.key}
@@ -141,6 +169,7 @@ export default function PriceCalculator({ data }: { data: CalcData }) {
             {stepTitle || "Platform + Architecture"}
           </h2>
         </div>
+
         <div className="grid grid-cols-1 md:grid-cols-[1fr_360px] gap-0 md:gap-6">
           <div className="p-4 md:p-8">
             {stepCats.length === 0 ? (
@@ -159,7 +188,9 @@ export default function PriceCalculator({ data }: { data: CalcData }) {
                   <div className="flex flex-wrap gap-2">
                     {(cat.options ?? []).map((opt) => {
                       const sel = selection[cat.key];
-                      const active = cat.multiple ? Array.isArray(sel) && (sel as string[]).includes(opt.id) : sel === opt.id;
+                      const active = cat.multiple
+                        ? Array.isArray(sel) && (sel as string[]).includes(opt.id)
+                        : sel === opt.id;
                       return (
                         <button
                           key={opt.id}
@@ -181,13 +212,16 @@ export default function PriceCalculator({ data }: { data: CalcData }) {
                 </div>
               ))
             )}
+
             <div className="mt-8 hidden md:flex items-center justify-between">
               <button
                 onClick={() => setStep((s) => Math.max(0, s - 1))}
                 disabled={step === 0}
                 className={cx(
                   "h-10 px-4 rounded-full border text-sm",
-                  step === 0 ? "opacity-50 cursor-not-allowed border-white/10" : "hover:border-white/40 border-white/20"
+                  step === 0
+                    ? "opacity-50 cursor-not-allowed border-white/10"
+                    : "hover:border-white/40 border-white/20"
                 )}
               >
                 ← Previous
@@ -197,37 +231,49 @@ export default function PriceCalculator({ data }: { data: CalcData }) {
                 disabled={step >= totalSteps - 1}
                 className={cx(
                   "h-10 px-4 rounded-full text-sm font-medium shadow-lg",
-                  step >= totalSteps - 1 ? "opacity-50 cursor-not-allowed bg-white/5" : "bg-white text-black hover:bg-white/90"
+                  step >= totalSteps - 1
+                    ? "opacity-50 cursor-not-allowed bg-white/5"
+                    : "bg-white text-black hover:bg-white/90"
                 )}
               >
                 Next step →
               </button>
             </div>
           </div>
+
           <aside className="relative p-5 md:p-8 border-t md:border-l border-white/10 md:border-t-0">
             <div className="relative flex items-center justify-end gap-2 mb-6">
               <div className="flex gap-2">
                 <button
                   onClick={() => setCurrency("EUR")}
-                  className={cx("px-3 py-1 rounded-full text-xs border", currency === "EUR" ? "bg-white text-black" : "border-white/20")}
+                  className={cx(
+                    "px-3 py-1 rounded-full text-xs border",
+                    currency === "EUR" ? "bg-white text-black" : "border-white/20"
+                  )}
                 >
                   Euro
                 </button>
                 <button
                   onClick={() => setCurrency("USD")}
-                  className={cx("px-3 py-1 rounded-full text-xs border", currency === "USD" ? "bg-white text-black" : "border-white/20")}
+                  className={cx(
+                    "px-3 py-1 rounded-full text-xs border",
+                    currency === "USD" ? "bg-white text-black" : "border-white/20"
+                  )}
                 >
                   USD
                 </button>
               </div>
             </div>
+
             <div className="relative">
               <div className="text-sm opacity-70 mb-1">Total</div>
               <div className="text-4xl md:text-5xl font-extrabold tracking-tight mb-4">
                 {formatMoney(convert(summary.price), currency)}
               </div>
               <div className="opacity-80 text-sm">Estimated time</div>
-              <div className="text-2xl md:text-3xl font-semibold mb-6">{summary.days} Days</div>
+              <div className="text-2xl md:text-3xl font-semibold mb-6">
+                {summary.days} Days
+              </div>
               <p className="text-xs opacity-80 leading-relaxed">
                 We know the first thing on your mind is usually price. Every project is unique, so instead of fixed pricing, this calculator helps estimate scope based on selected modules.
               </p>
@@ -240,24 +286,31 @@ export default function PriceCalculator({ data }: { data: CalcData }) {
             </div>
           </aside>
         </div>
+
         <div className="md:hidden sticky bottom-0 inset-x-0 bg-black/70 backdrop-blur supports-[backdrop-filter]:bg-black/50 border-t border-white/10 p-3 flex items-center justify-between rounded-b-3xl">
           <button
             onClick={() => setStep((s) => Math.max(0, s - 1))}
             disabled={step === 0}
             className={cx(
               "h-10 px-4 rounded-full border text-sm",
-              step === 0 ? "opacity-50 cursor-not-allowed border-white/10" : "hover:border-white/40 border-white/20"
+              step === 0
+                ? "opacity-50 cursor-not-allowed border-white/10"
+                : "hover:border-white/40 border-white/20"
             )}
           >
             ← Previous
           </button>
-          <div className="text-xs opacity-80">{step + 1}/{totalSteps}</div>
+          <div className="text-xs opacity-80">
+            {step + 1}/{totalSteps}
+          </div>
           <button
             onClick={() => setStep((s) => Math.min(totalSteps - 1, s + 1))}
             disabled={step >= totalSteps - 1}
             className={cx(
               "h-10 px-4 rounded-full text-sm font-medium shadow-lg",
-              step >= totalSteps - 1 ? "opacity-50 cursor-not-allowed bg-white/5" : "bg-white text-black hover:bg-white/90"
+              step >= totalSteps - 1
+                ? "opacity-50 cursor-not-allowed bg-white/5"
+                : "bg-white text-black hover:bg-white/90"
             )}
           >
             Next →
