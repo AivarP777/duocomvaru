@@ -50,7 +50,7 @@ export default function MvpsPage() {
             </ul>
 
             <div className="mt-8 flex items-center gap-3">
-              <EmailForm gradient={{ from: '#8b5cf6', to: '#db2777' }} />
+              <EmailForm/>
             </div>
           </div>
 
@@ -184,7 +184,7 @@ export default function MvpsPage() {
             <p className="mb-5 text-sm text-zinc-300">
               Tell us about your idea and must-have features. We’ll suggest a lean scope and timeline.
             </p>
-            <EmailForm gradient={{ from: '#8b5cf6', to: '#db2777' }} />
+            <EmailForm/>
           </div>
         </div>
       </section>

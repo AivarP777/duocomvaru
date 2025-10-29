@@ -46,7 +46,7 @@ export default function EcommercePage() {
             </ul>
 
             <div className="mt-8 flex items-center gap-3">
-              <EmailForm gradient={{ from: '#06b6d4', to: '#4f46e5' }} />
+              <EmailForm  />
             </div>
           </div>
 
