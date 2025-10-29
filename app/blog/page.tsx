@@ -79,7 +79,7 @@ export default async function BlogPage() {
       : "",
     author: p.author?.name ?? "Unknown",
     image: p.mainImage
-      ? urlFor(p.mainImage as any).width(1200).height(800).fit("crop").url()
+      ? urlFor(p.mainImage).width(1200).height(800).fit("crop").url()
       : "/fallback.jpg",
   });
 
