@@ -32,10 +32,15 @@ const rightThree: Post[] = Array.from({ length: 3 }).map((_, i) => ({
   slug: `${demo.slug}-r${i + 1}`,
 }));
 
+// ...same imports & types...
+
 export default function NewsFeed({
   hero = demo,
   side = rightThree,
 }: { hero?: Post; side?: Post[] }) {
+  // ensure we never render more than 3 total (1 hero + 2 side)
+  const sideLimited = (side ?? []).slice(0, 2);
+
   return (
     <section className="py-12">
       <SectionTitle center>News and Feed</SectionTitle>
@@ -53,7 +58,7 @@ export default function NewsFeed({
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
               <div className="absolute left-5 bottom-5 right-5 space-y-2">
-                <span className="text-[12px] text-[#AFAFAF]">{hero.category}</span>
+                
                 <h3 className="text-white text-2xl md:text-[40px] md:leading-[50px] max-w-[540px]">
                   {hero.title}
                 </h3>
@@ -65,9 +70,9 @@ export default function NewsFeed({
           </CardShell>
         </Link>
 
-        {/* Right stack (3) */}
+        {/* Right stack (2) */}
         <div className="grid gap-6">
-          {side.map((p) => (
+          {sideLimited.map((p) => (
             <Link href={`/blog/${p.slug}`} key={p.slug} className="group">
               <CardShell className="p-3">
                 <div className="grid grid-cols-[140px_1fr] gap-3 items-center">
