@@ -33,7 +33,14 @@ const services = [
 
 export default function ServicesContainer() {
   return (
-    <section className="relative py-24 px-4 text-white z-10 border-t border-gray-800 overflow-hidden -mt-44">
+    <section
+      className="
+        relative 
+        py-20 md:py-24   /* 📱 mobiilis veidi väiksem ülemine padding */
+        px-4 text-white z-10 border-t border-gray-800 overflow-hidden 
+        -mt-32 md:-mt-44 /* 📱 tõstetud sektsioon veidi ülespoole */
+      "
+    >
       {/* pehme top-radial taust */}
       <div
         className="pointer-events-none absolute inset-0 z-0"
@@ -44,8 +51,15 @@ export default function ServicesContainer() {
       />
 
       <div className="relative z-10">
-        <div className="text-center mb-16">
-          <h1 className="text-5xl tracking-wider bg-gradient-to-r from-[#717186] via-[#FEFEFE] to-[#887AB4] bg-clip-text text-transparent">
+        <div className="text-center mb-12 md:mb-16">
+          <h1
+            className="
+              text-4xl sm:text-5xl   /* 📱 väiksem ja paremini sobitatud pealkiri */
+              tracking-wider 
+              bg-gradient-to-r from-[#717186] via-[#FEFEFE] to-[#887AB4]
+              bg-clip-text text-transparent
+            "
+          >
             Services
           </h1>
         </div>

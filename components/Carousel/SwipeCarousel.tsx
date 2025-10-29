@@ -30,44 +30,57 @@ export default function SwiperCarousel() {
 
   return (
     <Swiper
-      effect="coverflow"
-      grabCursor
-      centeredSlides
-      slidesPerView={2}
-      spaceBetween={-50}
-      loop
-      speed={700}
-      resistanceRatio={0.55}
-      longSwipesMs={320}
-      coverflowEffect={{
-        rotate: 0,
-        stretch: 0,
-        depth: 120,
-        modifier: 1.5,
-        slideShadows: false,
-      }}
-      onInit={(sw) => {
-        setSwiper(sw);
-        setActive(sw.realIndex);
-      }}
-      onSwiper={setSwiper}
-      onSlideChange={(sw) => setActive(sw.realIndex)}
-      slideToClickedSlide
-      modules={[EffectCoverflow]}
-      className="w-screen px-8 py-16"
-      style={swiperStyle}
+  effect="coverflow"
+  grabCursor
+  centeredSlides
+  loop
+  speed={700}
+  resistanceRatio={0.55}
+  longSwipesMs={320}
+  coverflowEffect={{
+    rotate: 0,
+    stretch: 0,
+    depth: 120,
+    modifier: 1.5,
+    slideShadows: false,
+  }}
+  onInit={(sw) => {
+    setSwiper(sw);
+    setActive(sw.realIndex);
+  }}
+  onSwiper={setSwiper}
+  onSlideChange={(sw) => setActive(sw.realIndex)}
+  slideToClickedSlide
+  modules={[EffectCoverflow]}
+  className="w-screen px-4 sm:px-8 py-12 sm:py-16 -mt-6 sm:mt-0 -mb-40 sm:mb-0"
+  style={swiperStyle}
+  // ✅ ainult siin lisame breakpointsid
+  breakpoints={{
+    0: {          // 📱 mobiil
+      slidesPerView: 1.15,
+      spaceBetween: 40,  // väike vahe kaartide vahel
+    },
+    640: {       // sm: alates ~640px
+      slidesPerView: 1.3,
+      spaceBetween: -20,
+    },
+    1024: {      // 💻 desktop
+      slidesPerView: 2,
+      spaceBetween: -50,
+    },
+  }}
+>
+  {slides.map((slide, i) => (
+    <SwiperSlide
+      key={i}
+      className="!flex justify-center mt-10 sm:mt-20 cursor-pointer"
+      onClick={() => swiper?.slideToLoop(i)}
     >
-      {slides.map((slide, i) => (
-        <SwiperSlide
-          key={i}
-          className="!flex justify-center mt-20 cursor-pointer"
-          onClick={() => swiper?.slideToLoop(i)}
-        >
-          <div className="w-[513px]">
-            <CarouselCard {...slide} isActive={i === active} />
-          </div>
-        </SwiperSlide>
-      ))}
-    </Swiper>
+      <div className="w-[340px] sm:w-[420px] md:w-[513px]">
+        <CarouselCard {...slide} isActive={i === active} />
+      </div>
+    </SwiperSlide>
+  ))}
+</Swiper>
   );
 }

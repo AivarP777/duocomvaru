@@ -19,7 +19,7 @@ export default function ContactPage() {
       {/* MID overlay – teeb keskmise ala tumedamaks */}
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/40 via-black/55 to-black/40 z-0" />
 
-      {/* sisu jääb kõige peale */}
+      {/* sisu */}
       <div className="relative z-10">
         <Suspense fallback={<div className="h-40" />}>
           <Contact />

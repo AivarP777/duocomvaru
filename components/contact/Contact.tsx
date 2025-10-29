@@ -1,74 +1,24 @@
-"use client";
+'use client';
 
 import Link from "next/link";
 import React from "react";
-import { Orbitron, Inter } from "next/font/google";
+import { Inter } from "next/font/google";
+import { useSearchParams } from "next/navigation";
 
-const orbitron = Orbitron({ subsets: ["latin"], weight: ["500"] });
 const inter = Inter({ subsets: ["latin"] });
 
 export default function Contact() {
+  // loe ?email= footerist
+  const searchParams = useSearchParams();
+  const prefillEmail = searchParams.get("email") ?? "";
+
   return (
     <section className="py-10 md:py-16">
       <div className="mx-auto w-full max-w-[1200px] px-5 md:px-8">
-        {/* ÜKS SUUR GLASS CONTAINER */}
         <div className="rounded-2xl md:rounded-3xl border border-white/10 bg-white/[0.03] backdrop-blur-xl shadow-[0_10px_40px_rgba(0,0,0,0.35)] p-5 md:p-8 lg:p-10">
-          {/* Sisu: 2 veergu */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
-            {/* LEFT: 3 kaarti */}
-            <div className="flex flex-col gap-5">
-              <CTABox>
-                <h4 className="text-white font-medium">Book Zoom Call</h4>
-                <p className="text-white/80 text-sm">
-                  Choose preferred time for you
-                </p>
-                <Link
-                  href="/book"
-                  className="underline underline-offset-2 text-white"
-                >
-                  Calendly.com/Duocom
-                </Link>
-              </CTABox>
-
-              <CTABox gradient="pink">
-                <h4 className="text-white font-medium">Email Us</h4>
-                <p className="text-white/80 text-sm">
-                  Email us and we reach back less than 24h
-                </p>
-                <a
-                  href="mailto:hello@duocom.ee"
-                  className="underline underline-offset-2 text-white"
-                >
-                  hello@duocom.ee
-                </a>
-              </CTABox>
-
-              <CTABox gradient="teal">
-                <h4 className="text-white font-medium">WhatsApp us</h4>
-                <p className="text-white/80 text-sm">
-                  One of the fastest way to reach us
-                </p>
-                <span className="text-white underline underline-offset-2">
-                  +372 5308 7885
-                </span>
-              </CTABox>
-            </div>
-
-            {/* RIGHT: logo-koht + pealkiri + vorm */}
-            <div className="flex flex-col">
-              {/* Logo rida: AINULT KOHT (placeholder) */}
-              <div className="flex items-center gap-3 mb-4">
-                <div
-                  className="h-9 w-9 rounded-full border border-white/15 bg-white/10"
-                  aria-label="Logo placeholder"
-                />
-                <span
-                  className={`${orbitron.className} text-white/80 text-[18px]`}
-                >
-                  DuoCom
-                </span>
-              </div>
-
+            {/* RIGHT: pealkiri + vorm (📱 order-1, 💻 order-2) */}
+            <div className="flex flex-col order-1 lg:order-2">
               {/* Pealkirjad */}
               <div className="mb-5">
                 <h1 className="text-white text-[22px] md:text-[24px] font-medium leading-tight">
@@ -80,8 +30,7 @@ export default function Contact() {
                 <p
                   className={`${inter.className} mt-2 text-xs font-medium bg-gradient-to-r from-[#7A7A8A] via-[#BDBDBD] to-[#837C8E] bg-clip-text text-transparent`}
                 >
-                  Powered by Next.js — for speed, stability, and seamless user
-                  journeys
+                  Powered by Next.js — for speed, stability, and seamless user journeys
                 </p>
               </div>
 
@@ -93,13 +42,14 @@ export default function Contact() {
                   alert("Form submitted (demo)");
                 }}
               >
-                {/* Name + Email (kõrvuti) */}
+                {/* Name + Email */}
                 <Field id="name" label="Name" placeholder="Your name" />
                 <Field
                   id="email"
                   type="email"
                   label="Email"
                   placeholder="you@company.com"
+                  defaultValue={prefillEmail}   // 👈 täidame automaatselt
                 />
 
                 {/* Subject (täislaius) */}
@@ -109,12 +59,7 @@ export default function Contact() {
 
                 {/* Message (täislaius) */}
                 <div className="md:col-span-2">
-                  <TextAreaField
-                    id="message"
-                    label="Your message"
-                    rows={5}
-                    placeholder="Write your message..."
-                  />
+                  <TextAreaField id="message" label="Your message" rows={5} placeholder="Write your message..." />
                 </div>
 
                 {/* Divider */}
@@ -128,7 +73,7 @@ export default function Contact() {
                   <Checkbox id="apps" label="Applications" />
                 </div>
 
-                {/* Terms + Submit (täislaius) */}
+                {/* Terms + Submit */}
                 <div className="md:col-span-2 flex flex-col gap-4 mt-1">
                   <label className="inline-flex items-start gap-2 text-[12px] text-white/70">
                     <input
@@ -147,6 +92,31 @@ export default function Contact() {
                   </button>
                 </div>
               </form>
+            </div>
+
+            {/* LEFT: 3 kaarti (📱 order-2, 💻 order-1) */}
+            <div className="flex flex-col gap-5 order-2 lg:order-1">
+              <CTABox>
+                <h4 className="text-white font-medium">Book Zoom Call</h4>
+                <p className="text-white/80 text-sm">Choose preferred time for you</p>
+                <Link href="/book" className="underline underline-offset-2 text-white">
+                  Calendly.com/Duocom
+                </Link>
+              </CTABox>
+
+              <CTABox gradient="pink">
+                <h4 className="text-white font-medium">Email Us</h4>
+                <p className="text-white/80 text-sm">Email us and we reach back less than 24h</p>
+                <a href="mailto:hello@duocom.ee" className="underline underline-offset-2 text-white">
+                  hello@duocom.ee
+                </a>
+              </CTABox>
+
+              <CTABox gradient="teal">
+                <h4 className="text-white font-medium">WhatsApp us</h4>
+                <p className="text-white/80 text-sm">One of the fastest way to reach us</p>
+                <span className="text-white underline underline-offset-2">+372 5308 7885</span>
+              </CTABox>
             </div>
           </div>
         </div>
@@ -180,11 +150,13 @@ function Field({
   label,
   type = "text",
   placeholder,
+  defaultValue,
 }: {
   id: string;
   label: string;
   type?: string;
   placeholder?: string;
+  defaultValue?: string;          // 👈 lubame defaultValue
 }) {
   return (
     <div className="flex flex-col gap-1">
@@ -196,6 +168,7 @@ function Field({
         name={id}
         type={type}
         placeholder={placeholder}
+        defaultValue={defaultValue}  // 👈 kasutame siin
         className="h-10 rounded-md border border-white/20 bg-black/30 text-white placeholder-white/50 px-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B89EFF]"
       />
     </div>
