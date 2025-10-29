@@ -1,9 +1,224 @@
-import React from 'react'
+'use client';
 
-function page() {
+import Image from 'next/image';
+import { motion } from 'framer-motion';
+import FaqSection from '@/components/sections/FaqSection';
+import { EmailForm } from '@/components/hero/EmailForm';
+
+const FadeIn: React.FC<React.PropsWithChildren<{ delay?: number }>> = ({ children, delay = 0 }) => (
+  <motion.div
+    initial={{ opacity: 0, y: 16 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ amount: 0.3, once: false }}
+    transition={{ duration: 0.6, ease: 'easeOut', delay }}
+  >
+    {children}
+  </motion.div>
+);
+
+export default function MvpsPage() {
   return (
-    <div>page</div>
-  )
-}
+    <div className="relative bg-black text-white">
+      {/* global soft beams to mimic the screenshot */}
+      <div className="pointer-events-none absolute left-[-20%] top-[30%] h-[60vh] w-[70vw] -rotate-12 rounded-full bg-fuchsia-700/10 blur-3xl" />
+      <div className="pointer-events-none absolute right-[-25%] top-[55%] h-[70vh] w-[70vw] rotate-12 rounded-full bg-violet-700/20 blur-3xl" />
 
-export default page
+      {/* ============ HERO ============ */}
+      <section className="relative flex min-h-[860px] items-center overflow-hidden">
+        {/* subtle corner glow */}
+        <div className="pointer-events-none absolute -left-24 -top-24 h-[420px] w-[420px] rounded-full bg-fuchsia-600/15 blur-3xl" />
+
+        <div className="relative z-10 mx-auto flex w-full max-w-7xl items-center justify-between gap-10 px-6">
+          {/* left – copy */}
+          <div className="max-w-[560px]">
+            <h1 className="text-5xl font-medium leading-tight">
+              <span className="bg-gradient-to-r from-fuchsia-300 via-white to-white bg-clip-text text-transparent">
+                Startup MVPs
+              </span>
+            </h1>
+
+            <p className="mt-4 text-[16px] text-zinc-300">
+              Validate your idea fast. We design and build lean MVPs with a production-grade
+              Next.js stack, so you can ship in weeks—not months—and learn from real users.
+            </p>
+
+            <ul className="mt-6 grid grid-cols-2 gap-3 text-sm text-zinc-300">
+              <li>✔ Launch in 2–6 weeks</li>
+              <li>✔ Clean, scalable code</li>
+              <li>✔ Auth, payments, dashboards</li>
+              <li>✔ CMS & API integrations</li>
+            </ul>
+
+            <div className="mt-8 flex items-center gap-3">
+              <EmailForm gradient={{ from: '#8b5cf6', to: '#db2777' }} />
+            </div>
+          </div>
+
+          {/* right – hero mockup */}
+          <div className="relative w-[50%] max-w-[640px]">
+            <div className="pointer-events-none absolute -right-10 -top-8 h-[420px] w-[420px] rounded-full bg-fuchsia-500/25 blur-3xl" />
+            <Image
+              src="/mockups/mvp-hero.png"
+              alt="MVP hero mockup"
+              width={1200}
+              height={800}
+              className="relative z-10 rounded-2xl object-contain shadow-2xl"
+              priority
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* ============ TECH STRIP ============ */}
+      <section className="relative">
+        <div className="mx-auto max-w-[1282px] px-6 py-10">
+          <p className="mx-auto max-w-3xl text-center text-[15px] text-zinc-300">
+            We primarily use the Next.js framework and pick the right CMS for the job (Sanity, Payload, or Medusa).
+            The stack is chosen for speed today and flexibility tomorrow.
+          </p>
+
+          <div className="mt-10 grid grid-cols-2 gap-6 text-center text-sm text-zinc-400 md:grid-cols-6">
+            {[
+              { k: 'Next.js', d: 'App Router, Server Actions' },
+              { k: 'TypeScript', d: 'Strict by default' },
+              { k: 'Tailwind', d: 'Design system ready' },
+              { k: 'Prisma', d: 'MySQL/Postgres' },
+              { k: 'Auth', d: 'NextAuth / custom' },
+              { k: 'Payments', d: 'Stripe / Montonio' },
+            ].map((t) => (
+              <div key={t.k} className="rounded-xl border border-white/10 bg-white/[0.02] px-4 py-5">
+                <div className="font-medium text-white">{t.k}</div>
+                <div className="mt-1 text-xs text-zinc-400">{t.d}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ============ MVP FOR WHAT ============ */}
+      <section className="relative">
+        <div className="mx-auto grid max-w-[1282px] grid-cols-1 items-start gap-10 px-6 py-20 md:grid-cols-[320px,1fr]">
+          {/* cube/3D on the left */}
+          <div className="relative mx-auto md:mx-0">
+            <div className="pointer-events-none absolute -left-10 -top-10 h-64 w-64 rounded-full bg-fuchsia-600/20 blur-3xl" />
+            <Image
+              src="/mockups/mvp-cube.png"
+              alt="3D cube"
+              width={260}
+              height={260}
+              className="relative z-10 object-contain"
+            />
+          </div>
+
+          {/* copy on the right */}
+          <div className="max-w-[640px]">
+            <h2 className="mb-4 text-3xl font-semibold">MVP — for what?</h2>
+            <p className="text-zinc-300">
+              Whether you’re pitching investors, testing a new revenue stream, or validating
+              core features with early adopters — an MVP reduces risk and focuses spend where
+              it matters: on learning.
+            </p>
+            <ul className="mt-6 grid grid-cols-1 gap-3 text-sm text-zinc-300 md:grid-cols-2">
+              <li>• SaaS dashboards & admin tools</li>
+              <li>• Marketplaces & job boards</li>
+              <li>• E-commerce experiments</li>
+              <li>• Internal platforms & portals</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* ============ WORK PROCESS ============ */}
+      <section className="relative">
+        <div className="mx-auto max-w-[980px] px-6 py-8">
+          <h3 className="mb-10 text-center text-lg tracking-wide text-zinc-300">Work process</h3>
+
+          <div className="mx-auto grid max-w-[760px] grid-cols-1 gap-6">
+            {[
+              {
+                t: 'Plan',
+                d: 'Scope the MVP, define the smallest set of features that prove value. User stories, acceptance criteria, milestones.',
+                icon: '/mockups/step-plan.png',
+              },
+              {
+                t: 'Build',
+                d: 'Design the core flows, implement the backend & UI, connect auth, payments and the CMS. Ship to staging.',
+                icon: '/mockups/step-build.png',
+              },
+              {
+                t: 'Iterate',
+                d: 'Release to early users, track analytics, fix critical issues, and iterate quickly based on feedback.',
+                icon: '/mockups/step-iterate.png',
+              },
+            ].map((card, i) => (
+              <FadeIn key={card.t} delay={i * 0.06}>
+                <div className="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02] p-5 transition">
+                  <div className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-fuchsia-600/10 opacity-0 blur-3xl transition group-hover:opacity-100" />
+                  <div className="flex items-start gap-4">
+                    <div className="relative h-12 w-12 shrink-0">
+                      <Image
+                        src={card.icon}
+                        alt={card.t}
+                        fill
+                        className="object-contain"
+                      />
+                    </div>
+                    <div>
+                      <div className="mb-1 text-white">{card.t}</div>
+                      <p className="text-sm leading-relaxed text-zinc-300">{card.d}</p>
+                    </div>
+                  </div>
+                </div>
+              </FadeIn>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ============ QUOTE / HINNAPAKKUMINE ============ */}
+      <section className="relative">
+        <div className="mx-auto max-w-[560px] px-6 py-20">
+          <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02] p-6">
+            <div className="pointer-events-none absolute -left-20 top-0 h-60 w-60 rounded-full bg-fuchsia-500/20 blur-3xl" />
+            <h4 className="mb-2 text-lg font-semibold">Ready to build?</h4>
+            <p className="mb-5 text-sm text-zinc-300">
+              Tell us about your idea and must-have features. We’ll suggest a lean scope and timeline.
+            </p>
+            <EmailForm gradient={{ from: '#8b5cf6', to: '#db2777' }} />
+          </div>
+        </div>
+      </section>
+
+      {/* ============ FAQ ============ */}
+      <FaqSection
+        title="Got any questions? We have answers."
+        subtitle="Everything about MVP scope, timeline, and tech."
+        items={[
+          {
+            q: 'How fast can you launch?',
+            a: 'Simple MVPs in 2–4 weeks. More complex scopes (integrations, multi-role dashboards) land in 4–8 weeks.',
+          },
+          {
+            q: 'What’s included by default?',
+            a: 'Auth, user roles, CRUD for your core entities, clean UI, analytics, and a production-ready deployment.',
+          },
+          {
+            q: 'Who owns the code?',
+            a: 'You do. We deliver a private Git repo and full access to infrastructure, plus docs on how to run it.',
+          },
+          {
+            q: 'Can we continue building after launch?',
+            a: 'Absolutely. We can stay on as your product team or hand off to your developers with a smooth transition.',
+          },
+          {
+            q: 'Do you help with fundraising demos?',
+            a: 'Yes — demo environments, scripted data, and pitch-friendly dashboards to show traction and potential.',
+          },
+        ]}
+      />
+
+      {/* subtle footer spacer */}
+      <div className="h-12" />
+    </div>
+  );
+}

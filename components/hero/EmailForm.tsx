@@ -1,14 +1,54 @@
-import { Input } from "@/components/ui/input"
-import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
+import * as React from "react";
 
-export function EmailForm() {
+type Gradient = {
+  /** CSS värv (nt "#C22B89" | "rgb(…)" | "hsl(…)" ) */
+  from?: string;
+  via?: string;      // valikuline – kui jätad vahele, tehakse 2-värviline gradient
+  to?: string;
+  /** CSS nurk, nt "90deg" või "to right". Vaikimisi 90deg (vasak → parem) */
+  angle?: string;
+};
+
+type EmailFormProps = {
+  /** Üle kirjuta ääre- (border) gradienti värvid */
+  gradient?: Gradient;
+  /** Lisa oma className, kui tahad märkeid/suurust muuta */
+  className?: string;
+  /** submit handler (nt vormi saatmine) */
+  onSubmit?: React.FormEventHandler<HTMLFormElement>;
+};
+
+export function EmailForm({
+  gradient,
+  className,
+  onSubmit,
+}: EmailFormProps) {
+  // Vaikeväärtused = sinu senine gradient
+  const from = gradient?.from ?? "#C22B89";
+  const via  = gradient?.via  ?? "#498DAA";
+  const to   = gradient?.to   ?? "#A76BF2";
+  const angle = gradient?.angle ?? "90deg";
+
+  // Kui via puudub, teeme 2-värvilise gradienti
+  const bg = via
+    ? `linear-gradient(${angle}, ${from}, ${via}, ${to})`
+    : `linear-gradient(${angle}, ${from}, ${to})`;
+
   return (
     <form
-      className="relative flex items-center w-[367px] h-[50px] rounded-full p-[1px] mb-5
-                 bg-gradient-to-r from-[#C22B89] via-[#498DAA] to-[#A76BF2]"
+      onSubmit={onSubmit}
+      className={[
+        // mõõdud/raadius/1px “border”
+        "relative mb-5 h-[50px] w-[367px] rounded-full p-[1px]",
+        className ?? "",
+      ].join(" ")}
+      // gradient läheb otse inline-stiilina, et saaks värve dünaamiliselt muuta
+      style={{ background: bg }}
     >
-      {/* sisemine kiht musta taustaga, et gradient paistaks ainult ääres */}
-      <div className="flex items-center flex-1 h-full rounded-full px-2 bg-black">
+      {/* sisemine must taust – gradient jääb nähtavaks ainult ääres */}
+      <div className="flex h-full flex-1 items-center rounded-full bg-black px-2">
         <Input
           type="email"
           placeholder="Enter Your Email"
@@ -17,11 +57,11 @@ export function EmailForm() {
         <Button
           type="submit"
           variant="secondary"
-          className="rounded-full bg-white text-black font-medium px-8 h-10 ml-2"
+          className="ml-2 h-10 rounded-full bg-white px-8 font-medium text-black"
         >
           <h3>Lets Talk</h3>
         </Button>
       </div>
     </form>
-  )
+  );
 }
