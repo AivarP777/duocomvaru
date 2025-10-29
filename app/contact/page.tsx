@@ -1,10 +1,14 @@
+// app/contact/page.tsx
+import { Suspense } from "react";
 import Contact from "@/components/contact/Contact";
+
+export const dynamic = "force-dynamic"; // or: export const revalidate = 0;
 
 export default function ContactPage() {
   return (
     <main className="relative min-h-screen text-white overflow-hidden">
       {/* BG image separate layer */}
-      <div className="absolute inset-0 bg-[url('/backgrounds/contactbg.png')] bg-cover bg-center bg-no-repeat opacity-1000" />
+      <div className="absolute inset-0 bg-[url('/backgrounds/contactbg.png')] bg-cover bg-center bg-no-repeat opacity-100" />
 
       {/* TOP fade */}
       <div className="pointer-events-none absolute inset-x-0 top-0 h-24 sm:h-36 md:h-48 bg-gradient-to-b from-black to-transparent z-0" />
@@ -17,7 +21,9 @@ export default function ContactPage() {
 
       {/* sisu */}
       <div className="relative z-10">
-        <Contact />
+        <Suspense fallback={<div className="h-40" />}>
+          <Contact />
+        </Suspense>
       </div>
     </main>
   );

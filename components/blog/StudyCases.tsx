@@ -1,59 +1,46 @@
-'use client';
+"use client";
 
-import Image from 'next/image';
-import Link from 'next/link';
-import SectionTitle from '@/components/ui/SectionTitle';
-import CardShell from '@/components/ui/CardShell';
-import HorizontalSlider from '@/components/ui/HorizontalSlider';
+import Image from "next/image";
+import Link from "next/link";
+import SectionTitle from "@/components/ui/SectionTitle";
+import CardShell from "@/components/ui/CardShell";
+import HorizontalSlider from "@/components/ui/HorizontalSlider";
 
-type CaseCard = {
+type PostCard = {
   slug: string;
   title: string;
   excerpt: string;
   category: string;
-  date: string;
   author: string;
   image: string;
 };
 
-const demo: CaseCard = {
-  slug: 'case-node-hosting',
-  title: 'Affordable NodeJS Hosting – What You Need to Know',
-  excerpt:
-    'When building a web application, the question of hosting inevitably comes up ipsum ibrum jne.',
-  category: 'nodejs-hosting',
-  date: '07/22/2025',
-  author: 'Erik@duocom.ee',
-  image: '/backgrounds/duocomabout.png',
-};
-
-const items: CaseCard[] = Array.from({ length: 8 }).map((_, i) => ({
-  ...demo,
-  slug: demo.slug + '-' + i,
-}));
-
-export default function StudyCases({ data = items }: { data?: CaseCard[] }) {
+export default function StudyCases({
+  title = "Study Cases",
+  data = [],
+}: {
+  title?: string;
+  data?: PostCard[];
+}) {
   return (
-    <section className="py-14">
-      <div className="mx-auto max-w-[1200px] px-4 md:px-0">
-        <SectionTitle>Study cases</SectionTitle>
+    <section className="py-12 text-white">
+      <div className="mx-auto max-w-[1200px] px-5 md:px-0">
+        <SectionTitle>{title}</SectionTitle>
 
-        {/* 📱 mobiilis külgpadi nooledele; desktopis jääb nagu enne */}
-        <HorizontalSlider pad={false} className="mt-6 px-5 sm:px-0">
+        <HorizontalSlider pad={false} className="mt-8 px-5 sm:px-0" gapClass="gap-6">
           {data.map((p) => (
-            <Link key={p.slug} href={`/cases/${p.slug}`} className="group block">
+            <Link key={p.slug} href={`/blog/${p.slug}`} className="block group">
               <CardShell
                 className="
                   shrink-0
-                  mx-auto sm:mx-0                  /* 📱 hoia kaart keskel */
-                  w-[72vw]                          /* 📱 kitsam kaart → nooled mahuvad kõrvale */
-                  xs:w-[76vw]
-                  sm:w-[420px] md:w-[520px]         /* 💻 ei muutu */
+                  mx-auto sm:mx-0
+                  w-[72vw] xs:w-[76vw]
+                  sm:w-[420px] md:w-[520px]
                   p-3 sm:p-4
                 "
               >
-                {/* pilt üleval, tekst all */}
                 <div className="grid grid-cols-1 gap-3 sm:gap-4">
+                  {/* 🖼️ Image */}
                   <div className="relative h-[160px] xs:h-[170px] sm:h-[200px] md:h-[220px] rounded-[12px] overflow-hidden">
                     <Image
                       src={p.image}
@@ -63,20 +50,22 @@ export default function StudyCases({ data = items }: { data?: CaseCard[] }) {
                     />
                   </div>
 
+                  {/* 📝 Text */}
                   <div className="pr-0">
-                    <span className="text-xs text-[#AFAFAF]">{p.category}</span>
+                    <span className="text-xs text-[#AFAFAF] uppercase tracking-wide">
+                      {p.category}
+                    </span>
 
                     <h4 className="text-white text-[18px] sm:text-[20px] md:text-[22px] leading-[24px] sm:leading-[27px] md:leading-[30px] mt-1 line-clamp-2">
                       {p.title}
                     </h4>
 
-                    <p className="text-[#AFAFAF] text-[14px] sm:text-[16px] md:text-[16px] leading-[20px] sm:leading-[22px] mt-1 line-clamp-2">
+                    <p className="text-[#AFAFAF] text-[14px] sm:text-[16px] leading-[20px] sm:leading-[22px] mt-1 line-clamp-2">
                       {p.excerpt}
                     </p>
 
-                    <div className="mt-2 text-xs sm:text-[12px] text-[#AFAFAF] flex flex-wrap items-center gap-2 sm:gap-3">
-                      <span className="truncate max-w-[60%] sm:max-w-none">{p.author}</span>
-                      <span className="opacity-60">{p.date}</span>
+                    <div className="mt-2 text-xs sm:text-[12px] text-[#AFAFAF]">
+                      {p.author}
                     </div>
                   </div>
                 </div>
