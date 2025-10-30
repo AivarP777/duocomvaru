@@ -11,14 +11,21 @@ import * as THREE from 'three';
 import { Canvas, useThree } from '@react-three/fiber';
 import { RoundedBox, OrbitControls } from '@react-three/drei';
 
+// put this near the top, under imports
+type VibrateCapable = Navigator & {
+  vibrate: (pattern: number | number[]) => boolean;
+};
+
+
+
+
 const spacing = 1.05;
 
 /** Narrow Navigator when vibrate is supported */
-function supportsVibrate(n: Navigator): n is Navigator & {
-  vibrate: (pattern: number | number[]) => boolean;
-} {
-  // runtime check; TS narrows via type predicate
-  return typeof (n as any).vibrate === 'function';
+
+function supportsVibrate(n: Navigator): n is VibrateCapable {
+  // no `any`: narrow via a safe structural check
+  return typeof (n as { vibrate?: unknown }).vibrate === 'function';
 }
 
 /* === Kuubikute klaster === */
@@ -149,11 +156,11 @@ export default function CubeScene() {
 
   const [rotateEnabled, setRotateEnabled] = useState(false);
 
-  const vibrate = (ms: number) => {
-    if (typeof navigator !== 'undefined' && supportsVibrate(navigator)) {
-      navigator.vibrate(ms);
-    }
-  };
+ const vibrate = (ms: number) => {
+  if (typeof navigator !== 'undefined' && supportsVibrate(navigator)) {
+    navigator.vibrate(ms);
+  }
+};
 
   const toggleRotate = () => {
     setRotateEnabled((prev) => {
