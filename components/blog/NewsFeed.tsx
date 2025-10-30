@@ -26,30 +26,30 @@ const demo: Post = {
   image: "/backgrounds/duocomabout.png",
 };
 
-// parem veerg: 3 kaarti (mitte 2)
+// parem veerg: 3 kaarti
 const rightThree: Post[] = Array.from({ length: 3 }).map((_, i) => ({
   ...demo,
   slug: `${demo.slug}-r${i + 1}`,
 }));
 
-// ...same imports & types...
-
 export default function NewsFeed({
   hero = demo,
   side = rightThree,
 }: { hero?: Post; side?: Post[] }) {
-  // ensure we never render more than 3 total (1 hero + 2 side)
-  const sideLimited = (side ?? []).slice(0, 2);
+  // renderda maksimaalselt 3 paremale
+  const sideLimited = (side ?? []).slice(0, 3);
 
   return (
     <section className="py-12">
       <SectionTitle center>News and Feed</SectionTitle>
 
+      {/* Suurel ekraanil: 2 veergu; vasak = suur, parem = 3 rida.
+          Kõrgus on mõlemal veerul ühtne: h-[330px] md:h-[560px] */}
       <div className="mt-8 grid grid-cols-1 lg:grid-cols-[1fr_480px] gap-6">
         {/* Big left */}
         <Link href={`/blog/${hero.slug}`} className="group">
-          <CardShell className="p-3">
-            <div className="relative h-[330px] md:h-[560px] rounded-[12px] overflow-hidden">
+          <CardShell className="p-3 h-[330px] md:h-[560px]">
+            <div className="relative w-full h-full rounded-[12px] overflow-hidden">
               <Image
                 src={hero.image}
                 alt={hero.title}
@@ -58,7 +58,6 @@ export default function NewsFeed({
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
               <div className="absolute left-5 bottom-5 right-5 space-y-2">
-                
                 <h3 className="text-white text-2xl md:text-[40px] md:leading-[50px] max-w-[540px]">
                   {hero.title}
                 </h3>
@@ -70,21 +69,25 @@ export default function NewsFeed({
           </CardShell>
         </Link>
 
-        {/* Right stack (2) */}
-        <div className="grid gap-6">
+        {/* Right stack (3) — 3 rida, kogukõrgus = vasak veerg */}
+        <div className="grid grid-rows-3 gap-6 h-[330px] md:h-[560px]">
           {sideLimited.map((p) => (
-            <Link href={`/blog/${p.slug}`} key={p.slug} className="group">
-              <CardShell className="p-3">
-                <div className="grid grid-cols-[140px_1fr] gap-3 items-center">
-                  <div className="relative h-[120px] rounded-[12px] overflow-hidden">
+            <Link href={`/blog/${p.slug}`} key={p.slug} className="group min-h-0">
+              <CardShell className="p-3 h-full">
+                {/* Täida terve rea kõrgus */}
+                <div className="grid grid-cols-[140px_1fr] gap-3 items-center h-full">
+                  {/* Pildi kolumn venib vertikaalselt, et rida oleks ühtlane */}
+                  <div className="relative h-full rounded-[12px] overflow-hidden min-h-0">
                     <Image
                       src={p.image}
                       alt={p.title}
                       fill
-                      className="object-cover group-hover:scale-[1.05] transition-transform"
+                      className="object-cover transition-transform group-hover:scale-[1.05]"
                     />
                   </div>
-                  <div className="pr-2">
+
+                  {/* Tekstiplokk, lõikame liigselt teksti, et rida ei veniks */}
+                  <div className="pr-2 min-h-0 flex flex-col">
                     <span className="text-[12px] text-[#AFAFAF]">{p.category}</span>
                     <h4 className="text-white text-[20px] leading-[27px] mt-1 line-clamp-2">
                       {p.title}

@@ -1,27 +1,53 @@
-import { Input } from "@/components/ui/input"
-import { Button } from "@/components/ui/button"
+"use client";
+
+import { useRouter } from "next/navigation";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
+import { useState } from "react";
 
 export function EmailForm() {
+  const router = useRouter();
+  const [email, setEmail] = useState("");
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!email) return;
+    router.push(`/contact?email=${encodeURIComponent(email)}`);
+  };
+
   return (
     <form
-      className="relative flex items-center w-[367px] h-[50px] rounded-full p-[1px] mb-5
-                 bg-gradient-to-r from-[#C22B89] via-[#498DAA] to-[#A76BF2]"
+      onSubmit={handleSubmit}
+      className="relative flex items-center w-full max-w-[367px] h-[50px] rounded-full p-[1px] mb-5
+                 bg-gradient-to-r from-[#C22B89] via-[#498DAA] to-[#A76BF2]
+                 shadow-[0_0_15px_rgba(167,107,242,0.4)] animate-fade-up
+                 max-sm:max-w-[300px] max-sm:h-[44px]"
     >
-      {/* sisemine kiht musta taustaga, et gradient paistaks ainult ääres */}
-      <div className="flex items-center flex-1 h-full rounded-full px-2 bg-black">
+      <div
+        className="flex items-center flex-1 h-full rounded-full px-2 bg-black/90
+                   max-sm:px-2 max-sm:h-[42px]"
+      >
         <Input
           type="email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
           placeholder="Enter Your Email"
-          className="flex-1 border-none bg-transparent text-white placeholder:text-zinc-300 focus-visible:ring-0 focus-visible:ring-offset-0"
+          className="flex-1 border-none bg-transparent text-white placeholder:text-zinc-300
+                     focus-visible:ring-0 focus-visible:ring-offset-0
+                     rounded-[999px] max-sm:text-[14px]"
         />
         <Button
           type="submit"
           variant="secondary"
-          className="rounded-full bg-white text-black font-medium px-8 h-10 ml-2"
+          className="rounded-full bg-white text-black font-medium px-7 h-[38px] ml-2
+                     transition-all duration-300 cursor-pointer
+                     hover:shadow-[0_0_12px_rgba(255,255,255,0.6)] hover:scale-[1.03]
+                     max-sm:px-6 max-sm:h-[36px] max-sm:text-[14px]
+                     max-sm:translate-x-[4px]"  /* 📱 nihutab ainult telefonis paremale */
         >
-          <h3>Lets Talk</h3>
+          Let’s Talk
         </Button>
       </div>
     </form>
-  )
+  );
 }
