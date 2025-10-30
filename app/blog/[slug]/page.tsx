@@ -23,14 +23,9 @@ type PostDTO = {
 
 const postBySlugQuery = groq`
 *[_type == "post" && slug.current == $slug][0]{
-  _id,
-  title,
-  publishedAt,
-  author->{ name },
+  _id, title, publishedAt, author->{ name },
   categories[]->{ title, "slug": slug.current },
-  mainImage{..., asset->},
-  body,
-  slug
+  mainImage{..., asset->}, body, slug
 }
 `;
 
@@ -39,6 +34,7 @@ const allSlugsQuery = groq`
 `;
 
 export default async function BlogPostPage(
+ 
   { params }: { params: { slug: string } }
 ) {
   const post = await sanityFetch<PostDTO | null>({
@@ -73,9 +69,7 @@ export default async function BlogPostPage(
         date={
           post.publishedAt
             ? new Date(post.publishedAt).toLocaleDateString('en-GB', {
-                day: '2-digit',
-                month: 'short',
-                year: 'numeric',
+                day: '2-digit', month: 'short', year: 'numeric',
               })
             : undefined
         }
