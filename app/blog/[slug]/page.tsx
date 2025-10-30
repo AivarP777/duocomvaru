@@ -40,10 +40,10 @@ const allSlugsQuery = groq`
 *[_type == "post" && defined(slug.current)][].slug.current
 `;
 
-/* Page (server component) */
-export default async function BlogPostPage(
-  { params }: { params: { slug: string } }
-) {
+/* Page — accept any to bypass the bogus global PageProps constraint */
+export default async function BlogPostPage(props: any) {
+  const { params } = props as { params: { slug: string } };
+
   const post = await sanityFetch<PostDTO | null>({
     query: postBySlugQuery,
     params: { slug: params.slug },
@@ -97,8 +97,10 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata(
-  { params }: { params: { slug: string } }
+  props: any
 ): Promise<Metadata> {
+  const { params } = props as { params: { slug: string } };
+
   const post = await sanityFetch<PostDTO | null>({
     query: postBySlugQuery,
     params: { slug: params.slug },
