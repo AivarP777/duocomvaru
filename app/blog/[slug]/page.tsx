@@ -7,15 +7,9 @@ import PostView from '@/components/blog/PostView';
 import type { PortableTextBlock } from '@portabletext/types';
 import type { SanityImageSource } from '@sanity/image-url/lib/types/types';
 
-// ISR
 export const revalidate = 60;
 
-/* ── Types ── */
-type Category = {
-  title?: string;
-  slug?: string;
-};
-
+type Category = { title?: string; slug?: string };
 type PostDTO = {
   _id: string;
   title: string;
@@ -27,7 +21,6 @@ type PostDTO = {
   slug?: { current?: string };
 };
 
-/* ── GROQ ── */
 const postBySlugQuery = groq`
 *[_type == "post" && slug.current == $slug][0]{
   _id,
@@ -45,7 +38,6 @@ const allSlugsQuery = groq`
 *[_type == "post" && defined(slug.current)][].slug.current
 `;
 
-/* ── Page (server component) ── */
 export default async function BlogPostPage(
   { params }: { params: { slug: string } }
 ) {
@@ -95,7 +87,6 @@ export default async function BlogPostPage(
   );
 }
 
-/* ── SSG helpers ── */
 export async function generateStaticParams() {
   const slugs = await sanityFetch<string[]>({ query: allSlugsQuery, revalidate: 300 });
   return (slugs ?? []).map((slug) => ({ slug }));
