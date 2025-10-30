@@ -1,6 +1,4 @@
 // app/blog/[slug]/page.tsx
-'use client';
-
 import { groq } from 'next-sanity';
 import type { Metadata } from 'next';
 import { sanityFetch } from '@/sanity/lib/fetch';
@@ -9,10 +7,10 @@ import PostView from '@/components/blog/PostView';
 import type { PortableTextBlock } from '@portabletext/types';
 import type { SanityImageSource } from '@sanity/image-url/lib/types/types';
 
-// Static regeneration (ISR)
+// ISR
 export const revalidate = 60;
 
-/* ───────────────────────────────── Types ───────────────────────────────── */
+/* ── Types ── */
 type Category = {
   title?: string;
   slug?: string;
@@ -29,7 +27,7 @@ type PostDTO = {
   slug?: { current?: string };
 };
 
-/* ───────────────────────────────── GROQ ───────────────────────────────── */
+/* ── GROQ ── */
 const postBySlugQuery = groq`
 *[_type == "post" && slug.current == $slug][0]{
   _id,
@@ -47,8 +45,7 @@ const allSlugsQuery = groq`
 *[_type == "post" && defined(slug.current)][].slug.current
 `;
 
-/* ────────────────────────────── Page (NO generics) ─────────────────────── */
-// IMPORTANT: keep this signature concrete to avoid the broken global PageProps issue.
+/* ── Page (server component) ── */
 export default async function BlogPostPage(
   { params }: { params: { slug: string } }
 ) {
@@ -66,10 +63,9 @@ export default async function BlogPostPage(
     );
   }
 
-  const heroUrl =
-    post.mainImage
-      ? urlFor(post.mainImage).width(1600).height(900).fit('crop').url()
-      : '/fallback.jpg';
+  const heroUrl = post.mainImage
+    ? urlFor(post.mainImage).width(1600).height(900).fit('crop').url()
+    : '/fallback.jpg';
 
   const categories =
     post.categories?.map((c) => ({
@@ -99,7 +95,7 @@ export default async function BlogPostPage(
   );
 }
 
-/* ───────────────────────────── SSG helpers ─────────────────────────────── */
+/* ── SSG helpers ── */
 export async function generateStaticParams() {
   const slugs = await sanityFetch<string[]>({ query: allSlugsQuery, revalidate: 300 });
   return (slugs ?? []).map((slug) => ({ slug }));
@@ -114,9 +110,7 @@ export async function generateMetadata(
     revalidate: 300,
   });
 
-  if (!post) {
-    return { title: 'Not found – Blog' };
-  }
+  if (!post) return { title: 'Not found – Blog' };
 
   const ogImage = post.mainImage
     ? urlFor(post.mainImage).width(1200).height(630).fit('crop').url()
