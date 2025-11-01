@@ -87,6 +87,19 @@ export default function PortfolioPage() {
               ]}
             />
           </div>
+                    <div className="mt-10 space-y-8 py-10">
+            <PortfolioTriple
+              title="GregorHargel"
+              siteLabel="www.gregorhargel.com"
+              siteHref="https://gregorhargel.com"
+              readMoreHref="/clients/intweb"
+              images={[
+                { src: '/backgrounds/gregmockup2.png' },
+                { src: '/backgrounds/gregmockup.png' },
+                { src: '/backgrounds/gregmockup5.png' },
+              ]}
+            />
+          </div>
         </div>
       </div>
     </main>
