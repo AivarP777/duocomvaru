@@ -11,7 +11,22 @@ import * as THREE from 'three';
 import { Canvas, useThree } from '@react-three/fiber';
 import { RoundedBox, OrbitControls } from '@react-three/drei';
 
+// put this near the top, under imports
+type VibrateCapable = Navigator & {
+  vibrate: (pattern: number | number[]) => boolean;
+};
+
+
+
+
 const spacing = 1.05;
+
+/** Narrow Navigator when vibrate is supported */
+
+function supportsVibrate(n: Navigator): n is VibrateCapable {
+  // no `any`: narrow via a safe structural check
+  return typeof (n as { vibrate?: unknown }).vibrate === 'function';
+}
 
 /* === Kuubikute klaster === */
 function CubeCluster() {
@@ -97,7 +112,7 @@ function distanceToFit(
   return Math.max(distV, distH) * buffer;
 }
 
-function AutoFrame({ targetRef }: { targetRef: React.RefObject<THREE.Object3D | null> }) {
+function AutoFrame({ targetRef }: { targetRef: React.RefObject<THREE.Group | null> }) {
   const { camera, size } = useThree();
 
   useLayoutEffect(() => {
@@ -131,25 +146,21 @@ function AutoFrame({ targetRef }: { targetRef: React.RefObject<THREE.Object3D | 
 
 /* === Põhikomp: Mobile-only "Rotate" + Scroll Overlay === */
 export default function CubeScene() {
-  const groupRef = useRef<THREE.Object3D | null>(null);
+  // tighten the ref type so you don’t need casts in JSX
+  const groupRef = useRef<THREE.Group | null>(null);
 
-  // tuvastame mobiili ainult kliendis (SSR-safe)
   const isMobile = useMemo(
     () => typeof window !== 'undefined' && window.innerWidth < 640,
     []
   );
 
-  // rotate režiim ainult mobiilis; desktopil pole seda vaja
   const [rotateEnabled, setRotateEnabled] = useState(false);
 
-  const vibrate = (ms: number) => {
-    if (typeof navigator !== 'undefined' && 'vibrate' in navigator) {
-      try {
-        // @ts-ignore
-        navigator.vibrate(ms);
-      } catch {}
-    }
-  };
+ const vibrate = (ms: number) => {
+  if (typeof navigator !== 'undefined' && supportsVibrate(navigator)) {
+    navigator.vibrate(ms);
+  }
+};
 
   const toggleRotate = () => {
     setRotateEnabled((prev) => {
@@ -159,14 +170,10 @@ export default function CubeScene() {
     });
   };
 
-  // OrbitControls:
-  // - desktopil: ALATI true (nagu enne)
-  // - mobiilis: true ainult rotate-režiimis
   const controlsEnabled = isMobile ? rotateEnabled : true;
 
   return (
     <div className="relative w-full h-full">
-      {/* Mobile-only režiimi nupp */}
       {isMobile && (
         <>
           <button
@@ -195,16 +202,8 @@ export default function CubeScene() {
         </>
       )}
 
-      {/* ⬇️ SCROLL OVERLAY — ainult mobiilis JA ainult siis, kui rotate pole sees.
-          See on läbipaistev kiht canvase kohal, millel pole ühtegi handlerit.
-          Selle peal sõrmega swipedes brauser kerib lehte normaalselt.
-       */}
       {isMobile && !rotateEnabled && (
-        <div
-          className="absolute inset-0 z-20 touch-pan-y"
-          // kindluse mõttes
-          style={{ background: 'transparent' }}
-        />
+        <div className="absolute inset-0 z-20 touch-pan-y" style={{ background: 'transparent' }} />
       )}
 
       <Canvas
@@ -212,13 +211,12 @@ export default function CubeScene() {
         gl={{ antialias: true, alpha: true }}
         dpr={[1, 2]}
         style={{ width: '100%', height: '100%' }}
-        // NB: canvasele ei pane touch-none; seda haldab overlay.
         className="block"
       >
         <ambientLight intensity={0.2} />
         <PurpleLights />
 
-        <group ref={groupRef as React.MutableRefObject<THREE.Object3D>}>
+        <group ref={groupRef}>
           <CubeCluster />
         </group>
 
