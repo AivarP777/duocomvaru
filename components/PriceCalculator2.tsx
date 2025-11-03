@@ -102,12 +102,13 @@ function SectionCard({ children, className = '' }: { children: React.ReactNode; 
 
 export default function PriceCalculator() {
   const [type, setType] = useState<ProjectType>('landing');
-  const [state, setState] = useState<Record<string, any>>({
-    // sensible defaults
-    pages: 5,
-    products: 50,
-    design: 'standard',
-  });
+type OptionValue = boolean | number | string;
+
+const [state, setState] = useState<Record<string, OptionValue>>({
+  pages: 5,
+  products: 50,
+  design: 'standard',
+});
   const [urgency, setUrgency] = useState<typeof URGENCY[number]['key']>('standard');
 
   // Compute price/time
