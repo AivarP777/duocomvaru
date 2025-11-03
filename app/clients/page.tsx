@@ -51,7 +51,7 @@ export default function PortfolioPage() {
               title="Sixapples"
               siteLabel="www.sixapples.ee"
               siteHref="https://sixapples.ee"
-              readMoreHref="/clients/intweb"
+              readMoreHref="https://duocom2.vercel.app/blog/sixapples-ee-new-website-by-duocom"
               images={[
                 { src: '/backgrounds/sixmockup.jpg' },  // vasak suur
                 { src: '/backgrounds/sixmockup2.jpg' }, // parem-ülemine
@@ -65,7 +65,7 @@ export default function PortfolioPage() {
               title="Leigri Puukoda"
               siteLabel="www.leigri.ee"
               siteHref="https://leigri.ee"
-              readMoreHref="/clients/intweb"
+              readMoreHref="https://duocom2.vercel.app/blog/leigri-ee-redesign-from-outdated-to-modern-built-by-duocom"
               images={[
                 { src: '/backgrounds/leigrimockup6.jpg' },
                 { src: '/backgrounds/leigrimockup5.jpg' },
@@ -79,7 +79,7 @@ export default function PortfolioPage() {
               title="Puidubutiik"
               siteLabel="www.puidubutiik.ee"
               siteHref="https://puidubutiik.ee"
-              readMoreHref="/clients/intweb"
+              readMoreHref="https://duocom2.vercel.app/blog/case-study-puidubutiik-ee-designing-a-clean-e-commerce-experience-for-wooden-furniture"
               images={[
                 { src: '/backgrounds/puidumockup6.png' },
                 { src: '/backgrounds/puidumockup5.png' },
@@ -92,7 +92,7 @@ export default function PortfolioPage() {
               title="GregorHargel"
               siteLabel="www.gregorhargel.com"
               siteHref="https://gregorhargel.com"
-              readMoreHref="/clients/intweb"
+              readMoreHref="https://duocom2.vercel.app/blog/client-spotlight-gregorhargel-com-a-minimal-and-elegant-portfolio-by-duocom"
               images={[
                 { src: '/backgrounds/gregmockup2.png' },
                 { src: '/backgrounds/gregmockup.png' },
