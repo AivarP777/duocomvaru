@@ -301,7 +301,43 @@ export default function EcommercePage() {
       </section>
 
       {/* PRICING */}
-      
+      <section className="mx-auto max-w-[1282px] px-6 pb-24">
+        <h3 className="mb-8 text-center text-2xl font-semibold text-white">Pricing</h3>
+        <div className="grid gap-6 md:grid-cols-3">
+          {[
+            {
+              name: 'Starter',
+              price: 'from €1,990',
+              list: ['Up to 20 products', 'Checkout + payments', 'Parcel lockers'],
+            },
+            {
+              name: 'Growth',
+              price: 'from €4,900',
+              list: ['Unlimited product catalog', 'Promotions & coupons', 'Integrations (API)'],
+            },
+            {
+              name: 'Custom',
+              price: 'On request',
+              list: ['B2B capabilities', 'ERP/WMS integrations', 'Custom features'],
+            },
+          ].map((card, i) => (
+            <FadeIn key={i} delay={i * 0.06}>
+              <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-6">
+                <div className="mb-2 text-white">{card.name}</div>
+                <div className="mb-4 text-2xl font-semibold text-white">{card.price}</div>
+                <ul className="space-y-1 text-sm text-gray-300">
+                  {card.list.map((li, idx) => (
+                    <li key={idx}>• {li}</li>
+                  ))}
+                </ul>
+                <button className="mt-6 w-full rounded-full bg-white px-4 py-2 text-sm font-medium text-black transition hover:bg-gray-200">
+                  Request a quote
+                </button>
+              </div>
+            </FadeIn>
+          ))}
+        </div>
+      </section>
 
       {/* FAQ */}
       <FaqSection
