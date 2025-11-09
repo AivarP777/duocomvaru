@@ -4,7 +4,7 @@ import { motion } from 'framer-motion'
 import WhatWeDo from "@/components/webservice/WhatWeDo";
 import FeatureShowcase from '@/components/sections/FeatureShowcase';
 import FaqSection from '@/components/sections/FaqSection';
-
+import { Smartphone, Code2, BarChart3 } from "lucide-react";
 const FadeIn: React.FC<React.PropsWithChildren<{delay?: number}>> = ({ children, delay = 0 }) => (
   <motion.div
     initial={{ opacity: 0, y: 16 }}
@@ -191,39 +191,44 @@ export default function Page() {
     <WhatWeDo />
 
  <FeatureShowcase
-        title="Features"
-        main={{
-          heading: 'SEO optimeerimine',
-          description:
-            'Teeme lehe Google’ile leitavaks ja kiireks mis toob omakorda palju kliente jadajada',
-          imageSrc: '/backgrounds/graph1.jpg',       // pane fail public/backgrounds/graph1.png
-          imageAlt: 'Analytics graph',
-          gradientFrom: '#841D5D',
-          gradientTo: '#654391',
-        }}
-        items={[
-          {
-            title: 'PWA function',
-            description:
-              'Lisame võimaluse salvestada leht äpina ja töötada offline',
-          },
-          {
-            title: 'Rätseplahendus',
-            description:
-              'Ise tehtud algusest lehed mis ei ole kasutatud valmis mallidel jne',
-          },
-          {
-            title: 'Statistika ja jälgimine',
-            description:
-              'Integreerime Google Analyticsi või Matomo',
-          },
-        ]}
-        theme={{
-          borderColor: '#2B2A2A',
-          titleColor: '#FEFEFE',
-          bodyColor: '#CDCDDD',
-        }}
-      />
+  title="Features"
+  main={{
+    heading: "SEO optimeerimine",
+    description:
+      "Teeme lehe Google’ile leitavaks ja kiireks, mis toob omakorda palju kliente.",
+    imageSrc: "/backgrounds/graph1.jpg",
+    imageAlt: "Analytics graph",
+    gradientFrom: "#841D5D",
+    gradientTo: "#654391",
+  }}
+  items={[
+    {
+      icon: Smartphone,
+      title: "PWA funktsioon",
+      description:
+        "Lisame võimaluse salvestada leht äpina ja töötada offline.",
+    },
+    {
+      icon: Code2,
+      title: "Rätseplahendus",
+      description:
+        "Täiesti käsitsi arendatud lehed — mitte valmis mallidel põhinevad.",
+    },
+    {
+      icon: BarChart3,
+      title: "Statistika ja jälgimine",
+      description:
+        "Integreerime Google Analyticsi või Matomo andmete kogumiseks ja analüüsiks.",
+    },
+  ]}
+  theme={{
+    borderColor: "#2B2A2A",
+    titleColor: "#FEFEFE",
+    bodyColor: "#CDCDDD",
+    iconGradientFrom: "#FB9AD5",
+    iconGradientTo: "#A76BF2",
+  }}
+/>
       
 <FaqSection
   title="Got any questions? We have answers"

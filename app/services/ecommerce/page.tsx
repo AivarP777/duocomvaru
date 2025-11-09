@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import FeatureShowcase from '@/components/sections/FeatureShowcase';
 import FaqSection from '@/components/sections/FaqSection';
 import { EmailForm } from '@/components/hero/EmailForm';
+import { CreditCard, Truck, Blocks } from "lucide-react";
 
 const FadeIn: React.FC<React.PropsWithChildren<{ delay?: number }>> = ({ children, delay = 0 }) => (
   <motion.div
@@ -228,40 +229,49 @@ export default function EcommercePage() {
       </section>
 
       {/* FEATURE SHOWCASE */}
-      <FeatureShowcase
-        title="Features"
-        main={{
-          heading: 'Fast checkout & scalable architecture',
-          description:
-            'An optimized cart and payment flow that reduces drop-offs. The architecture lets you add marketing pages, B2B price lists, and custom features as you grow.',
-          imageSrc: '/mockups/checkout.png',
-          imageAlt: 'Checkout flow',
-          gradientFrom: '#841D5D',
-          gradientTo: '#654391',
-        }}
-        items={[
-          {
-            title: 'Payment solutions',
-            description:
-              'Montonio, Stripe, MakeCommerce, bank links. Refunds and payment statuses via API.',
-          },
-          {
-            title: 'Shipping solutions',
-            description:
-              'Itella / Omniva / DPD — parcel lockers, courier, in-store pickup; smart, rule-based shipping rates.',
-          },
-          {
-            title: 'Headless CMS',
-            description:
-              'Sanity / Payload — products, categories, promotions, landings — all managed in one admin.',
-          },
-        ]}
-        theme={{
-          borderColor: '#2B2A2A',
-          titleColor: '#FEFEFE',
-          bodyColor: '#CDCDDD',
-        }}
-      />
+     <FeatureShowcase
+  title="Features"
+  main={{
+    heading: "Fast checkout & scalable architecture",
+    description:
+      "An optimized cart and payment flow that reduces drop-offs. The architecture lets you add marketing pages, B2B price lists, and custom features as you grow.",
+    imageSrc: "/mockups/checkout.png",
+    imageAlt: "Checkout flow",
+    gradientFrom: "#498DAA",
+    gradientTo: "#498DAA", // ühtlane taust (soovid gradiendi, pane nt '#498DAA' -> '#6AA9C5')
+  }}
+  items={[
+    {
+      icon: CreditCard,
+      title: "Payment solutions",
+      description:
+        "Montonio, Stripe, MakeCommerce, bank links. Refunds and payment statuses via API.",
+      // iconColor: "#60A5FA", // soovi korral itemi-põhine override
+    },
+    {
+      icon: Truck,
+      title: "Shipping solutions",
+      description:
+        "Itella / Omniva / DPD — parcel lockers, courier, in-store pickup; smart, rule-based shipping rates.",
+    },
+    {
+      icon: Blocks,
+      title: "Headless CMS",
+      description:
+        "Sanity / Payload — products, categories, promotions, landings — all managed in one admin.",
+    },
+  ]}
+  theme={{
+    borderColor: "#2B2A2A",
+    titleColor: "#FEFEFE",
+    bodyColor: "#CDCDDD",
+    iconGradientFrom: "#38BDF8",
+    iconGradientTo: "#9333EA",
+    // iconColor: "#A76BF2",      // globaalne ikooni värv
+    // iconSize: 24,              // globaalne ikooni suurus
+    // iconStrokeWidth: 2,        // globaalne joone paksus
+  }}
+/>
 
       {/* Value tiles */}
       <section className="mx-auto max-w-[1282px] px-6 py-16 lg:py-24">
@@ -291,43 +301,7 @@ export default function EcommercePage() {
       </section>
 
       {/* PRICING */}
-      <section className="mx-auto max-w-[1282px] px-6 pb-24">
-        <h3 className="mb-8 text-center text-2xl font-semibold text-white">Pricing</h3>
-        <div className="grid gap-6 md:grid-cols-3">
-          {[
-            {
-              name: 'Starter',
-              price: 'from €1,990',
-              list: ['Up to 20 products', 'Checkout + payments', 'Parcel lockers'],
-            },
-            {
-              name: 'Growth',
-              price: 'from €4,900',
-              list: ['Unlimited product catalog', 'Promotions & coupons', 'Integrations (API)'],
-            },
-            {
-              name: 'Custom',
-              price: 'On request',
-              list: ['B2B capabilities', 'ERP/WMS integrations', 'Custom features'],
-            },
-          ].map((card, i) => (
-            <FadeIn key={i} delay={i * 0.06}>
-              <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-6">
-                <div className="mb-2 text-white">{card.name}</div>
-                <div className="mb-4 text-2xl font-semibold text-white">{card.price}</div>
-                <ul className="space-y-1 text-sm text-gray-300">
-                  {card.list.map((li, idx) => (
-                    <li key={idx}>• {li}</li>
-                  ))}
-                </ul>
-                <button className="mt-6 w-full rounded-full bg-white px-4 py-2 text-sm font-medium text-black transition hover:bg-gray-200">
-                  Request a quote
-                </button>
-              </div>
-            </FadeIn>
-          ))}
-        </div>
-      </section>
+      
 
       {/* FAQ */}
       <FaqSection

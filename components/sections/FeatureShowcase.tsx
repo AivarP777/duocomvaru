@@ -1,12 +1,16 @@
 'use client';
 
-import Image from 'next/image';
 import React from 'react';
+import Image from 'next/image'; // jääb pea-kaardi pildiks
+import type { LucideIcon } from 'lucide-react';
 
 type MiniItem = {
   title: string;
   description: string;
-  icon?: React.ReactNode; // hiljem SVG siia
+  icon: LucideIcon;            // lucide komponent, nt Shield, Zap, Server
+  iconColor?: string;          // valikuline itemi-ülene override
+  iconSize?: number;           // px (default tuleb theme’ist)
+  iconStrokeWidth?: number;    // (default tuleb theme’ist)
 };
 
 type FeatureShowcaseProps = {
@@ -22,9 +26,14 @@ type FeatureShowcaseProps = {
   };
   items: [MiniItem, MiniItem, MiniItem];
   theme?: {
-    borderColor?: string;  // default #2B2A2A
-    titleColor?: string;   // default #FEFEFE
-    bodyColor?: string;    // default #CDCDDD
+    borderColor?: string;        // default #2B2A2A
+    titleColor?: string;         // default #FEFEFE
+    bodyColor?: string;          // default #CDCDDD
+    iconGradientFrom?: string;   // default #FB9AD5
+    iconGradientTo?: string;     // default #A76BF2
+    iconColor?: string;          // default #A76BF2
+    iconSize?: number;           // default 24
+    iconStrokeWidth?: number;    // default 2
   };
   className?: string;
 };
@@ -43,6 +52,12 @@ export default function FeatureShowcase({
   const gFrom = main.gradientFrom ?? '#841D5D';
   const gTo = main.gradientTo ?? '#654391';
 
+  const iconGFrom = theme?.iconGradientFrom ?? '#FB9AD5';
+  const iconGTo = theme?.iconGradientTo ?? '#A76BF2';
+  const iconColor = theme?.iconColor ?? '#A76BF2';
+  const iconSize = theme?.iconSize ?? 24;
+  const iconStrokeWidth = theme?.iconStrokeWidth ?? 2;
+
   return (
     <section id={id} className={`w-full bg-black text-white ${className}`}>
       <div className="mx-auto max-w-[1200px] px-6 md:px-8 py-12 md:py-16">
@@ -56,10 +71,7 @@ export default function FeatureShowcase({
 
         <div className="space-y-8 md:space-y-6">
           {/* Ülemine suur kaart */}
-          <div
-            className="rounded-[15px] overflow-hidden"
-            style={{ border: `1px solid ${border}` }}
-          >
+          <div className="rounded-[15px] overflow-hidden" style={{ border: `1px solid ${border}` }}>
             <div className="grid md:grid-cols-[1fr_413px]">
               {/* vasak tekst */}
               <div className="p-6 md:p-8 lg:p-10">
@@ -76,12 +88,11 @@ export default function FeatureShowcase({
                   {main.description}
                 </p>
               </div>
+
               {/* parem gradient + pilt */}
               <div
                 className="relative min-h-[240px] md:min-h-[309px]"
-                style={{
-                  background: `linear-gradient(270deg, ${gFrom} 0%, ${gTo} 100%)`,
-                }}
+                style={{ background: `linear-gradient(270deg, ${gFrom} 0%, ${gTo} 100%)` }}
               >
                 <Image
                   src={main.imageSrc}
@@ -94,7 +105,7 @@ export default function FeatureShowcase({
             </div>
           </div>
 
-          {/* Alumised 3 kaarti – võrdsed vahed, veidi pikemad */}
+          {/* Alumised 3 kaarti */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {items.map((item, i) => (
               <MiniCard
@@ -104,7 +115,12 @@ export default function FeatureShowcase({
                 border={border}
                 titleColor={titleColor}
                 bodyColor={bodyColor}
-                icon={item.icon}
+                Icon={item.icon}
+                iconGradientFrom={iconGFrom}
+                iconGradientTo={iconGTo}
+                iconColor={item.iconColor ?? iconColor}
+                iconSize={item.iconSize ?? iconSize}
+                iconStrokeWidth={item.iconStrokeWidth ?? iconStrokeWidth}
               />
             ))}
           </div>
@@ -122,23 +138,37 @@ function MiniCard({
   border,
   titleColor,
   bodyColor,
-  icon,
+  Icon,
+  iconGradientFrom,
+  iconGradientTo,
+  iconColor,
+  iconSize,
+  iconStrokeWidth,
 }: {
   title: string;
   description: string;
   border: string;
   titleColor: string;
   bodyColor: string;
-  icon?: React.ReactNode;
+  Icon: LucideIcon;
+  iconGradientFrom: string;
+  iconGradientTo: string;
+  iconColor: string;
+  iconSize: number;
+  iconStrokeWidth: number;
 }) {
   return (
-    <div
-      className="rounded-[15px]"
-      style={{ border: `1px solid ${border}` }}
-    >
+    <div className="rounded-[15px]" style={{ border: `1px solid ${border}` }}>
       <div className="p-5 md:p-6 lg:p-7 min-h-[220px] md:min-h-[248px] flex flex-col justify-start gap-3">
         <div className="flex items-center gap-4">
-          <IconBox>{icon}</IconBox>
+          <IconBox
+            Icon={Icon}
+            color={iconColor}
+            size={iconSize}
+            strokeWidth={iconStrokeWidth}
+            gradientFrom={iconGradientFrom}
+            gradientTo={iconGradientTo}
+          />
           <h4
             className="text-[16px] leading-[19px] font-semibold"
             style={{ color: titleColor, fontFamily: 'var(--font-inter, Inter)' }}
@@ -158,23 +188,36 @@ function MiniCard({
   );
 }
 
-/** Lilla “ruut” placeholder – hiljem pane siia oma SVG (propina) */
-function IconBox({ children }: { children?: React.ReactNode }) {
+/** Ikooniboksi komponent (gradient-äär + Lucide ikoon keskel) */
+function IconBox({
+  Icon,
+  color,
+  size,
+  strokeWidth,
+  gradientFrom,
+  gradientTo,
+}: {
+  Icon: LucideIcon;
+  color: string;
+  size: number;
+  strokeWidth: number;
+  gradientFrom: string;
+  gradientTo: string;
+}) {
   return (
     <div className="relative h-[48px] w-[48px] rounded-[10px]">
       {/* gradient-stroke */}
-      <div className="absolute inset-0 rounded-[10px] p-[1.5px] bg-[linear-gradient(135deg,#FB9AD5_0%,#A76BF2_100%)]">
+      <div
+        className="absolute inset-0 rounded-[10px] p-[1.5px]"
+        style={{ background: `linear-gradient(135deg, ${gradientFrom} 0%, ${gradientTo} 100%)` }}
+      >
         <div className="h-full w-full rounded-[8px] bg-black" />
       </div>
-      {/* sisu (SVG) keskele, kui antakse */}
-      {children ? (
-        <div className="absolute inset-0 grid place-items-center">{children}</div>
-      ) : (
-        // minimalistlik placeholder-jutt
-        <div className="absolute inset-0 grid place-items-center">
-          <div className="h-[2px] w-6 bg-[#A76BF2]/70 rounded-full" />
-        </div>
-      )}
+
+      {/* Lucide ikoon keskele */}
+      <div className="absolute inset-0 grid place-items-center">
+        <Icon color={color} size={size} strokeWidth={strokeWidth} />
+      </div>
     </div>
   );
 }
