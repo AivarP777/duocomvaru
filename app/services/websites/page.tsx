@@ -22,121 +22,125 @@ const FadeIn: React.FC<React.PropsWithChildren<{delay?: number}>> = ({ children,
 export default function Page() {
   return (
     <div className="bg-black text-white">
-      {/* ================= HERO ================= */}
-      <section className="relative w-full overflow-hidden">
-        {/* DESKTOP (lg+): grid tekst + pilt paremal 62% + feather serv */}
-        <div className="relative hidden lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,62%)]">
-          {/* LEFT: content */}
-          <div className="relative z-10">
-            <div className="mx-auto max-w-6xl px-8 py-24">
-              <div className="max-w-[720px]">
-                <h1
-                  className="bg-gradient-to-r from-[#C22B89] via-[#FEFEFE] to-[#FEFEFE]
-                             bg-clip-text text-transparent text-5xl font-medium leading-tight"
-                >
-                  Web sites design & development
-                </h1>
+      {/* ================= HERO (Figma layout) ================= */}
+      <section className="relative w-full min-h-[820px] overflow-hidden bg-black text-white flex items-center">
+        {/* desktop corner glows */}
+        <div className="pointer-events-none absolute -left-28 -top-28 h-[520px] w-[520px] rounded-full
+                        bg-[radial-gradient(circle_at_center,rgba(194,43,137,0.45),transparent_60%)] blur-2xl hidden sm:block" />
+        <div className="pointer-events-none absolute -right-28 -bottom-28 h-[520px] w-[520px] rounded-full
+                        bg-[radial-gradient(circle_at_center,rgba(167,107,242,0.35),transparent_60%)] blur-2xl hidden sm:block" />
 
-                <p className="mt-4 text-[16px] text-[#A6A6A6] max-w-prose">
-                  We help businesses build and grow effective e-commerce solutions —
-                  whether it’s an online store, booking system, or custom-built platform.
-                </p>
-
-                <ul className="mt-6 grid grid-cols-2 gap-3 text-sm text-gray-300">
-                  <li>✔ All in one</li>
-                  <li>✔ Fully secured</li>
-                  <li>✔ Best user experience</li>
-                  <li>✔ All responsive</li>
-                </ul>
-
-                <div className="mt-8">
-                  <div className="w-[367px] max-w-full">
-                    <EmailForm gradient="from-[#C22B89] via-[#FEFEFE] to-[#FEFEFE]" />
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* RIGHT: image panel */}
-          <div className="relative">
+        {/* ===== DESKTOP (lg+) ===== */}
+        {/* right tilted mockup with feathered left edge */}
+        <div
+          className="absolute top-1/2 right-[-8vw] -translate-y-1/2 w-[980px] max-w-[78vw] aspect-[16/10] hidden lg:block"
+          style={{
+            WebkitMaskImage:
+              "linear-gradient(to left, rgba(0,0,0,1) 78%, rgba(0,0,0,0.75) 86%, rgba(0,0,0,0.35) 92%, rgba(0,0,0,0) 100%)",
+            maskImage:
+              "linear-gradient(to left, rgba(0,0,0,1) 78%, rgba(0,0,0,0.75) 86%, rgba(0,0,0,0.35) 92%, rgba(0,0,0,0) 100%)",
+            transform:
+              "perspective(1600px) rotateX(10deg) rotateZ(-18deg) translateZ(0)",
+            filter: "drop-shadow(0 10px 40px rgba(0,0,0,0.65))",
+          }}
+        >
+          <div className="relative h-full w-full">
             <Image
               src="/backgrounds/websites.png"
               alt="websites background"
               fill
               priority
-              className="object-cover rounded-l-2xl"
-              sizes="(min-width:1280px) 62vw, 100vw"
+              className="object-cover rounded-[18px]"
+              sizes="(min-width:1280px) 780px, 78vw"
             />
-
-            {/* Feather edge (left) – smooth transition into content */}
             <div
-              className="absolute left-[-80px] top-0 h-full w-40 pointer-events-none"
+              className="absolute inset-0 rounded-[18px] pointer-events-none"
               style={{
                 background:
-                  "linear-gradient(90deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.55) 35%, rgba(0,0,0,0.0) 100%)",
-                filter: "blur(12px)",
-              }}
-            />
-
-            {/* Subtle overlay for readability near the seam */}
-            <div
-              className="absolute inset-0 rounded-l-2xl"
-              style={{
-                background:
-                  "linear-gradient(90deg, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0.25) 25%, rgba(0,0,0,0.10) 55%, rgba(0,0,0,0.0) 80%)",
+                  "linear-gradient(90deg, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0.15) 30%, rgba(0,0,0,0.06) 55%, rgba(0,0,0,0) 85%)",
               }}
             />
           </div>
         </div>
 
-        {/* MOBILE/TABLET (≤ lg): täislaiuses pilt üleval, sisu all */}
-        <div className="relative lg:hidden">
-          <div className="absolute inset-x-0 top-0 h-[420px]">
-            <Image
-              src="/backgrounds/websites.png"
-              alt="websites background"
-              fill
-              priority
-              className="object-cover"
-              sizes="100vw"
-            />
-            <div className="absolute inset-0 bg-gradient-to-b from-black/65 via-black/45 to-black/80" />
-          </div>
-
-          <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-6 md:px-8 pt-[300px] pb-10">
-            <div className="max-w-[680px]">
+        {/* desktop content */}
+        <div className="relative z-10 w-full hidden lg:block">
+          <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-10 px-8 py-24">
+            <div className="max-w-[720px]">
               <h1
                 className="bg-gradient-to-r from-[#C22B89] via-[#FEFEFE] to-[#FEFEFE]
-                           bg-clip-text text-transparent text-3xl sm:text-4xl font-medium leading-tight"
+                           bg-clip-text text-transparent text-5xl font-medium leading-tight"
               >
                 Web sites design & development
               </h1>
 
-              <p className="mt-4 text-[15px] sm:text-[16px] text-[#A6A6A6] max-w-prose">
+              <p className="mt-4 text-[16px] text-[#A6A6A6] max-w-prose">
                 We help businesses build and grow effective e-commerce solutions —
                 whether it’s an online store, booking system, or custom-built platform.
               </p>
 
-              <ul className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3 text-sm text-gray-300">
+              <ul className="mt-6 grid grid-cols-2 gap-3 text-sm text-gray-300">
                 <li>✔ All in one</li>
                 <li>✔ Fully secured</li>
                 <li>✔ Best user experience</li>
                 <li>✔ All responsive</li>
               </ul>
 
-              <div className="mt-6 sm:mt-8">
+              <div className="mt-8 w-[367px] max-w-full">
+                <EmailForm gradient="from-[#C22B89] via-[#FEFEFE] to-[#FEFEFE]" />
+              </div>
+            </div>
+
+            <div className="w-[38%]" aria-hidden />
+          </div>
+        </div>
+
+        {/* ===== MOBILE/TABLET (≤ lg) — fixed for clean layout ===== */}
+        <div className="relative z-10 w-full lg:hidden">
+          {/* top image block with safe aspect, no overlap */}
+          <div className="w-full">
+            <div className="relative w-full aspect-[16/10] sm:aspect-[16/9] overflow-hidden">
+              <Image
+                src="/backgrounds/websites.png"
+                alt="websites background"
+                fill
+                priority
+                className="object-cover"
+                sizes="100vw"
+              />
+              {/* darken bottom so text below feels connected */}
+              <div className="absolute inset-0 bg-gradient-to-b from-black/10 via-black/25 to-black/70" />
+            </div>
+          </div>
+
+          {/* content under image with comfortable spacing */}
+          <div className="mx-auto w-full max-w-6xl px-5 sm:px-6 md:px-8 py-8 sm:py-10">
+            <div className="max-w-[680px]">
+              <h1
+                className="bg-gradient-to-r from-[#C22B89] via-[#FEFEFE] to-[#FEFEFE]
+                           bg-clip-text text-transparent text-[28px] sm:text-[34px] leading-tight"
+              >
+                Web sites design & development
+              </h1>
+
+              <p className="mt-3 sm:mt-4 text-[15px] sm:text-[16px] text-[#A6A6A6]">
+                We help businesses build and grow effective e-commerce solutions —
+                whether it’s an online store, booking system, or custom-built platform.
+              </p>
+
+              <ul className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3 text-sm text-gray-300">
+                <li>✔ All in one</li>
+                <li>✔ Fully secured</li>
+                <li>✔ Best user experience</li>
+                <li>✔ All responsive</li>
+              </ul>
+
+              <div className="mt-6 sm:mt-7 w-full max-w-[380px]">
                 <EmailForm gradient="from-[#C22B89] via-[#FEFEFE] to-[#FEFEFE]" />
               </div>
             </div>
           </div>
         </div>
-
-        {/* dekoratiivne glow (peidus mobiilis) */}
-        <div className="pointer-events-none absolute -left-24 -top-32 h-72 w-72 rounded-full bg-pink-800/20 blur-2xl hidden sm:block lg:h-[420px] lg:w-[420px] lg:blur-3xl" />
-
-        {/* et säilitada varasema ligikaudse kõrguse – ainult desktopil */}
-        <div className="hidden lg:block h-[820px]" aria-hidden />
       </section>
       {/* =============== HERO END =============== */}
 
@@ -155,7 +159,7 @@ export default function Page() {
                 aria-hidden
               >
                 <path d="M128 0H138V64H128V0Z" fill="url(#paint0_linear_2655_2)"/>
-                <path d="M525.093 344.317H511.138V317H525.093C532.624 317 538.75 323.126 538.75 330.657C538.75 338.188 532.624 344.317 525.093 344.317ZM515.612 339.843H525.093C530.157 339.843 534.276 335.721 534.276 330.66C534.276 325.599 530.154 321.477 525.093 321.477H515.612V339.843ZM515.612 344.317H501.66C494.129 344.317 488.003 338.191 488.003 330.66C488.003 323.129 494.129 317 501.66 317H515.615V344.317H515.612ZM501.66 321.474C496.596 321.474 492.477 325.596 492.477 330.657C492.477 335.718 496.596 339.843 501.66 339.843H511.141V321.474H501.66ZM515.612 367.157H501.66C494.129 367.157 488.003 361.031 488.003 353.5C488.003 345.969 494.129 339.843 501.66 339.843H515.615V367.157H515.612ZM501.66 344.317C496.596 344.317 492.477 348.439 492.477 353.5C492.477 358.561 496.599 362.683 501.66 362.683H511.141V344.317H501.66ZM501.733 390C494.162 390 488 383.874 488 376.343C488 368.812 494.126 362.686 501.657 362.686H515.612V376.194C515.612 383.807 509.386 390 501.733 390ZM501.66 367.157C499.226 367.16 496.892 368.129 495.17 369.85C493.449 371.572 492.481 373.905 492.477 376.34C492.477 381.404 496.629 385.523 501.736 385.523C506.922 385.523 511.144 381.337 511.144 376.191V367.157H501.66ZM525.093 367.157H524.795C517.264 367.157 511.138 361.031 511.138 353.5C511.138 345.969 517.264 339.843 524.795 339.843H525.093C532.624 339.843 538.75 345.969 538.75 353.5C538.75 361.031 532.624 367.157 525.093 367.157ZM524.798 344.317C519.734 344.317 515.615 348.439 515.615 353.5C515.615 358.561 519.737 362.683 524.798 362.683H525.096C530.161 362.683 534.279 358.561 534.279 353.5C534.279 348.439 530.154 344.317 525.093 344.317H524.798Z" fill="url(#paint1_linear_2655_2)"/>
+                <path d="M525.093 344.317H511.138V317H525.093C532.624 317 538.75 323.126 538.75 330.657C538.75 338.188 532.624 344.317 525.093 344.317ZM515.612 339.843H525.093C530.157 339.843 534.276 335.721 534.276 330.66C534.276 325.599 530.154 321.477 525.093 321.477H515.612V339.843ZM515.612 344.317H501.66C494.129 344.317 488.003 338.191 488.003 330.66C488.003 323.129 494.129 317 501.66 317H515.615V344.317H515.612ZM501.66 321.474C496.596 321.474 492.477 325.596 492.477 330.657C492.477 335.718 496.596 339.843 501.66 339.843H511.141V321.474H501.66ZM515.612 367.157H501.66C494.129 367.157 488.003 361.031 488.003 353.5C488.003 345.969 494.129 339.843 501.66 339.843H515.615V367.157H515.612ZM501.66 344.317C496.596 344.317 492.477 348.439 492.477 353.5C492.477 358.561 496.599 357.683 501.66 357.683H511.141V344.317H501.66ZM501.733 390C494.162 390 488 383.874 488 376.343C488 368.812 494.126 362.686 501.657 362.686H515.612V376.194C515.612 383.807 509.386 390 501.733 390ZM501.66 362.157C499.226 362.16 496.892 363.129 495.17 364.85C493.449 366.572 492.481 368.905 492.477 371.34C492.477 376.404 496.629 380.523 501.736 380.523C506.922 380.523 511.144 376.337 511.144 371.191V362.157H501.66ZM525.093 362.157H524.795C517.264 362.157 511.138 356.031 511.138 348.5C511.138 340.969 517.264 334.843 524.795 334.843H525.093C532.624 334.843 538.75 340.969 538.75 348.5C538.75 356.031 532.624 362.157 525.093 362.157ZM524.798 339.317C519.734 339.317 515.615 343.439 515.615 348.5C515.615 353.561 519.737 357.683 524.798 357.683H525.096C530.161 357.683 534.279 353.561 534.279 348.5C534.279 343.439 530.154 339.317 525.093 339.317H524.798Z" fill="url(#paint1_linear_2655_2)"/>
                 <path d="M159 92.3941L86.5979 0H73V64.2741H83.8963V13.7475L150.445 99C153.417 96.9468 156.298 94.8043 159 92.3941Z" fill="url(#paint2_linear_2655_2)"/>
                 <line x1="215.5" y1="389.003" x2="215.5" y2="28.9974" stroke="url(#paint3_linear_2655_2)"/>
                 <line x1="413.5" y1="390.003" x2="413.5" y2="29.9974" stroke="url(#paint4_linear_2655_2)"/>
