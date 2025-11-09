@@ -9,11 +9,12 @@ import type { Swiper as SwiperType } from 'swiper';
 import CarouselCard, { type CarouselCardProps } from './CarouselCard';
 
 const slides: CarouselCardProps[] = [
-  { title: 'Uus koduleht', content: 'We redesigned and developed a brand-new website for Imuripoisid...', author: 'Aivar', company: 'Imuripoisid OÜ' },
-  { title: 'SEO boost', content: 'Google armastas meid kohe.', author: 'Tiina', company: 'Tarkvara24' },
-  { title: 'Tellimussüsteem', content: 'Custom backend with Montonio, Omniva and SMS integration.', author: 'Karl', company: 'E-pood123' },
-  { title: 'Landing redesign', content: 'Conversion rate tõusis 23%', author: 'Maris', company: 'Kohvikud.ee' },
-  { title: 'CMS integratsioon', content: 'Sanity + Next.js 15 + Montonio = 🔥', author: 'Mikk', company: 'Intweb' },
+  { title: 'New Portfolio', content: 'jutt', author: 'Gregor', company: 'GregorHargel' },
+  { title: 'E-Pood', content: 'text', author: 'Inga', company: 'Puidubutiik' },
+  { title: 'Uus leht', content: 'text', author: 'Karl', company: 'Leigri Puukoda' },
+  { title: 'New Portfolio', content: 'jutt', author: 'Gregor', company: 'GregorHargel' },
+  { title: 'E-Pood', content: 'text', author: 'Inga', company: 'Puidubutiik' },
+  { title: 'Uus leht', content: 'text', author: 'Karl', company: 'Leigri Puukoda' },
 ];
 
 type SwiperCSSVars = {

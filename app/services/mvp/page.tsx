@@ -58,7 +58,7 @@ export default function MvpsPage() {
           <div className="relative w-[50%] max-w-[640px]">
             <div className="pointer-events-none absolute -right-10 -top-8 h-[420px] w-[420px] rounded-full bg-fuchsia-500/25 blur-3xl" />
             <Image
-              src="/mockups/mvp-hero.png"
+              src="/backgrounds/startup3.png"
               alt="MVP hero mockup"
               width={1200}
               height={800}
