@@ -5,7 +5,14 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
 
-export function EmailForm() {
+interface EmailFormProps {
+  /** Gradient värvid, näiteks: "from-pink-500 via-purple-500 to-blue-500" */
+  gradient?: string;
+}
+
+export function EmailForm({
+  gradient = "from-[#C22B89] via-[#498DAA] to-[#A76BF2]",
+}: EmailFormProps) {
   const router = useRouter();
   const [email, setEmail] = useState("");
 
@@ -18,10 +25,10 @@ export function EmailForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="relative flex items-center w-full max-w-[367px] h-[50px] rounded-full p-[1px] mb-5
-                 bg-gradient-to-r from-[#C22B89] via-[#498DAA] to-[#A76BF2]
-                 shadow-[0_0_15px_rgba(167,107,242,0.4)] animate-fade-up
-                 max-sm:max-w-[300px] max-sm:h-[44px]"
+      className={`relative flex items-center w-full max-w-[367px] h-[50px] rounded-full p-[1px] mb-5
+                  bg-gradient-to-r ${gradient}
+                  shadow-[0_0_15px_rgba(167,107,242,0.4)] animate-fade-up
+                  max-sm:max-w-[300px] max-sm:h-[44px]`}
     >
       <div
         className="flex items-center flex-1 h-full rounded-full px-2 bg-black/90
@@ -43,7 +50,7 @@ export function EmailForm() {
                      transition-all duration-300 cursor-pointer
                      hover:shadow-[0_0_12px_rgba(255,255,255,0.6)] hover:scale-[1.03]
                      max-sm:px-6 max-sm:h-[36px] max-sm:text-[14px]
-                     max-sm:translate-x-[4px]"  /* 📱 nihutab ainult telefonis paremale */
+                     max-sm:translate-x-[4px]"
         >
           Let’s Talk
         </Button>

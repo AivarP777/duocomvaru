@@ -50,7 +50,7 @@ export default function MvpsPage() {
             </ul>
 
             <div className="mt-8 flex items-center gap-3">
-              <EmailForm/>
+              <EmailForm gradient='bg-gradient-to-r from-fuchsia-300 via-white'/>
             </div>
           </div>
 

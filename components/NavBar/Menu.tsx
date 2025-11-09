@@ -12,9 +12,9 @@ const menuItems = [
   {
     label: 'Services',
     dropdown: [
-      { label: 'Business web', href: '/websites' },
-      { label: 'E-Commerce', href: '/services/ecommerce' },
-      { label: 'MVP Launch', href: '/services/mvp' },
+      { label: 'Business web', href: '/services/websites' },
+      { label: 'E-Commerce solutions', href: '/services/ecommerce' },
+      { label: 'Start-up MVP', href: '/services/mvp' },
     ],
   },
   { label: 'Our Clients', href: '/clients' },
