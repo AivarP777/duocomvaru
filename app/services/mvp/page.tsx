@@ -4,8 +4,12 @@ import Image from 'next/image';
 import { motion } from 'framer-motion';
 import FaqSection from '@/components/sections/FaqSection';
 import { EmailForm } from '@/components/hero/EmailForm';
+import { ListChecks, Hammer, RefreshCw } from "lucide-react";
 
-const FadeIn: React.FC<React.PropsWithChildren<{ delay?: number }>> = ({ children, delay = 0 }) => (
+const FadeIn: React.FC<React.PropsWithChildren<{ delay?: number }>> = ({
+  children,
+  delay = 0,
+}) => (
   <motion.div
     initial={{ opacity: 0, y: 16 }}
     whileInView={{ opacity: 1, y: 0 }}
@@ -18,51 +22,52 @@ const FadeIn: React.FC<React.PropsWithChildren<{ delay?: number }>> = ({ childre
 
 export default function MvpsPage() {
   return (
-    <div className="relative bg-black text-white">
-      {/* global soft beams to mimic the screenshot */}
-      <div className="pointer-events-none absolute left-[-20%] top-[30%] h-[60vh] w-[70vw] -rotate-12 rounded-full bg-fuchsia-700/10 blur-3xl" />
-      <div className="pointer-events-none absolute right-[-25%] top-[55%] h-[70vh] w-[70vw] rotate-12 rounded-full bg-violet-700/20 blur-3xl" />
+    <div className="relative bg-black text-white overflow-x-hidden">
+      {/* global soft beams */}
+      <div className="pointer-events-none absolute left-[-20%] top-[30%] h-[60vh] w-[70vw] -rotate-12 rounded-full bg-fuchsia-700/10 blur-3xl z-0" />
+      <div className="pointer-events-none absolute right-[-25%] top-[55%] h-[70vh] w-[70vw] rotate-12 rounded-full bg-violet-700/20 blur-3xl z-0" />
 
       {/* ============ HERO ============ */}
-      <section className="relative flex min-h-[860px] items-center overflow-hidden">
+      <section className="relative z-0 flex items-center overflow-x-hidden overflow-y-hidden py-16 md:min-h-[860px]">
         {/* subtle corner glow */}
         <div className="pointer-events-none absolute -left-24 -top-24 h-[420px] w-[420px] rounded-full bg-fuchsia-600/15 blur-3xl" />
 
-        <div className="relative z-10 mx-auto flex w-full max-w-7xl items-center justify-between gap-10 px-6">
+        <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-col items-start gap-10 px-4 sm:px-6 md:flex-row md:items-center md:justify-between">
           {/* left – copy */}
-          <div className="max-w-[560px]">
-            <h1 className="text-5xl font-medium leading-tight">
+          <div className="w-full max-w-[560px] text-left">
+            <h1 className="text-4xl font-medium leading-tight sm:text-5xl">
               <span className="bg-gradient-to-r from-fuchsia-300 via-white to-white bg-clip-text text-transparent">
                 Startup MVPs
               </span>
             </h1>
 
-            <p className="mt-4 text-[16px] text-zinc-300">
-              Validate your idea fast. We design and build lean MVPs with a production-grade
-              Next.js stack, so you can ship in weeks—not months—and learn from real users.
+            <p className="mt-4 text-[15px] sm:text-[16px] text-zinc-300">
+              Validate your idea fast. We design and build lean MVPs with a
+              production-grade Next.js stack, so you can ship in weeks—not
+              months—and learn from real users.
             </p>
 
-            <ul className="mt-6 grid grid-cols-2 gap-3 text-sm text-zinc-300">
+            <ul className="mt-6 grid grid-cols-2 gap-x-6 gap-y-2 text-sm text-zinc-300">
               <li>✔ Launch in 2–6 weeks</li>
               <li>✔ Clean, scalable code</li>
               <li>✔ Auth, payments, dashboards</li>
               <li>✔ CMS & API integrations</li>
             </ul>
 
-            <div className="mt-8 flex items-center gap-3">
-              <EmailForm gradient='bg-gradient-to-r from-fuchsia-300 via-white'/>
+            <div className="mt-8 flex w-full flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-4 md:w-auto">
+              <EmailForm gradient="bg-gradient-to-r from-fuchsia-300 via-white" />
             </div>
           </div>
 
           {/* right – hero mockup */}
-          <div className="relative w-[50%] max-w-[640px]">
-            <div className="pointer-events-none absolute -right-10 -top-8 h-[420px] w-[420px] rounded-full bg-fuchsia-500/25 blur-3xl" />
+          <div className="relative mt-8 w-full max-w-sm md:mt-0 md:w-[46%] md:max-w-[640px]">
+            <div className="pointer-events-none absolute -right-10 -top-8 h-[320px] w-[320px] rounded-full bg-fuchsia-500/25 blur-3xl md:h-[420px] md:w-[420px]" />
             <Image
               src="/backgrounds/startup3.png"
               alt="MVP hero mockup"
               width={1200}
               height={800}
-              className="relative z-10 rounded-2xl object-contain shadow-2xl"
+              className="relative z-10 h-auto w-full rounded-2xl object-contain shadow-2xl"
               priority
             />
           </div>
@@ -70,14 +75,15 @@ export default function MvpsPage() {
       </section>
 
       {/* ============ TECH STRIP ============ */}
-      <section className="relative">
-        <div className="mx-auto max-w-[1282px] px-6 py-10">
-          <p className="mx-auto max-w-3xl text-center text-[15px] text-zinc-300">
-            We primarily use the Next.js framework and pick the right CMS for the job (Sanity, Payload, or Medusa).
-            The stack is chosen for speed today and flexibility tomorrow.
+      <section className="relative z-10 overflow-x-hidden">
+        <div className="mx-auto max-w-[1282px] px-4 pt-0 pb-6 sm:px-6">
+          <p className="mx-auto max-w-3xl text-center text-[14px] sm:text-[15px] text-zinc-300">
+            We primarily use the Next.js framework and pick the right CMS for
+            the job (Sanity, Payload, or Medusa). The stack is chosen for speed
+            today and flexibility tomorrow.
           </p>
 
-          <div className="mt-10 grid grid-cols-2 gap-6 text-center text-sm text-zinc-400 md:grid-cols-6">
+          <div className="mt-8 grid grid-cols-2 gap-4 text-center text-xs sm:text-sm text-zinc-400 md:grid-cols-6">
             {[
               { k: 'Next.js', d: 'App Router, Server Actions' },
               { k: 'TypeScript', d: 'Strict by default' },
@@ -86,9 +92,14 @@ export default function MvpsPage() {
               { k: 'Auth', d: 'NextAuth / custom' },
               { k: 'Payments', d: 'Stripe / Montonio' },
             ].map((t) => (
-              <div key={t.k} className="rounded-xl border border-white/10 bg-white/[0.02] px-4 py-5">
+              <div
+                key={t.k}
+                className="rounded-xl border border-white/10 bg-white/[0.02] px-3 py-4 sm:px-4 sm:py-5"
+              >
                 <div className="font-medium text-white">{t.k}</div>
-                <div className="mt-1 text-xs text-zinc-400">{t.d}</div>
+                <div className="mt-1 text-[11px] sm:text-xs text-zinc-400">
+                  {t.d}
+                </div>
               </div>
             ))}
           </div>
@@ -96,29 +107,36 @@ export default function MvpsPage() {
       </section>
 
       {/* ============ MVP FOR WHAT ============ */}
-      <section className="relative">
-        <div className="mx-auto grid max-w-[1282px] grid-cols-1 items-start gap-10 px-6 py-20 md:grid-cols-[320px,1fr]">
-          {/* cube/3D on the left */}
-          <div className="relative mx-auto md:mx-0">
-            <div className="pointer-events-none absolute -left-10 -top-10 h-64 w-64 rounded-full bg-fuchsia-600/20 blur-3xl" />
+      <section className="relative z-10 overflow-x-hidden overflow-y-hidden pt-0 pb-20 md:pt-12 md:pb-28">
+        <div className="pointer-events-none absolute right-[-20%] top-[20%] h-[60vh] w-[60vw] rounded-full bg-fuchsia-700/10 blur-3xl" />
+
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-10 px-4 sm:px-6 md:flex-row">
+          {/* left – cube */}
+          <div className="relative w-full max-w-md md:max-w-lg lg:max-w-xl flex justify-center md:justify-start">
+            <div className="pointer-events-none absolute -left-20 top-0 h-[380px] w-[380px] rounded-full bg-fuchsia-600/15 blur-3xl" />
             <Image
-              src="/mockups/mvp-cube.png"
+              src="/backgrounds/startup4.png"
               alt="3D cube"
-              width={260}
-              height={260}
-              className="relative z-10 object-contain"
+              width={900}
+              height={900}
+              className="relative z-10 w-full h-auto object-contain"
+              priority
             />
           </div>
 
-          {/* copy on the right */}
-          <div className="max-w-[640px]">
-            <h2 className="mb-4 text-3xl font-semibold">MVP — for what?</h2>
-            <p className="text-zinc-300">
-              Whether you’re pitching investors, testing a new revenue stream, or validating
-              core features with early adopters — an MVP reduces risk and focuses spend where
-              it matters: on learning.
+          {/* right – text */}
+          <div className="relative z-10 flex w-full max-w-[560px] flex-col justify-center text-left">
+            <h2 className="text-3xl sm:text-4xl font-semibold bg-gradient-to-r from-fuchsia-300 via-white to-white bg-clip-text text-transparent">
+              MVP – for what?
+            </h2>
+
+            <p className="mt-3 text-[15px] sm:text-[16px] text-zinc-300 leading-relaxed">
+              Whether you’re pitching investors, testing a new revenue stream,
+              or validating core features with early adopters — an MVP reduces
+              risk and focuses spend where it matters: on learning.
             </p>
-            <ul className="mt-6 grid grid-cols-1 gap-3 text-sm text-zinc-300 md:grid-cols-2">
+
+            <ul className="mt-5 grid grid-cols-2 gap-x-6 gap-y-2 text-sm text-zinc-300">
               <li>• SaaS dashboards & admin tools</li>
               <li>• Marketplaces & job boards</li>
               <li>• E-commerce experiments</li>
@@ -129,42 +147,39 @@ export default function MvpsPage() {
       </section>
 
       {/* ============ WORK PROCESS ============ */}
-      <section className="relative">
-        <div className="mx-auto max-w-[980px] px-6 py-8">
-          <h3 className="mb-10 text-center text-lg tracking-wide text-zinc-300">Work process</h3>
+      <section className="relative z-10 overflow-x-hidden">
+        <div className="mx-auto max-w-[980px] px-4 py-8 sm:px-6">
+          <h3 className="mb-8 text-center text-base sm:text-lg tracking-wide text-zinc-300">
+            Work process
+          </h3>
 
-          <div className="mx-auto grid max-w-[760px] grid-cols-1 gap-6">
+          <div className="mx-auto grid max-w-[760px] grid-cols-1 gap-5 sm:gap-6">
             {[
               {
-                t: 'Plan',
-                d: 'Scope the MVP, define the smallest set of features that prove value. User stories, acceptance criteria, milestones.',
-                icon: '/mockups/step-plan.png',
+                t: "Plan",
+                d: "Scope the MVP, define the smallest set of features that prove value. User stories, acceptance criteria, milestones.",
+                icon: <ListChecks className="h-6 w-6 sm:h-8 sm:w-8 text-fuchsia-400" />,
               },
               {
-                t: 'Build',
-                d: 'Design the core flows, implement the backend & UI, connect auth, payments and the CMS. Ship to staging.',
-                icon: '/mockups/step-build.png',
+                t: "Build",
+                d: "Design the core flows, implement the backend & UI, connect auth, payments and the CMS. Ship to staging.",
+                icon: <Hammer className="h-6 w-6 sm:h-8 sm:w-8 text-fuchsia-400" />,
               },
               {
-                t: 'Iterate',
-                d: 'Release to early users, track analytics, fix critical issues, and iterate quickly based on feedback.',
-                icon: '/mockups/step-iterate.png',
+                t: "Iterate",
+                d: "Release to early users, track analytics, fix critical issues, and iterate quickly based on feedback.",
+                icon: <RefreshCw className="h-6 w-6 sm:h-8 sm:w-8 text-fuchsia-400" />,
               },
             ].map((card, i) => (
               <FadeIn key={card.t} delay={i * 0.06}>
-                <div className="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02] p-5 transition">
+                <div className="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02] p-4 sm:p-5 transition">
                   <div className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-fuchsia-600/10 opacity-0 blur-3xl transition group-hover:opacity-100" />
                   <div className="flex items-start gap-4">
-                    <div className="relative h-12 w-12 shrink-0">
-                      <Image
-                        src={card.icon}
-                        alt={card.t}
-                        fill
-                        className="object-contain"
-                      />
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-fuchsia-500/10 sm:h-12 sm:w-12">
+                      {card.icon}
                     </div>
                     <div>
-                      <div className="mb-1 text-white">{card.t}</div>
+                      <div className="mb-1 text-white font-medium">{card.t}</div>
                       <p className="text-sm leading-relaxed text-zinc-300">{card.d}</p>
                     </div>
                   </div>
@@ -176,15 +191,16 @@ export default function MvpsPage() {
       </section>
 
       {/* ============ QUOTE / HINNAPAKKUMINE ============ */}
-      <section className="relative">
-        <div className="mx-auto max-w-[560px] px-6 py-20">
-          <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02] p-6">
+      <section className="relative z-10 overflow-x-hidden">
+        <div className="mx-auto max-w-[560px] px-4 py-16 sm:px-6 sm:py-20">
+          <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02] p-5 sm:p-6">
             <div className="pointer-events-none absolute -left-20 top-0 h-60 w-60 rounded-full bg-fuchsia-500/20 blur-3xl" />
-            <h4 className="mb-2 text-lg font-semibold">Ready to build?</h4>
+            <h4 className="mb-2 text-base sm:text-lg font-semibold">Ready to build?</h4>
             <p className="mb-5 text-sm text-zinc-300">
-              Tell us about your idea and must-have features. We’ll suggest a lean scope and timeline.
+              Tell us about your idea and must-have features. We’ll suggest a
+              lean scope and timeline.
             </p>
-            <EmailForm/>
+            <EmailForm />
           </div>
         </div>
       </section>

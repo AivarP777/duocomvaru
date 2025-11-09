@@ -42,17 +42,25 @@ export default function FaqSection({
 
   return (
     <section id={id} className={`w-full bg-black text-white ${className}`}>
-      <div className="mx-auto max-w-[1200px] px-6 md:px-8 py-16 md:py-20">
-        <div className="grid gap-10 md:gap-16 md:grid-cols-[minmax(0,1fr)_minmax(0,560px)] items-start">
+      <div className="mx-auto max-w-[1200px] px-4 sm:px-6 md:px-8 py-12 sm:py-14 md:py-20">
+        <div className="grid items-start gap-8 sm:gap-10 md:gap-16 md:grid-cols-[minmax(0,1fr)_minmax(0,560px)]">
           {/* LEFT */}
           <div>
-            <p className="mb-3 text-[16px] leading-[19px] font-medium" style={{ color: '#FEFEFE' }}>
+            <p
+              className="mb-2 text-[13px] sm:text-[14px] leading-[18px] font-medium"
+              style={{ color: '#FEFEFE' }}
+            >
               {kicker}
             </p>
 
-            {/* Pealkiri: 48/60, weight 400 (Orbitron) */}
+            {/* Pealkiri: mobile väiksem, desktopil suur */}
             <h2
-              className="max-w-[561px] text-[48px] leading-[60px] font-[400] tracking-normal not-prose antialiased"
+              className="
+                max-w-[561px]
+                text-2xl sm:text-3xl md:text-[40px] lg:text-[48px]
+                leading-tight md:leading-[52px] lg:leading-[60px]
+                font-[400] tracking-normal not-prose antialiased
+              "
               style={{ color: headingColor, fontFamily: 'var(--font-orbitron, Orbitron)' }}
             >
               {title}
@@ -60,7 +68,13 @@ export default function FaqSection({
 
             {subtitle && (
               <p
-                className="mt-4 text-[20px] leading-[24px] max-w-[446px] bg-clip-text text-transparent"
+                className="
+                  mt-3
+                  text-[14px] sm:text-[15px] md:text-[20px]
+                  leading-[20px] sm:leading-[22px] md:leading-[24px]
+                  max-w-[446px]
+                  bg-clip-text text-transparent
+                "
                 style={{
                   backgroundImage: `linear-gradient(90deg, ${g1} 0%, ${g2} 82.83%, ${g3} 100%)`,
                   fontFamily: 'var(--font-inter, Inter)',
@@ -81,11 +95,22 @@ export default function FaqSection({
                     type="button"
                     aria-expanded={isOpen}
                     onClick={() => toggle(i)}
-                    className="group w-full flex items-center justify-between py-5 md:py-6 cursor-pointer select-none
-                               focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/20 rounded-md"
+                    className="
+                      group
+                      flex w-full items-center justify-between
+                      py-3 sm:py-4 md:py-6
+                      cursor-pointer select-none
+                      rounded-md
+                      focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/20
+                    "
                   >
                     <span
-                      className="text-left text-[24px] leading-[29px] font-medium"
+                      className="
+                        text-left
+                        text-[15px] sm:text-[16px] md:text-[20px]
+                        leading-[20px] sm:leading-[22px] md:leading-[26px]
+                        font-medium
+                      "
                       style={{ color: questionColor, fontFamily: 'var(--font-inter, Inter)' }}
                     >
                       {it.q}
@@ -93,7 +118,11 @@ export default function FaqSection({
 
                     <svg
                       viewBox="0 0 20 20"
-                      className={`h-5 w-5 shrink-0 transition-transform duration-200 ${isOpen ? 'rotate-90' : ''}`}
+                      className={`
+                        h-4 w-4 sm:h-5 sm:w-5 shrink-0
+                        transition-transform duration-200
+                        ${isOpen ? 'rotate-90' : ''}
+                      `}
                       aria-hidden="true"
                     >
                       <path
@@ -118,7 +147,12 @@ export default function FaqSection({
                         className="overflow-hidden"
                       >
                         <div
-                          className="py-4 text-[16px] leading-relaxed text-[#BEBEC8]"
+                          className="
+                            py-3 sm:py-4
+                            text-[14px] sm:text-[15px] md:text-[16px]
+                            leading-relaxed
+                            text-[#BEBEC8]
+                          "
                           style={{ fontFamily: 'var(--font-inter, Inter)' }}
                         >
                           {it.a ??
@@ -129,7 +163,9 @@ export default function FaqSection({
                   </AnimatePresence>
 
                   {/* divider line */}
-                  {i !== items.length - 1 && <div className="h-px" style={{ backgroundColor: lineColor }} />}
+                  {i !== items.length - 1 && (
+                    <div className="h-px" style={{ backgroundColor: lineColor }} />
+                  )}
                 </li>
               );
             })}
