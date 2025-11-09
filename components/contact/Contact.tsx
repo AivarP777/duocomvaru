@@ -74,14 +74,14 @@ export default function Contact() {
                 </div>
 
                 {/* Terms + Submit */}
-                <div className="md:col-span-2 flex flex-col gap-4 mt-1">
+                <div className="md:col-span-2 flex flex-col gap-4 mt-10">
                   <label className="inline-flex items-start gap-2 text-[12px] text-white/70">
                     <input
                       type="checkbox"
                       required
                       className="h-[14px] w-[14px] appearance-none border border-white/30 rounded-[3px] checked:bg-white checked:border-white"
                     />
-                    <span>Agree to our terms and conditions</span>
+                    <span>Agree to  our <a href="/privacy" className="text-purple-500">terms and conditions</a></span>
                   </label>
 
                   <button
