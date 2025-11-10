@@ -25,8 +25,10 @@ export function EmailForm({
   return (
     <form
       onSubmit={handleSubmit}
-      className={`relative flex items-center w-full max-w-[367px] h-[50px] rounded-full p-[1px] mb-5
+      className={`relative flex items-center w-full max-w-[367px] h-[50px]
+                  rounded-full p-[1px] mb-5
                   bg-gradient-to-r ${gradient}
+                  bg-[length:200%_200%] animate-gradient-flow
                   shadow-[0_0_15px_rgba(167,107,242,0.4)] animate-fade-up
                   max-sm:max-w-[300px] max-sm:h-[44px]`}
     >

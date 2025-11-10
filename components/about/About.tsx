@@ -128,17 +128,48 @@ export default function About() {
             <div className="mt-6 flex flex-wrap items-center gap-3">
               {/* Lets Talk — õõnes, gradient-stroke */}
               <Link
-                href="/contact"
-                className="relative flex items-center justify-center w-[150px] h-12 md:h-[50px] rounded-full p-[1.5px]
-                           bg-[linear-gradient(90deg,#C22B89_0%,#498DAA_50%,#A76BF2_100%)]
-                           hover:opacity-90 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A76BF2]/40"
-                aria-label="Go to contact page"
-              >
-                <span className="w-full h-full rounded-full bg-black text-white font-medium flex items-center justify-center">
-                  Lets Talk
-                </span>
-              </Link>
+  href="/contact"
+  aria-label="Go to contact page"
+  className="
+    relative flex items-center justify-center w-[170px] h-12 md:h-[52px]
+    rounded-full overflow-hidden group
+    transition-all duration-300 ease-out
+    hover:scale-[1.04] hover:shadow-[0_0_18px_rgba(167,107,242,0.35)]
+  "
+>
+  {/* ✨ Border gradient (liikuv) */}
+  <span
+    className="
+      absolute inset-0 rounded-full p-[2px]
+      bg-[linear-gradient(90deg,#C22B89_0%,#498DAA_50%,#A76BF2_100%)]
+      bg-[length:200%_200%]
+      animate-gradient-flow
+      opacity-90
+    "
+  >
+    {/* Sisu – must default, hoveril värviline + liikuv */}
+    <span
+      className="
+        block w-full h-full rounded-full bg-black
+        transition-all duration-500 ease-out
+        group-hover:bg-[linear-gradient(90deg,#C22B89_0%,#498DAA_50%,#A76BF2_100%)]
+        group-hover:bg-[length:220%_220%]
+        group-hover:animate-gradient-flow
+      "
+    ></span>
+  </span>
 
+  {/* Tekst */}
+  <span
+    className="
+      relative z-10 text-white font-medium text-[15px] tracking-wide
+      transition-all duration-300 ease-out
+      group-hover:drop-shadow-[0_0_6px_rgba(167,107,242,0.7)]
+    "
+  >
+    Let's Talk
+  </span>
+</Link>
               {/* Portfolio — valge outline */}
               <Link
                 href={data.portfolio ?? '#'}

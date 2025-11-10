@@ -62,7 +62,7 @@ export default function Websites({
       "We help businesses build and grow effective e-commerce solutions — whether it’s an online store, booking system, or custom-built platform.",
     bullets: ['✔ All in one', '✔ Fully secured', '✔ Best user experience', '✔ All responsive'],
     imageSrc: '/backgrounds/websites.png',
-    emailGradient: 'from-[#C22B89] via-[#FEFEFE] to-[#FEFEFE]',
+    emailGradient: 'from-[#C22B89] to-[#F3ECF8]',
   };
 
   const heroData = { ...heroDefaults, ...hero };

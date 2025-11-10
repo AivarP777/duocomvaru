@@ -68,7 +68,8 @@ export default function MvpsClient() {
             </ul>
 
             <div className="mt-8 flex w-full flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-4 md:w-auto">
-              <EmailForm gradient="bg-gradient-to-r from-fuchsia-300 via-white" />
+              <EmailForm gradient="bg-gradient-to-r from-[#C22B89] to-[#F3CFE1]" />
+
             </div>
           </div>
 
