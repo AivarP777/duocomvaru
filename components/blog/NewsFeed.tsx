@@ -70,7 +70,7 @@ export default function NewsFeed({
         </Link>
 
         {/* Right stack (3) — 3 rida, kogukõrgus = vasak veerg */}
-        <div className="grid grid-rows-3 gap-6 h-[330px] md:h-[560px]">
+        <div className="grid grid-rows-3 gap-6 h-auto lg:h-[560px] lg:auto-rows-fr">
           {sideLimited.map((p) => (
             <Link href={`/blog/${p.slug}`} key={p.slug} className="group min-h-0">
               <CardShell className="p-3 h-full">
