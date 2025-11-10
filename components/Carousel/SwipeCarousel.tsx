@@ -9,10 +9,10 @@ import type { Swiper as SwiperType } from 'swiper';
 import CarouselCard, { type CarouselCardProps } from './CarouselCard';
 
 const slides: CarouselCardProps[] = [
-  { title: 'New Portfolio', content: 'jutt', author: 'Gregor', company: 'GregorHargel' },
+  { title: 'New Portfolio', content: 'Working with this team has been really smooth and easy. Whenever I want to update something on my website, communication is clear and fast, and they always understand what I’m after. They also share great design suggestions and know how to bring a nice balance between my ideas and their creative input. A great team to build a beautiful website with!', author: 'Gregor', company: 'GregorHargel.com' },
   { title: 'E-Pood', content: 'text', author: 'Inga', company: 'Puidubutiik' },
   { title: 'Uus leht', content: 'text', author: 'Karl', company: 'Leigri Puukoda' },
-  { title: 'New Portfolio', content: 'jutt', author: 'Gregor', company: 'GregorHargel' },
+  { title: 'New Portfolio', content: 'Working with this team has been really smooth and easy. Whenever I want to update something on my website, communication is clear and fast, and they always understand what I’m after. They also share great design suggestions and know how to bring a nice balance between my ideas and their creative input. A great team to build a beautiful website with!', author: 'Gregor', company: 'GregorHargel.com' },
   { title: 'E-Pood', content: 'text', author: 'Inga', company: 'Puidubutiik' },
   { title: 'Uus leht', content: 'text', author: 'Karl', company: 'Leigri Puukoda' },
 ];
@@ -53,7 +53,7 @@ export default function SwiperCarousel() {
   onSlideChange={(sw) => setActive(sw.realIndex)}
   slideToClickedSlide
   modules={[EffectCoverflow]}
-  className="w-screen px-4 sm:px-8 py-12 sm:py-16 -mt-6 sm:mt-0 -mb-40 sm:mb-0"
+  className="w-screen px-4 sm:px-8 py-12 sm:py-16 -mt-6 sm:mt-0 -mb-20 sm:mb-0"
   style={swiperStyle}
   // ✅ ainult siin lisame breakpointsid
   breakpoints={{
