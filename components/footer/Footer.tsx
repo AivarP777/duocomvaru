@@ -100,7 +100,6 @@ export default function Footer() {
           aria-label="Footer"
         >
           <Link href="/">Home</Link>
-          <Link href="/websites">Services</Link>
           <Link href="/clients">Portfolio</Link>
           <Link href="/about">About</Link>
           <Link href="/contact">Contact</Link>

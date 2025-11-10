@@ -11,7 +11,7 @@ const services = [
     description:
       'Custom-built sites and web apps that are fast, intuitive, and grow with your business',
     hoverColor: '#C22889',
-    link: '/websites',
+    link: '/services/websites',
   },
   {
     icon: <ShoppingCart size={28} />,
