@@ -2,10 +2,17 @@
 
 import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
-import { EmailForm } from "./EmailForm";
 import { Palette, PackageCheck, HeartHandshake } from "lucide-react";
 
-// ✅ Lae GalaxyScene ainult kliendis, ilma SSR-ita
+// 💡 Lazy-load EmailForm – ainult kliendis, SSR välja
+const EmailForm = dynamic(() => import("./EmailForm").then((m) => m.EmailForm), {
+  ssr: false,
+  loading: () => (
+    <div className="h-12 w-[320px] md:w-[420px] rounded bg-white/5 animate-pulse mx-auto" />
+  ),
+});
+
+// 💡 Lazy-load GalaxyScene – ainult kliendis
 const GalaxyScene = dynamic(() => import("@/components/threejs/GalaxyScene"), {
   ssr: false,
   loading: () => (
@@ -33,8 +40,8 @@ export default function Hero() {
     >
       {/* INTRO TEXT */}
       <motion.div
-        className="flex items-center gap-2 mb-2 md:mb-4 scale-[0.9] sm:scale-100"
-        initial={false}
+        className="flex items-center gap-2 mb-2 md:mb-4 scale-[0.9] sm:scale-100 hero-row"
+        initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
       >
@@ -53,7 +60,7 @@ export default function Hero() {
             md:text-7xl md:leading-[100px]
             bg-gradient-to-r from-[#717186] via-[#FEFEFE] to-[#887AB4]
             bg-clip-text text-transparent mb-4"
-          initial={false}
+          initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
         >
@@ -64,9 +71,9 @@ export default function Hero() {
           className="text-gray-400 
             text-sm sm:text-base md:text-xl 
             font-medium mb-5 md:mb-10"
-          initial={false}
+          initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 0.6, delay: 0.1 }}
+          transition={{ duration: 0.6, delay: 0.2 }}
         >
           Powered by Next.js — for speed, stability, and seamless user journeys
         </motion.p>
@@ -74,7 +81,7 @@ export default function Hero() {
 
       {/* FEATURES */}
       <motion.div
-        className="relative z-30 w-full max-w-[530px] flex flex-wrap gap-4 sm:gap-6 items-center justify-center mb-8"
+        className="relative z-30 w-full max-w-[530px] flex flex-wrap gap-4 sm:gap-6 items-center justify-center mb-8 hero-features"
         initial="hidden"
         animate="visible"
         variants={{
@@ -82,7 +89,7 @@ export default function Hero() {
           visible: {
             opacity: 1,
             y: 0,
-            transition: { delayChildren: 1.2, staggerChildren: 0.2 },
+            transition: { delayChildren: 1, staggerChildren: 0.2 },
           },
         }}
       >
