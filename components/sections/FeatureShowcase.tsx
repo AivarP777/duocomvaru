@@ -189,6 +189,7 @@ function MiniCard({
 }
 
 /** Ikooniboksi komponent (gradient-äär + Lucide ikoon keskel) */
+/** Ikooniboksi komponent (gradient-äär + Lucide ikoon keskel, visuaalselt puhtam) */
 function IconBox({
   Icon,
   color,
@@ -205,19 +206,32 @@ function IconBox({
   gradientTo: string;
 }) {
   return (
-    <div className="relative h-[48px] w-[48px] rounded-[10px]">
-      {/* gradient-stroke */}
-      <div
-        className="absolute inset-0 rounded-[10px] p-[1.5px]"
-        style={{ background: `linear-gradient(135deg, ${gradientFrom} 0%, ${gradientTo} 100%)` }}
-      >
-        <div className="h-full w-full rounded-[8px] bg-black" />
-      </div>
-
-      {/* Lucide ikoon keskele */}
-      <div className="absolute inset-0 grid place-items-center">
-        <Icon color={color} size={size} strokeWidth={strokeWidth} />
+    <div
+      className="relative flex items-center justify-center rounded-[12px] p-[2px]"
+      style={{
+        background: `linear-gradient(135deg, ${gradientFrom} 0%, ${gradientTo} 100%)`,
+      }}
+    >
+      <div className="flex items-center justify-center h-[46px] w-[46px] rounded-[10px] bg-black">
+        <Icon
+          size={size}
+          strokeWidth={strokeWidth}
+          style={{
+            stroke: `url(#grad-${gradientFrom}-${gradientTo})`,
+            color: color,
+          }}
+        />
+        {/* SVG gradienti defineerimiseks ikooni sees */}
+        <svg width="0" height="0">
+          <defs>
+            <linearGradient id={`grad-${gradientFrom}-${gradientTo}`} x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor={gradientFrom} />
+              <stop offset="100%" stopColor={gradientTo} />
+            </linearGradient>
+          </defs>
+        </svg>
       </div>
     </div>
   );
 }
+

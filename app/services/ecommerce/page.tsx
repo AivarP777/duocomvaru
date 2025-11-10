@@ -5,9 +5,13 @@ import { motion } from 'framer-motion';
 import FeatureShowcase from '@/components/sections/FeatureShowcase';
 import FaqSection from '@/components/sections/FaqSection';
 import { EmailForm } from '@/components/hero/EmailForm';
-import { CreditCard, Truck, Blocks } from "lucide-react";
+import { CreditCard, Truck, Blocks } from 'lucide-react';
+import * as React from 'react';
 
-const FadeIn: React.FC<React.PropsWithChildren<{ delay?: number }>> = ({ children, delay = 0 }) => (
+const FadeIn: React.FC<React.PropsWithChildren<{ delay?: number }>> = ({
+  children,
+  delay = 0,
+}) => (
   <motion.div
     initial={{ opacity: 0, y: 16 }}
     whileInView={{ opacity: 1, y: 0 }}
@@ -20,40 +24,118 @@ const FadeIn: React.FC<React.PropsWithChildren<{ delay?: number }>> = ({ childre
 
 export default function EcommercePage() {
   return (
-    <div className="bg-black">
-      {/* HERO */}
-      <section className="relative w-full min-h-[820px] bg-black text-white overflow-hidden flex items-center">
-        {/* Glow */}
-        <div className="pointer-events-none absolute -left-24 -top-32 h-[420px] w-[420px] rounded-full bg-[#0446B0]/20 blur-3xl" />
+    <div className="relative bg-black text-white overflow-x-hidden">
+      {/* ============ HERO ============ */}
+      <section className="relative z-10 flex items-center overflow-x-hidden py-16 md:min-h-[820px]">
+        {/* glow */}
+        <div className="pointer-events-none absolute -left-32 -top-40 h-[420px] w-[420px] rounded-full bg-[#0446B0]/25 blur-3xl" />
 
-        {/* Content wrapper */}
-        <div className="relative z-10 flex w-full max-w-7xl mx-auto px-6 items-center justify-between gap-10">
-          {/* Left */}
-          <div className="max-w-[560px]">
-            <h1 className="bg-gradient-to-r from-[#498DAA] via-[#FEFEFE] to-[#FEFEFE] bg-clip-text text-transparent text-5xl font-medium leading-tight">
-              eCommerce design & development
+        <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-col items-start gap-10 px-4 sm:px-6 md:flex-row md:items-center md:justify-between">
+          {/* LEFT – copy */}
+          <div className="w-full max-w-[560px] text-left">
+            <h1 className="bg-gradient-to-r from-[#498DAA] via-[#FEFEFE] to-[#FEFEFE] bg-clip-text text-transparent text-4xl sm:text-5xl font-medium leading-tight">
+              eCommerce design &amp; development
             </h1>
 
-            <p className="mt-4 text-[16px] text-[#A6A6A6]">
-              Sell your products or services with a fast, secure e-commerce platform. We make your store visually delightful,
-              technically lightning-fast, and seamlessly integrated with your business logic.
+            <p className="mt-4 text-[15px] sm:text-[16px] text-[#A6A6A6]">
+              Sell your products or services with a fast, secure e-commerce
+              platform. We make your store visually delightful, technically
+              lightning-fast, and seamlessly integrated with your business
+              logic.
             </p>
 
-            <ul className="mt-6 grid grid-cols-2 gap-3 text-sm text-gray-300">
-              <li>✔ Fast & SEO-friendly</li>
-              <li>✔ Secure payments</li>
-              <li>✔ Parcel lockers & couriers</li>
-              <li>✔ Integrations (CMS/ERP)</li>
-            </ul>
+            {/* 2×2 ka mobiilis, veidi kompaktsem */}
+            <ul className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 text-[13px] sm:text-sm text-gray-300">
+  <li className="flex items-center gap-2">
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="none"
+      className="w-4 h-4"
+    >
+      <defs>
+        <linearGradient id="heroCheckGradient" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#498DAA" />
+          <stop offset="1" stopColor="#00FFFF" />
+        </linearGradient>
+      </defs>
+      <path
+        d="M20 6L9 17L4 12"
+        stroke="url(#heroCheckGradient)"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+    Fast &amp; SEO-friendly
+  </li>
 
-            <div className="mt-8 flex items-center gap-3">
-              <EmailForm gradient='from-[#498DAA] to-[#FEFEFE]'  />
+  <li className="flex items-center gap-2">
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="none"
+      className="w-4 h-4"
+    >
+      <use href="#heroCheckGradient" />
+      <path
+        d="M20 6L9 17L4 12"
+        stroke="url(#heroCheckGradient)"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+    Secure payments
+  </li>
+
+  <li className="flex items-center gap-2">
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="none"
+      className="w-4 h-4"
+    >
+      <path
+        d="M20 6L9 17L4 12"
+        stroke="url(#heroCheckGradient)"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+    Parcel lockers &amp; couriers
+  </li>
+
+  <li className="flex items-center gap-2">
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="none"
+      className="w-4 h-4"
+    >
+      <path
+        d="M20 6L9 17L4 12"
+        stroke="url(#heroCheckGradient)"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+    Integrations (CMS/ERP)
+  </li>
+</ul>
+
+
+            {/* Email form – mobiilis stacked, arvutis reas */}
+            <div className="mt-8 flex w-full flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:gap-4 md:w-auto">
+              <EmailForm gradient="from-[#498DAA] to-[#FEFEFE]" />
             </div>
           </div>
 
-          {/* Right */}
-          <div className="relative w-[50%] flex justify-end">
-            <div className="relative w-full max-w-[600px]">
+          {/* RIGHT – hero visual */}
+          <div className="relative mt-8 w-full md:mt-0 md:w-[46%] md:max-w-[600px] flex justify-center md:justify-end">
+            <div className="relative w-full max-w-[420px] sm:max-w-[520px] md:max-w-[600px]">
               <Image
                 src="/backgrounds/ecommerce.png"
                 alt="eCommerce showcase"
@@ -62,21 +144,70 @@ export default function EcommercePage() {
                 className="rounded-2xl shadow-2xl object-contain"
                 priority
               />
-              <div className="absolute inset-0 bg-gradient-to-l from-transparent via-black/30 to-black/70 rounded-2xl" />
+              <div className="pointer-events-none absolute inset-0 rounded-2xl bg-gradient-to-l from-transparent via-black/30 to-black/70" />
             </div>
           </div>
         </div>
       </section>
 
-      {/* HOW WE WORK / STACK */}
-      <section className="bg-black">
-        <div className="mx-auto flex max-w-[1282px] flex-col items-start gap-16 px-6 py-16 lg:flex-row lg:py-24">
-          {/* LEFT: sticky visual */}
-          <div className="w-full self-start lg:sticky lg:top-[200px] lg:w-[600px]">
-            <div className="relative w-[620px] max-w-full">
-              <div className="pointer-events-none absolute -top-10 h-80 w-80 rounded-full" />
-              <div className="pointer-events-none absolute  -top-13 h-112 w-112  bg-blue-800/15 blur-3xl" />
-             <svg width="620" height="394" viewBox="0 0 620 394" fill="none" xmlns="http://www.w3.org/2000/svg">
+{/* HOW WE WORK / STACK */}
+<section className="bg-black">
+  <div className="mx-auto flex max-w-[1282px] flex-col items-start gap-10 px-4 sm:px-6 py-12 sm:py-16 lg:flex-row lg:py-24">
+    {/* TEXT – mobiilis esimene, desktopil paremal */}
+    <div className="w-full lg:w-[690px] order-1 lg:order-2">
+      <FadeIn>
+        <h2 className="mb-8 text-center text-[28px] sm:text-[32px] lg:text-[40px] font-semibold text-white lg:text-left">
+          How we build your store
+        </h2>
+      </FadeIn>
+
+      <div className="space-y-8 text-[15px] sm:text-[16px] text-gray-300">
+        {[
+          {
+            h: 'Stack & Tools',
+            p: 'We prototype in Figma and build with Next.js / Node.js / TypeScript / Tailwind. Use a headless CMS (Sanity / Payload / Medusa) or a lightweight admin tailored to your needs. The result: a fast, secure, and scalable store—without plugin bloat.',
+          },
+          {
+            h: 'Payments & Shipping',
+            p: 'We integrate Montonio, Stripe, MakeCommerce, and more. Shipping via Itella / Omniva / DPD (parcel lockers, courier, in-store pickup). Email/SMS confirmations and rule-based shipping rates.',
+          },
+          {
+            h: 'SEO, Performance & Reporting',
+            p: 'SSR/ISR, clean markup, schema.org, and Core Web Vitals. Analytics (GA4 / Matomo) with a dashboard to track sales, conversion, and checkout drop-offs.',
+          },
+          {
+            h: 'Integrations',
+            p: 'Sync product catalog, inventory, and orders (WMS/ERP/CRM). Webhooks, APIs, and background jobs—pricing rules, promotions, and automated emails included.',
+          },
+        ].map((block, i) => (
+          <FadeIn key={block.h} delay={i * 0.08}>
+            <div>
+              <h3 className="mb-3 text-left text-lg sm:text-xl font-semibold text-white">
+                {block.h}
+              </h3>
+              <p className="leading-relaxed">{block.p}</p>
+            </div>
+          </FadeIn>
+        ))}
+      </div>
+    </div>
+
+    {/* SVG – mobiilis teine, desktopil vasakul + STICKY */}
+    <div className="w-full lg:w-[600px] order-2 lg:order-1 lg:self-start">
+      {/* sticky wrapper – see on “slider” */}
+      <div className="lg:sticky lg:top-[160px]">
+        <div className="relative mx-auto w-full max-w-[360px] sm:max-w-[480px] lg:max-w-[620px]">
+          <div className="pointer-events-none absolute -top-10 h-80 w-80 rounded-full" />
+          <div className="pointer-events-none absolute -top-13 h-112 w-112 bg-blue-800/15 blur-3xl" />
+
+          <svg
+            width="620"
+            height="394"
+            viewBox="0 0 620 394"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            className="w-full h-auto"
+          >
 <path d="M525.093 339.317H511.138V312H525.093C532.624 312 538.75 318.126 538.75 325.657C538.75 333.188 532.624 339.317 525.093 339.317ZM515.612 334.843H525.093C530.157 334.843 534.276 330.721 534.276 325.66C534.276 320.599 530.154 316.477 525.093 316.477H515.612V334.843ZM515.612 339.317H501.66C494.129 339.317 488.003 333.191 488.003 325.66C488.003 318.129 494.129 312 501.66 312H515.615V339.317H515.612ZM501.66 316.474C496.596 316.474 492.477 320.596 492.477 325.657C492.477 330.718 496.596 334.843 501.66 334.843H511.141V316.474H501.66ZM515.612 362.157H501.66C494.129 362.157 488.003 356.031 488.003 348.5C488.003 340.969 494.129 334.843 501.66 334.843H515.615V362.157H515.612ZM501.66 339.317C496.596 339.317 492.477 343.439 492.477 348.5C492.477 353.561 496.599 357.683 501.66 357.683H511.141V339.317H501.66ZM501.733 385C494.162 385 488 378.874 488 371.343C488 363.812 494.126 357.686 501.657 357.686H515.612V371.194C515.612 378.807 509.386 385 501.733 385ZM501.66 362.157C499.226 362.16 496.892 363.129 495.17 364.85C493.449 366.572 492.481 368.905 492.477 371.34C492.477 376.404 496.629 380.523 501.736 380.523C506.922 380.523 511.144 376.337 511.144 371.191V362.157H501.66ZM525.093 362.157H524.795C517.264 362.157 511.138 356.031 511.138 348.5C511.138 340.969 517.264 334.843 524.795 334.843H525.093C532.624 334.843 538.75 340.969 538.75 348.5C538.75 356.031 532.624 362.157 525.093 362.157ZM524.798 339.317C519.734 339.317 515.615 343.439 515.615 348.5C515.615 353.561 519.737 357.683 524.798 357.683H525.096C530.161 357.683 534.279 353.561 534.279 348.5C534.279 343.439 530.154 339.317 525.093 339.317H524.798Z" fill="url(#paint0_linear_2809_23)"/>
 <path d="M366 255.209L293.598 153H280V224.102H290.896V168.208L357.445 262.517C360.417 260.246 363.298 257.876 366 255.209Z" fill="url(#paint1_linear_2809_23)"/>
 <path d="M335 153H345V223.799H335V153Z" fill="url(#paint2_linear_2809_23)"/>
@@ -134,81 +265,34 @@ export default function EcommercePage() {
 </linearGradient>
 </defs>
 </svg>
-
-            </div>
-          </div>
-
-          {/* RIGHT: text blocks */}
-          <div className="w-full lg:w-[690px]">
-            <FadeIn>
-              <h2 className="mb-10 text-center text-[40px] text-white lg:text-left">How we build your store</h2>
-            </FadeIn>
-
-            <div className="space-y-8">
-              <FadeIn>
-                <div>
-                  <h3 className="mb-3 text-left text-xl font-semibold text-white">Stack & Tools</h3>
-                  <p className="leading-relaxed text-gray-300">
-                    We prototype in Figma and build with Next.js / Node.js / TypeScript / Tailwind.
-                    Use a headless CMS (Sanity / Payload / Medusa) or a lightweight admin tailored to your needs.
-                    The result: a fast, secure, and scalable store—without plugin bloat.
-                  </p>
-                </div>
-              </FadeIn>
-
-              <FadeIn delay={0.08}>
-                <div>
-                  <h3 className="mb-3 text-left text-xl font-semibold text-white">Payments & Shipping</h3>
-                  <p className="leading-relaxed text-gray-300">
-                    We integrate Montonio, Stripe, MakeCommerce, and more. Shipping via Itella / Omniva / DPD
-                    (parcel lockers, courier, in-store pickup). Email/SMS confirmations and rule-based shipping rates.
-                  </p>
-                </div>
-              </FadeIn>
-
-              <FadeIn delay={0.12}>
-                <div>
-                  <h3 className="mb-3 text-left text-xl font-semibold text-white">SEO, Performance & Reporting</h3>
-                  <p className="leading-relaxed text-gray-300">
-                    SSR/ISR, clean markup, schema.org, and Core Web Vitals. Analytics (GA4 / Matomo) with a dashboard
-                    to track sales, conversion, and checkout drop-offs.
-                  </p>
-                </div>
-              </FadeIn>
-
-              <FadeIn delay={0.16}>
-                <div>
-                  <h3 className="mb-3 text-left text-xl font-semibold text-white">Integrations</h3>
-                  <p className="leading-relaxed text-gray-300">
-                    Sync product catalog, inventory, and orders (WMS/ERP/CRM). Webhooks, APIs, and background jobs—pricing rules,
-                    promotions, and automated emails included.
-                  </p>
-                </div>
-              </FadeIn>
-            </div>
-          </div>
         </div>
-      </section>
+      </div>
+    </div>
+  </div>
+</section>
 
-      <section className="relative w-full min-h-[1020px] bg-black overflow-hidden flex flex-col justify-center text-white">
-        {/* Background */}
+      {/* ============ APIs & PAYMENT SOLUTIONS ============ */}
+      <section className="relative z-10 w-full bg-black overflow-hidden flex flex-col justify-center text-white py-16 md:py-24">
         <div className="absolute inset-0 bg-gradient-to-br from-black via-black to-black" />
 
-        {/* Content */}
-        <div className="relative z-10 mx-auto flex w-full max-w-[1280px] flex-col lg:flex-row items-center justify-between gap-16 px-6">
+        <div className="relative z-10 mx-auto flex w-full max-w-[1280px] flex-col lg:flex-row items-center justify-between gap-16 px-4 sm:px-6">
           {/* Left – text */}
           <div className="max-w-[560px]">
-            <h2 className="text-2xl md:text-3xl font-semibold mb-5">APIs & Payment solutions</h2>
+            <h2 className="text-2xl md:text-3xl font-semibold mb-5">
+              APIs &amp; Payment solutions
+            </h2>
             <p className="text-gray-300 text-[15px] leading-relaxed mb-4">
-              We primarily use the Next.js framework, and the content management system (CMS) is chosen based on your specific needs.
+              We primarily use the Next.js framework, and the content management
+              system (CMS) is chosen based on your specific needs.
             </p>
             <p className="text-gray-300 text-[15px] leading-relaxed">
-              We regularly work with API integrations, enabling both custom and standard solutions—payment gateways,
-              shipping systems, inventory management, and accounting software.
+              We regularly work with API integrations, enabling both custom and
+              standard solutions—payment gateways, shipping systems, inventory
+              management, and accounting software.
             </p>
           </div>
 
-          {/* Right – mockup with local glow */}
+          {/* Right – mockup */}
           <div className="w-full lg:w-auto flex justify-center lg:justify-end">
             <div className="relative">
               <div className="pointer-events-none absolute -right-16 -top-10 h-[420px] w-[420px] rounded-full bg-[#045bdb]/25 blur-3xl" />
@@ -228,53 +312,49 @@ export default function EcommercePage() {
         </div>
       </section>
 
-      {/* FEATURE SHOWCASE */}
-     <FeatureShowcase
-  title="Features"
-  main={{
-    heading: "Fast checkout & scalable architecture",
-    description:
-      "An optimized cart and payment flow that reduces drop-offs. The architecture lets you add marketing pages, B2B price lists, and custom features as you grow.",
-    imageSrc: "/mockups/checkout.png",
-    imageAlt: "Checkout flow",
-    gradientFrom: "#498DAA",
-    gradientTo: "#498DAA", // ühtlane taust (soovid gradiendi, pane nt '#498DAA' -> '#6AA9C5')
-  }}
-  items={[
-    {
-      icon: CreditCard,
-      title: "Payment solutions",
-      description:
-        "Montonio, Stripe, MakeCommerce, bank links. Refunds and payment statuses via API.",
-      // iconColor: "#60A5FA", // soovi korral itemi-põhine override
-    },
-    {
-      icon: Truck,
-      title: "Shipping solutions",
-      description:
-        "Itella / Omniva / DPD — parcel lockers, courier, in-store pickup; smart, rule-based shipping rates.",
-    },
-    {
-      icon: Blocks,
-      title: "Headless CMS",
-      description:
-        "Sanity / Payload — products, categories, promotions, landings — all managed in one admin.",
-    },
-  ]}
-  theme={{
-    borderColor: "#2B2A2A",
-    titleColor: "#FEFEFE",
-    bodyColor: "#CDCDDD",
-    iconGradientFrom: "#38BDF8",
-    iconGradientTo: "#9333EA",
-    // iconColor: "#A76BF2",      // globaalne ikooni värv
-    // iconSize: 24,              // globaalne ikooni suurus
-    // iconStrokeWidth: 2,        // globaalne joone paksus
-  }}
-/>
+      {/* ============ FEATURE SHOWCASE ============ */}
+      <FeatureShowcase
+        title="Features"
+        main={{
+          heading: 'Fast checkout & scalable architecture',
+          description:
+            'An optimized cart and payment flow that reduces drop-offs. The architecture lets you add marketing pages, B2B price lists, and custom features as you grow.',
+          imageSrc: '/mockups/checkout.png',
+          imageAlt: 'Checkout flow',
+          gradientFrom: '#498DAA',
+          gradientTo: '#498DAA',
+        }}
+        items={[
+          {
+            icon: CreditCard,
+            title: 'Payment solutions',
+            description:
+              'Montonio, Stripe, MakeCommerce, bank links. Refunds and payment statuses via API.',
+          },
+          {
+            icon: Truck,
+            title: 'Shipping solutions',
+            description:
+              'Itella / Omniva / DPD — parcel lockers, courier, in-store pickup; smart, rule-based shipping rates.',
+          },
+          {
+            icon: Blocks,
+            title: 'Headless CMS',
+            description:
+              'Sanity / Payload — products, categories, promotions, landings — all managed in one admin.',
+          },
+        ]}
+        theme={{
+          borderColor: '#2B2A2A',
+          titleColor: '#FEFEFE',
+          bodyColor: '#CDCDDD',
+          iconGradientFrom: '#38BDF8',
+          iconGradientTo: '#9333EA',
+        }}
+      />
 
-      {/* Value tiles */}
-      <section className="mx-auto max-w-[1282px] px-6 py-16 lg:py-24">
+      {/* ============ VALUE TILES ============ */}
+      <section className="mx-auto max-w-[1282px] px-4 sm:px-6 py-16 lg:py-24">
         <div className="grid gap-6 md:grid-cols-3">
           {[
             {
@@ -290,7 +370,7 @@ export default function EcommercePage() {
               p: 'Fewer plugin dependencies — easier to update and scale.',
             },
           ].map((t, i) => (
-            <FadeIn key={i} delay={i * 0.06}>
+            <FadeIn key={t.h} delay={i * 0.06}>
               <div className="rounded-xl border border-white/10 bg-gradient-to-b from-white/5 to-white/[0.03] p-6">
                 <h4 className="mb-2 text-lg font-semibold text-white">{t.h}</h4>
                 <p className="text-sm text-gray-300">{t.p}</p>
@@ -300,57 +380,35 @@ export default function EcommercePage() {
         </div>
       </section>
 
-      {/* PRICING */}
-      <section className="mx-auto max-w-[1282px] px-6 pb-24">
-        <h3 className="mb-8 text-center text-2xl font-semibold text-white">Pricing</h3>
-        <div className="grid gap-6 md:grid-cols-3">
-          {[
-            {
-              name: 'Starter',
-              price: 'from €1,990',
-              list: ['Up to 20 products', 'Checkout + payments', 'Parcel lockers'],
-            },
-            {
-              name: 'Growth',
-              price: 'from €4,900',
-              list: ['Unlimited product catalog', 'Promotions & coupons', 'Integrations (API)'],
-            },
-            {
-              name: 'Custom',
-              price: 'On request',
-              list: ['B2B capabilities', 'ERP/WMS integrations', 'Custom features'],
-            },
-          ].map((card, i) => (
-            <FadeIn key={i} delay={i * 0.06}>
-              <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-6">
-                <div className="mb-2 text-white">{card.name}</div>
-                <div className="mb-4 text-2xl font-semibold text-white">{card.price}</div>
-                <ul className="space-y-1 text-sm text-gray-300">
-                  {card.list.map((li, idx) => (
-                    <li key={idx}>• {li}</li>
-                  ))}
-                </ul>
-                <button className="mt-6 w-full rounded-full bg-white px-4 py-2 text-sm font-medium text-black transition hover:bg-gray-200">
-                  Request a quote
-                </button>
-              </div>
-            </FadeIn>
-          ))}
-        </div>
-      </section>
-
-      {/* FAQ */}
+      {/* ============ FAQ ============ */}
       <FaqSection
         title="Questions about e-commerce?"
         subtitle="Everything you need to know about choosing and launching your online store."
         items={[
-          { q: 'Can you migrate my existing store?', a: 'Yes. We help with data import (products, customers, orders) and URL preservation for SEO.' },
-          { q: 'Which payment solutions do you support?', a: 'Montonio, Stripe, MakeCommerce, and more. We’ll choose the best option for your business together.' },
-          { q: 'Can you enable B2B pricing and verified clients?', a: 'Yes. We can implement customer groups, special pricing, and access roles.' },
-          { q: 'How fast can we go LIVE?', a: 'Starter solution ~2–4 weeks; more complex projects depend on integrations and design.' },
-          { q: 'Is a maintenance contract required?', a: 'We recommend it. We offer monthly maintenance, reporting, and optimization packages.' },
+          {
+            q: 'Can you migrate my existing store?',
+            a: 'Yes. We help with data import (products, customers, orders) and URL preservation for SEO.',
+          },
+          {
+            q: 'Which payment solutions do you support?',
+            a: 'Montonio, Stripe, MakeCommerce, and more. We’ll choose the best option for your business together.',
+          },
+          {
+            q: 'Can you enable B2B pricing and verified clients?',
+            a: 'Yes. We can implement customer groups, special pricing, and access roles.',
+          },
+          {
+            q: 'How fast can we go LIVE?',
+            a: 'Starter solution ~2–4 weeks; more complex projects depend on integrations and design.',
+          },
+          {
+            q: 'Is a maintenance contract required?',
+            a: 'We recommend it. We offer monthly maintenance, reporting, and optimization packages.',
+          },
         ]}
       />
+
+      <div className="h-12" />
     </div>
   );
 }
