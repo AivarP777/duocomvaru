@@ -6,7 +6,7 @@ import { motion } from 'framer-motion';
 import WhatWeDo from '@/components/webservice/WhatWeDo';
 import FeatureShowcase from '@/components/sections/FeatureShowcase';
 import FaqSection from '@/components/sections/FaqSection';
-import { Smartphone, Code2, BarChart3 } from 'lucide-react';
+import { Smartphone, Code2, ChartLine } from 'lucide-react';
 import { EmailForm } from '@/components/hero/EmailForm';
 
 type FadeInProps = React.PropsWithChildren<{ delay?: number }>;
@@ -110,7 +110,7 @@ export default function Websites({
         description: 'Täiesti käsitsi arendatud lehed — mitte valmis mallidel põhinevad.',
       },
       {
-        icon: BarChart3,
+        icon: ChartLine,
         title: 'Statistika ja jälgimine',
         description:
           'Integreerime Google Analyticsi või Matomo andmete kogumiseks ja analüüsiks.',
