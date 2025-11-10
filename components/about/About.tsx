@@ -7,7 +7,7 @@ import Image from 'next/image';
 type TabKey = 'duocom' | 'developer' | 'uiux';
 
 const TABS: { key: TabKey; label: string }[] = [
-  { key: 'duocom', label: 'Duocom' },
+  { key: 'duocom', label: 'Company' },
   { key: 'developer', label: 'Developer' },
   { key: 'uiux', label: 'Designer' },
 ];
@@ -20,8 +20,7 @@ const CONTENT: Record<
     name: 'DuoCom',
     role: 'Software Company',
     text:
-      'We redesigned and developed a brand-new website for Imuripoisid, focusing on clarity, trust, and usability. ' +
-      'We care about clean flows, measurable outcomes and maintainability.',
+      'Duocom is a two-person studio where designer and developer work side-by-side. We plan, design, and build fast, clean websites — from landing pages and portfolios to full e-commerce and custom solutions. Our focus is on clear structure, sensible tech stacks, and results you can measure, not just pretty mock-ups.',
     portfolio: '/clients',
     image: '/backgrounds/duocomabout.png',
   },
