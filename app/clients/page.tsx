@@ -112,7 +112,7 @@ export default function PortfolioPage() {
           <div className="mt-10 space-y-8 py-10">
             <PortfolioTriple
               title="Leigri Puukoda"
-              siteLabel="www.leigri.ee"
+              siteLabel="Coming Soon!"
               siteHref="https://leigri.ee"
               readMoreHref="/blog/leigri-ee-redesign-from-outdated-to-modern-built-by-duocom"
               images={[

@@ -9,12 +9,12 @@ import type { Swiper as SwiperType } from 'swiper';
 import CarouselCard, { type CarouselCardProps } from './CarouselCard';
 
 const slides: CarouselCardProps[] = [
-  { title: 'New Portfolio', content: 'Working with this team has been really smooth and easy. Whenever I want to update something on my website, communication is clear and fast, and they always understand what I’m after. They also share great design suggestions and know how to bring a nice balance between my ideas and their creative input. A great team to build a beautiful website with!', author: 'Gregor', company: 'GregorHargel.com' },
-  { title: 'E-Pood', content: 'text', author: 'Inga', company: 'Puidubutiik' },
-  { title: 'Uus leht', content: 'text', author: 'Karl', company: 'Leigri Puukoda' },
-  { title: 'New Portfolio', content: 'Working with this team has been really smooth and easy. Whenever I want to update something on my website, communication is clear and fast, and they always understand what I’m after. They also share great design suggestions and know how to bring a nice balance between my ideas and their creative input. A great team to build a beautiful website with!', author: 'Gregor', company: 'GregorHargel.com' },
-  { title: 'E-Pood', content: 'text', author: 'Inga', company: 'Puidubutiik' },
-  { title: 'Uus leht', content: 'text', author: 'Karl', company: 'Leigri Puukoda' },
+  { title: 'New Portfolio', content: '“Working with this team has been really smooth and easy. Whenever I want to update something on my website, communication is clear and fast, and they always understand what I’m after. They also share great design suggestions and know how to bring a nice balance between my ideas and their creative input. A great team to build a beautiful website with!”', author: 'Gregor', company: 'GregorHargel.com' },
+  { title: 'E-Commerce', content: '“Working with DuoCom felt effortless. They understood exactly what we wanted for our shop — clean, warm, and easy to use. Every idea turned into something better than expected. It honestly felt like building something cool with friends who really know their craft.”', author: 'Inga', company: 'Puidubutiik' },
+  { title: 'From Old to New', content: '“DuoCom turned our old website into something we’re proud of. It’s modern, simple, and feels like us — just what we needed.”', author: 'Karl', company: 'Leigri Puukoda' },
+  { title: 'New Portfolio', content: '“Working with this team has been really smooth and easy. Whenever I want to update something on my website, communication is clear and fast, and they always understand what I’m after. They also share great design suggestions and know how to bring a nice balance between my ideas and their creative input. A great team to build a beautiful website with!”', author: 'Gregor', company: 'GregorHargel.com' },
+  { title: 'E-Commerce', content: '“Working with DuoCom felt effortless. They understood exactly what we wanted for our shop — clean, warm, and easy to use. Every idea turned into something better than expected. It honestly felt like building something cool with friends who really know their craft.”', author: 'Inga', company: 'Puidubutiik' },
+  { title: 'From Old to New', content: '“DuoCom turned our old website into something we’re proud of. It’s modern, simple, and feels like us — just what we needed.”', author: 'Meelis', company: 'Leigri Puukoda' },
 ];
 
 type SwiperCSSVars = {

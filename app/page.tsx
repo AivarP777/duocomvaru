@@ -156,9 +156,10 @@ export default async function HomePage() {
       <section className="relative z-[20] -mt-80 md:-mt-80">
         {/* pehme must üleminek hero peale */}
         <div className="absolute -top-40 left-0 right-0 h-0 bg-gradient-to-b from-black to-transparent pointer-events-none" />
-        <div className="relative bg-gradient-to-b from-[#0a0a0a] to-black/90 rounded-t-3xl ring-1 ring-white/10 backdrop-blur-[2px] shadow-[0_-20px_60px_rgba(0,0,0,0.4)]">
-          <ServicesContainer />
-        </div>
+        <div className="relative bg-gradient-to-b from-[#0a0a0a] to-black/90 
+  rounded-none ring-1 ring-white/10 backdrop-blur-[2px] shadow-[0_-20px_60px_rgba(0,0,0,0.4)]">
+  <ServicesContainer />
+</div>
       </section>
 
       {/* 🧠 About Us + Latest Work */}
