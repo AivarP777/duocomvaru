@@ -25,8 +25,8 @@ function createCircleTexture() {
 
 /** Ühtlane idle ajastus (ilma ts-ignore’ita) */
 function onIdle(cb: () => void) {
-  if (typeof window !== 'undefined' && 'requestIdleCallback' in window) {
-    ;(window as any).requestIdleCallback(cb, { timeout: 1500 })
+  if (typeof window !== 'undefined' && typeof window.requestIdleCallback === 'function') {
+    window.requestIdleCallback(() => cb(), { timeout: 1500 })
   } else {
     requestAnimationFrame(() => setTimeout(cb, 0))
   }
