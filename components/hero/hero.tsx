@@ -1,9 +1,20 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
 import { EmailForm } from "./EmailForm";
 import { Palette, PackageCheck, HeartHandshake } from "lucide-react";
-import GalaxyScene from "@/components/threejs/GalaxyScene";
+
+// ✅ Lae GalaxyScene ainult kliendis, ilma SSR-ita
+const GalaxyScene = dynamic(() => import("@/components/threejs/GalaxyScene"), {
+  ssr: false,
+  loading: () => (
+    <div
+      aria-hidden
+      className="w-screen h-[500px] md:h-[600px] -ml-[100vw] -mr-[100vw] animate-pulse bg-neutral-900/40 rounded-none"
+    />
+  ),
+});
 
 export default function Hero() {
   const purpleSVG = (
@@ -17,33 +28,34 @@ export default function Hero() {
       className="
         relative w-full min-h-screen flex flex-col justify-start items-center text-center
         px-4 md:px-6 pt-30 md:pt-26 text-white overflow-hidden
-        -translate-y-[40px] md:translate-y-0   /* mobiilis tõsta kogu hero sisu veidi üles */
+        -translate-y-[40px] md:translate-y-0
       "
     >
       {/* INTRO TEXT */}
       <motion.div
-  className="flex items-center gap-2 mb-2 md:mb-4 scale-[0.9] sm:scale-100"
-  initial={{ opacity: 0, y: -10 }}
-  animate={{ opacity: 1, y: 0 }}
-  transition={{ duration: 0.8 }}
->
-  {purpleSVG}
-  <span className="text-sm sm:text-sm md:text-base font-medium">Software Company Active</span>
-</motion.div>
-
+        className="flex items-center gap-2 mb-2 md:mb-4 scale-[0.9] sm:scale-100"
+        initial={false}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6 }}
+      >
+        {purpleSVG}
+        <span className="text-sm sm:text-sm md:text-base font-medium">
+          Software Company Active
+        </span>
+      </motion.div>
 
       {/* TITLE + SUBTITLE */}
       <div className="max-w-[900px]">
         <motion.h1
           className="font-medium tracking-wide
-            text-3xl leading-[1.2]        /* ✅ MOBILE parem */
-            sm:text-4xl sm:leading-[1.2]  /* Tablet */
-            md:text-7xl md:leading-[100px] /* Desktop */
+            text-3xl leading-[1.2]
+            sm:text-4xl sm:leading-[1.2]
+            md:text-7xl md:leading-[100px]
             bg-gradient-to-r from-[#717186] via-[#FEFEFE] to-[#887AB4]
             bg-clip-text text-transparent mb-4"
-          initial={{ opacity: 0, y: 40 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1.2 }}
+          transition={{ duration: 0.8 }}
         >
           Speed Up Your <br className="sm:hidden" /> Software Success
         </motion.h1>
@@ -52,9 +64,9 @@ export default function Hero() {
           className="text-gray-400 
             text-sm sm:text-base md:text-xl 
             font-medium mb-5 md:mb-10"
-          initial={{ opacity: 0 }}
+          initial={false}
           animate={{ opacity: 1 }}
-          transition={{ duration: 1, delay: 1 }}
+          transition={{ duration: 0.6, delay: 0.1 }}
         >
           Powered by Next.js — for speed, stability, and seamless user journeys
         </motion.p>
@@ -75,9 +87,9 @@ export default function Hero() {
         }}
       >
         {[
- { icon: <Palette className="w-[14px] h-[14px] sm:w-[18px] sm:h-[18px]" />, text: "Modern design" },
-  { icon: <PackageCheck className="w-[14px] h-[14px] sm:w-[18px] sm:h-[18px]" />, text: "Delivery" },
-  { icon: <HeartHandshake className="w-[14px] h-[14px] sm:w-[18px] sm:h-[18px]" />, text: "Reliable Support" },
+          { icon: <Palette className="w-[14px] h-[14px] sm:w-[18px] sm:h-[18px]" />, text: "Modern design" },
+          { icon: <PackageCheck className="w-[14px] h-[14px] sm:w-[18px] sm:h-[18px]" />, text: "Delivery" },
+          { icon: <HeartHandshake className="w-[14px] h-[14px] sm:w-[18px] sm:h-[18px]" />, text: "Reliable Support" },
         ].map((item, i) => (
           <motion.p
             key={i}
@@ -95,15 +107,19 @@ export default function Hero() {
       </div>
 
       {/* GALAXY */}
-      <div  className="
-    relative z-20
-    h-[500px] md:h-[600px]
-    translate-y-[-180px]  /* mobiilis tugevam üles nihutus */
-    md:translate-y-[-200px]  /* desktop jääb samaks */
-    pointer-events-none
-    w-screen max-w-none
-     -ml-[100vw] -mr-[100vw]  /* ← full-bleed */
-  ">
+      <div
+        className="
+          relative z-20
+          h-[500px] md:h-[600px]
+          translate-y-[-180px]
+          md:translate-y-[-200px]
+          pointer-events-none
+          w-screen max-w-none
+          -ml-[100vw] -mr-[100vw]
+          will-change-[transform]
+          contain-[layout_paint]
+        "
+      >
         <GalaxyScene />
       </div>
     </section>
