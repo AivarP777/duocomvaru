@@ -25,9 +25,12 @@ export default function PortfolioTriple({
 }: Props) {
   const [left, topRight, bottomRight] = images;
 
+  // <-- SIIN: üks ühtne fallback kõikidele piltidele
+  const defaultImageHref = readMoreHref ?? siteHref ?? '#';
+
   return (
     <CardShell className={`rounded-[25px] p-4 md:p-5 ${className}`}>
-      {/* === Ülemine rida: mobiilis ainult pealkiri säilib === */}
+      {/* === Ülemine rida === */}
       <div className="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-center">
         {/* Vasak (siteLabel) – ainult md+ */}
         <div className="justify-self-start hidden md:block">
@@ -43,11 +46,11 @@ export default function PortfolioTriple({
           )}
         </div>
 
-        {/* Pealkiri – jääb alati keskele, mobiilis väiksem */}
+        {/* Pealkiri */}
         <h3
           className="
             justify-self-center 
-            text-[24px] leading-[30px]   /* mobiil väiksem */
+            text-[24px] leading-[30px]
             sm:text-[28px] sm:leading-[34px]
             md:text-[36px] md:leading-[44px]
             font-medium
@@ -75,7 +78,8 @@ export default function PortfolioTriple({
 
       {/* === Pildid === */}
       <div className="mt-4 grid gap-4 md:gap-5 lg:grid-cols-2">
-        <Link href={left.href ?? '#'} className="block">
+        {/* Vasak suur pilt */}
+        <Link href={left.href ?? defaultImageHref} className="block">
           <div className="relative h-[420px] md:h-[680px] rounded-[24px] overflow-hidden border border-[#2B2A2A]">
             <Image
               src={left.src}
@@ -86,9 +90,14 @@ export default function PortfolioTriple({
           </div>
         </Link>
 
+        {/* Paremal kaks väikest */}
         <div className="grid gap-4 md:gap-5">
           {[topRight, bottomRight].map((img, i) => (
-            <Link href={img.href ?? '#'} key={i} className="block">
+            <Link
+              href={img.href ?? defaultImageHref}
+              key={i}
+              className="block"
+            >
               <div className="relative h-[202px] md:h-[328px] rounded-[24px] overflow-hidden border border-[#2B2A2A]">
                 <Image
                   src={img.src}
@@ -102,7 +111,7 @@ export default function PortfolioTriple({
         </div>
       </div>
 
-      {/* === Read More – mobiilis piltide ALL keskel === */}
+      {/* === Read More – mobiilis piltide all === */}
       {readMoreHref && (
         <div className="mt-4 text-center md:hidden">
           <Link

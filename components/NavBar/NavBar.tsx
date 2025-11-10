@@ -78,7 +78,7 @@ export default function NavBar() {
           ref={barRef}
           className={[
             "w-full",
-            "bg-black/75",                 // läbipaistev must
+            "bg-black/55",                 // läbipaistev must
             "backdrop-blur-md",            // kerge blur
             "border-b",
             scrolled ? "border-white/10 shadow-[0_6px_20px_rgba(0,0,0,0.35)]" : "border-transparent",
