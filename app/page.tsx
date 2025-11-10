@@ -15,6 +15,79 @@ import { sanityFetch } from "@/sanity/lib/fetch";
 import { urlFor } from "@/sanity/lib/image";
 import type { SanityImageSource } from "@sanity/image-url/lib/types/types";
 
+export const metadata = {
+  metadataBase: new URL("https://duocom.eu"),
+  title: "Web Development for the Nordics & Baltics | Next.js & TypeScript – DuoCom",
+  description:
+    "DuoCom builds fast, SEO-ready web apps and e-commerce for Northern Europe. Next.js + TypeScript, Core Web Vitals ‘Good’, GDPR-ready analytics, EU hosting, and integrations (ERP/WMS, payments, parcel lockers).",
+  keywords: [
+    "Next.js agency Europe",
+    "web app development Estonia",
+    "Nordic web development",
+    "TypeScript developers",
+    "headless CMS Sanity Payload",
+    "B2B portals",
+    "e-commerce development Europe",
+    "Core Web Vitals",
+    "GDPR-ready",
+  ],
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      maxSnippet: -1,
+      maxImagePreview: "large",
+      maxVideoPreview: -1,
+    },
+  },
+  alternates: {
+    canonical: "https://duocom.eu/",
+    languages: {
+      "en": "https://duocom.eu/",
+      "et": "https://duocom.eu/ee/",
+      "fi": "https://duocom.eu/fi/",
+      "sv": "https://duocom.eu/sv/",
+    },
+  },
+  openGraph: {
+    title: "DuoCom – Web & E-commerce Development for Northern Europe",
+    description:
+      "Next.js + TypeScript platforms with EU-grade performance and integrations. Built for the Nordics & Baltics.",
+    url: "https://duocom.eu/",
+    siteName: "DuoCom",
+    images: [
+      {
+        url: "https://duocom.eu/og/home-hero.png",
+        width: 1200,
+        height: 630,
+        alt: "DuoCom – Web Development in Northern Europe",
+      },
+    ],
+    locale: "en_EU",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "DuoCom – Next.js & TypeScript for the Nordics & Baltics",
+    description:
+      "Fast, SEO-ready platforms with EU hosting and GDPR-friendly analytics.",
+    images: ["https://duocom.eu/og/home-hero.png"],
+    creator: "@duocomdev", // kui on
+  },
+  icons: {
+    icon: "/favicon.ico",
+    shortcut: "/favicon-16x16.png",
+    apple: "/apple-touch-icon.png",
+  },
+  verification: {
+    // lisa vajadusel Search Console / Bing / Yandex
+    // google: "xxxxxxxxxxxxxxxxxxxxxx"
+  },
+};
+
+
 // Incremental Static Regeneration (uuendame kord minutis)
 export const revalidate = 60;
 
