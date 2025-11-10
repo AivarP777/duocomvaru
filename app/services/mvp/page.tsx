@@ -47,12 +47,25 @@ export default function MvpsPage() {
               months—and learn from real users.
             </p>
 
-            <ul className="mt-6 grid grid-cols-2 gap-x-6 gap-y-2 text-sm text-zinc-300">
-              <li>✔ Launch in 2–6 weeks</li>
-              <li>✔ Clean, scalable code</li>
-              <li>✔ Auth, payments, dashboards</li>
-              <li>✔ CMS & API integrations</li>
-            </ul>
+            <ul
+  className="
+    mt-6 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 
+    text-[15px] leading-relaxed text-zinc-300
+  "
+>
+  {[
+    "Launch in 2–6 weeks",
+    "Clean, scalable code",
+    "Auth, payments, dashboards",
+    "CMS & API integrations",
+  ].map((t) => (
+    <li key={t} className="flex items-start gap-2">
+      <span className="text-fuchsia-400 mt-[2px]">✓</span>
+      <span>{t}</span>
+    </li>
+  ))}
+</ul>
+
 
             <div className="mt-8 flex w-full flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-4 md:w-auto">
               <EmailForm gradient="bg-gradient-to-r from-fuchsia-300 via-white" />
@@ -107,10 +120,19 @@ export default function MvpsPage() {
       </section>
 
       {/* ============ MVP FOR WHAT ============ */}
-      <section className="relative z-10 overflow-x-hidden overflow-y-hidden pt-0 pb-20 md:pt-12 md:pb-28">
+      <section
+  className="
+    relative z-10
+    overflow-x-hidden overflow-y-hidden
+    -mt-25 sm:-mt-10 md:mt-0   /* tõmbab mobiilis üles, desktopil 0 */
+    pt-0 pb-20 md:pt-12 md:pb-28
+  "
+>
+
         <div className="pointer-events-none absolute right-[-20%] top-[20%] h-[60vh] w-[60vw] rounded-full bg-fuchsia-700/10 blur-3xl" />
 
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-10 px-4 sm:px-6 md:flex-row">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-0 sm:gap-8 md:gap-10 px-4 sm:px-6 md:flex-row">
+
           {/* left – cube */}
           <div className="relative w-full max-w-md md:max-w-lg lg:max-w-xl flex justify-center md:justify-start">
             <div className="pointer-events-none absolute -left-20 top-0 h-[380px] w-[380px] rounded-full bg-fuchsia-600/15 blur-3xl" />
@@ -147,7 +169,7 @@ export default function MvpsPage() {
       </section>
 
       {/* ============ WORK PROCESS ============ */}
-      <section className="relative z-10 overflow-x-hidden">
+      <section className="relative z-10 overflow-x-hidden mt-10 md:-mt-16">
         <div className="mx-auto max-w-[980px] px-4 py-8 sm:px-6">
           <h3 className="mb-8 text-center text-base sm:text-lg tracking-wide text-zinc-300">
             Work process
