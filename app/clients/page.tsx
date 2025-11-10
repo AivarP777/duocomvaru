@@ -76,7 +76,7 @@ export default function PortfolioPage() {
         <div className="relative mx-auto w-full max-w-[1200px] px-5 md:px-8 py-10 md:py-0">
           <HeroIntro
             title="Portfolio"
-            label="Latest Project: Imuripoisid"
+            label="Latest Project: Leigri Puukoda"
             body={
               <>
                 For Leigri Puukoda, we designed and developed a completely new website that
@@ -89,7 +89,7 @@ export default function PortfolioPage() {
                 <br />• Smooth animations and clear visuals
               </>
             }
-            ctaHref="/clients/imuripoisid"
+            ctaHref="/blog/leigri-ee-redesign-from-outdated-to-modern-built-by-duocom"
             ctaText="Read more"
             className="mt-0 md:mt-24"
           />
@@ -100,7 +100,7 @@ export default function PortfolioPage() {
               title="Sixapples"
               siteLabel="www.sixapples.ee"
               siteHref="https://sixapples.ee"
-              readMoreHref="https://duocom2.vercel.app/blog/sixapples-ee-new-website-by-duocom"
+              readMoreHref="/blog/sixapples-ee-new-website-by-duocom"
               images={[
                 { src: '/backgrounds/sixmockup.jpg' },
                 { src: '/backgrounds/sixmockup2.jpg' },
@@ -114,7 +114,7 @@ export default function PortfolioPage() {
               title="Leigri Puukoda"
               siteLabel="www.leigri.ee"
               siteHref="https://leigri.ee"
-              readMoreHref="https://duocom2.vercel.app/blog/leigri-ee-redesign-from-outdated-to-modern-built-by-duocom"
+              readMoreHref="/blog/leigri-ee-redesign-from-outdated-to-modern-built-by-duocom"
               images={[
                 { src: '/backgrounds/leigrimockup6.jpg' },
                 { src: '/backgrounds/leigrimockup5.jpg' },
@@ -128,7 +128,7 @@ export default function PortfolioPage() {
               title="Puidubutiik"
               siteLabel="www.puidubutiik.ee"
               siteHref="https://puidubutiik.ee"
-              readMoreHref="https://duocom2.vercel.app/blog/case-study-puidubutiik-ee-designing-a-clean-e-commerce-experience-for-wooden-furniture"
+              readMoreHref="/blog/case-study-puidubutiik-ee-designing-a-clean-e-commerce-experience-for-wooden-furniture"
               images={[
                 { src: '/backgrounds/puidumockup6.png' },
                 { src: '/backgrounds/puidumockup5.png' },
@@ -142,7 +142,7 @@ export default function PortfolioPage() {
               title="GregorHargel"
               siteLabel="www.gregorhargel.com"
               siteHref="https://gregorhargel.com"
-              readMoreHref="https://duocom2.vercel.app/blog/client-spotlight-gregorhargel-com-a-minimal-and-elegant-portfolio-by-duocom"
+              readMoreHref="/blog/client-spotlight-gregorhargel-com-a-minimal-and-elegant-portfolio-by-duocom"
               images={[
                 { src: '/backgrounds/gregmockup2.png' },
                 { src: '/backgrounds/gregmockup.png' },
