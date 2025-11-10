@@ -100,9 +100,7 @@ export default function WhatWeDo() {
         </main>
       </div>
 
-      <div className="lg:hidden px-6 pt-6 pb-12 text-gray-300">
-        <p className="text-xs/relaxed opacity-70">(Mobile scrolls naturally; snap is enabled on large screens.)</p>
-      </div>
+      
     </section>
   )
 }
