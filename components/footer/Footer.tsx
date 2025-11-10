@@ -111,8 +111,8 @@ export default function Footer() {
           style={{ fontFamily: 'var(--font-inter)' }}
         >
           <Link href="/privacy" className="block px-3 py-1 hover:text-white transition">Privacy Policy</Link>
-          <Link href="/terms" className="block px-3 py-1 hover:text-white transition">Terms of use</Link>
-          <Link href="/cookies" className="block px-3 py-1 hover:text-white transition">Cookies</Link>
+          <Link href="/privacy" className="block px-3 py-1 hover:text-white transition">Terms of use</Link>
+          
         </div>
 
         {/* ===== Poliitika lingid: desktop ===== */}
@@ -121,8 +121,8 @@ export default function Footer() {
           style={{ fontFamily: 'var(--font-inter)' }}
         >
           <Link href="/privacy">Privacy Policy</Link>
-          <Link href="/terms">Terms of use</Link>
-          <Link href="/cookies">Cookies</Link>
+          <Link href="/privacy">Terms of use</Link>
+          
         </div>
 
         {/* Copyright */}
