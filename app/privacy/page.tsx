@@ -164,10 +164,10 @@ export default function PrivacyPage() {
             <li>
               Email:{" "}
               <Link
-                href="mailto:privacy@yourcompany.com"
+                href="mailto:hello@duocom.ee"
                 className="underline"
               >
-                privacy@yourcompany.com
+                hello@duocom.ee
               </Link>
             </li>
             <li>
