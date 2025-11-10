@@ -4,7 +4,7 @@ import { Canvas, useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
 import { useMemo, useRef, useEffect, useState } from 'react'
 
-/** Tähe tekstuur ühe punkti jaoks (sama mis sul algselt) */
+/** Tähe tekstuur ühe punkti jaoks */
 function createCircleTexture() {
   const size = 64
   const canvas = document.createElement('canvas')
@@ -23,11 +23,13 @@ function createCircleTexture() {
   return tex
 }
 
-/** Ühtlane idle ajastus kõikides brauserites */
+/** Ühtlane idle ajastus (ilma ts-ignore’ita) */
 function onIdle(cb: () => void) {
-  // @ts-ignore
-  if (typeof requestIdleCallback === 'function') requestIdleCallback(cb, { timeout: 1500 })
-  else requestAnimationFrame(() => setTimeout(cb, 0))
+  if (typeof window !== 'undefined' && typeof window.requestIdleCallback === 'function') {
+    window.requestIdleCallback(() => cb(), { timeout: 1500 })
+  } else {
+    requestAnimationFrame(() => setTimeout(cb, 0))
+  }
 }
 
 function RotatingGalaxy({
@@ -39,8 +41,8 @@ function RotatingGalaxy({
   amp?: number
   rotSpeed?: number
 }) {
-  const pointsRef = useRef<THREE.Points>(null!)
-  const geometryRef = useRef<THREE.BufferGeometry>(null!)
+  const pointsRef = useRef<THREE.Points | null>(null)
+  const geometryRef = useRef<THREE.BufferGeometry | null>(null)
   const timeRef = useRef(0)
 
   const { positions, basePositions, colors, texture } = useMemo(() => {
@@ -84,15 +86,14 @@ function RotatingGalaxy({
     }
 
     return { positions, basePositions, colors, texture: createCircleTexture() }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [particles])
 
   useEffect(() => {
     const geom = geometryRef.current
+    if (!geom) return
     geom.setAttribute('position', new THREE.BufferAttribute(positions, 3))
     geom.setAttribute('color', new THREE.BufferAttribute(colors, 3))
     return () => {
-      // cleanup
       geom.dispose()
       texture.dispose()
     }
@@ -100,10 +101,11 @@ function RotatingGalaxy({
 
   useFrame((_, delta) => {
     timeRef.current += delta
-    const posAttr = geometryRef.current.getAttribute('position') as THREE.BufferAttribute
+    const geom = geometryRef.current
+    if (!geom) return
+    const posAttr = geom.getAttribute('position') as THREE.BufferAttribute
     const arr = posAttr.array as Float32Array
 
-    // NB: jääme sinu originaalse liikumise juurde (CPU loop)
     for (let i = 0, n = posAttr.count; i < n; i++) {
       const i3 = i * 3
       const baseX = basePositions[i3]
@@ -136,14 +138,16 @@ function RotatingGalaxy({
 }
 
 export default function GalaxyScene() {
-  // HOOKID ALATI ÜLEVAL (vältimaks Chrome'i “Rendered more hooks…”)
-  const isMobile = typeof window !== 'undefined' && window.innerWidth < 640
+  const isMobile =
+    typeof window !== 'undefined' ? window.innerWidth < 640 : false
+
   const cameraSettings = useMemo(() => {
     if (typeof window !== 'undefined' && window.innerWidth < 640) {
       return { position: [0, 5, 17] as [number, number, number], fov: 65 }
     }
     return { position: [0, 5, 15] as [number, number, number], fov: 60 }
   }, [])
+
   const [ready, setReady] = useState(false)
 
   useEffect(() => {
@@ -156,11 +160,8 @@ export default function GalaxyScene() {
     <div className="w-full h-full">
       <Canvas
         camera={cameraSettings}
-        // Sinu efekt on pidev -> jätame always
         frameloop="always"
-        // piirame retina ülekulu
         dpr={[1, 1.5]}
-        // EI kasuta varjusid ega sügavust; odavam kontekst
         shadows={false}
         gl={{
           alpha: true,
@@ -172,7 +173,6 @@ export default function GalaxyScene() {
         }}
         style={{ width: '100%', height: '100%', background: 'transparent' }}
       >
-        {/* Tuled pole vajalikud pointsMateriali puhul → eemaldatud */}
         <RotatingGalaxy particles={isMobile ? 9000 : 15000} />
       </Canvas>
     </div>

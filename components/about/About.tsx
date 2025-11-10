@@ -167,7 +167,7 @@ export default function About() {
       group-hover:drop-shadow-[0_0_6px_rgba(167,107,242,0.7)]
     "
   >
-    Let's Talk
+      Let&apos;s Talk
   </span>
 </Link>
               {/* Portfolio — valge outline */}
