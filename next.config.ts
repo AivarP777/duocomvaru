@@ -1,6 +1,7 @@
+// next.config.ts
 import type { NextConfig } from 'next'
-import Critters from 'critters-webpack-plugin'
-import type { Configuration } from 'webpack'
+// ⛔️ Eemalda: import Critters from 'critters-webpack-plugin'
+// ⛔️ Eemalda: import type { Configuration } from 'webpack'
 
 const nextConfig: NextConfig = {
   images: {
@@ -14,25 +15,10 @@ const nextConfig: NextConfig = {
     ],
   },
   experimental: {
-    optimizeCss: true, // jätame sisse – aitab CSS bundlimisel
+    optimizeCss: true,
   },
-  webpack(config: Configuration, { dev, isServer }: { dev: boolean; isServer: boolean }) {
-    // Lisa Critters ainult prod client buildi (HTML väljundisse)
-    if (!dev && !isServer) {
-      (config.plugins ??= []).push(
-        new Critters({
-          // ✅ kehtivad valikud:
-          preload: 'swap',      // genereerib preload+onload swap mustri
-          compress: true,       // minify inline CSS
-          pruneSource: true,    // eemalda dubleeritud reeglid allikfailidest
-          inlineFonts: false,   // next/font juba teeb õigesti
-          preloadFonts: true,   // kui sul on <link rel="preload" as="font"> kasutus
-          logLevel: 'silent',   // vähendab buildilogide müra
-          // inlineThreshold: 10240, // (soovi korral) inline limiit baitides
-          // mergeStylesheets: true, // (soovi korral) ühendab väikesed css’d
-        })
-      )
-    }
+  webpack(config, { dev, isServer }) {
+    // ⛔️ Eemalda kogu Critters ploki – ära lisa ühtegi pluginat siia
     return config
   },
 }
