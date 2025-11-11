@@ -80,7 +80,7 @@ export default async function CategoryPage(props: unknown) {
           year: 'numeric',
         })
       : '',
-    author: p.author?.name ?? 'Unknown',
+    author: p.author?.name ?? '',
     image: p.mainImage
       ? urlFor(p.mainImage).width(1200).height(800).fit('crop').url()
       : '/fallback.jpg',

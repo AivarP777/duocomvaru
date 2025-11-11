@@ -90,7 +90,7 @@ export default async function BlogPostPage(props: unknown) {
     <main className="min-h-screen bg-black">
       <PostView
         title={post.title}
-        author={post.author?.name ?? "Unknown"}
+        author={post.author?.name ?? ""}
         date={
           post.publishedAt
             ? new Date(post.publishedAt).toLocaleDateString("en-GB", {
