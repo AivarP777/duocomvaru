@@ -97,12 +97,18 @@ export default function Contact() {
             {/* LEFT: 3 kaarti (📱 order-2, 💻 order-1) */}
             <div className="flex flex-col gap-5 order-2 lg:order-1">
               <CTABox>
-                <h4 className="text-white font-medium">Book Zoom Call</h4>
-                <p className="text-white/80 text-sm">Choose preferred time for you</p>
-                <Link href="/book" className="underline underline-offset-2 text-white">
-                  Calendly.com/Duocom
-                </Link>
-              </CTABox>
+  <h4 className="text-white font-medium">Book Zoom Call</h4>
+  <p className="text-white/80 text-sm">Choose preferred time for you</p>
+  <Link
+    href="https://calendly.com/duocom"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="underline underline-offset-2 text-white"
+  >
+    Calendly.com/Duocom
+  </Link>
+</CTABox>
+
 
               <CTABox gradient="pink">
                 <h4 className="text-white font-medium">Email Us</h4>
