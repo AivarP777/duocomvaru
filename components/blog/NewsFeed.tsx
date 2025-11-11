@@ -95,10 +95,10 @@ export default function NewsFeed({
                     <p className="text-[#AFAFAF] text-[16px] leading-5 mt-1 line-clamp-2">
                       {p.excerpt}
                     </p>
-                    <div className="mt-2 text-[12px] text-[#AFAFAF] flex items-center gap-3">
-                      <span>{p.author}</span>
-                      <span>{p.date}</span>
-                    </div>
+                    <div className="mt-2 text-[12px] text-[#AFAFAF]">
+  <span>{p.date}</span>
+</div>
+
                   </div>
                 </div>
               </CardShell>
