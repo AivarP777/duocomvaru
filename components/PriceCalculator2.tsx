@@ -86,19 +86,41 @@ const URGENCY = [
   { key: 'rush', label: 'Rush', mul: 1.3 },
 ] as const;
 
-function SectionCard({ children, className = '' }: { children: React.ReactNode; className?: string }) {
+function SectionCard({
+  children,
+  className = '',
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) {
   return (
     <div
-      className={
-        "gradient-border bg-[#0b0d12] p-[1px] rounded-2xl " + className
-      }
+      className={`
+        relative rounded-2xl p-[1px]
+        bg-gradient-to-r from-[#C22B89] via-[#498DAA] to-[#A76BF2]
+        bg-[length:200%_200%] animate-gradient-flow
+        shadow-[0_0_18px_rgba(167,107,242,0.35)]
+        flex
+        ${className}
+      `}
     >
-      <div className="rounded-2xl bg-black/60 p-4 md:p-5">
+      <div
+        className="
+          rounded-2xl
+          h-full w-full
+          p-4 md:p-5
+          bg-black
+          [mask:linear-gradient(white,white)_content-box,linear-gradient(white,white)]
+          [mask-composite:exclude]
+        "
+      >
         {children}
       </div>
     </div>
   );
 }
+
+
 
 export default function PriceCalculator() {
   const [type, setType] = useState<ProjectType>('landing');
@@ -158,10 +180,11 @@ const [state, setState] = useState<Record<string, OptionValue>>({
       </h1>
 
       {/* Top selector & urgency */}
-      <div className="grid md:grid-cols-[1fr_auto] gap-4 mb-6">
-        <SectionCard>
-          <label className="block text-sm text-white/80 mb-2">Project Type</label>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
+      <div className="grid md:grid-cols-3 gap-4 mb-6">
+  <SectionCard className="md:col-span-2">
+    {/* Project Type */}
+    <label className="block text-sm text-white/80 mb-2">Project Type</label>
+    <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
             {([
               { key: 'landing', label: 'Landing Page' },
               { key: 'business', label: 'Business Web' },
@@ -184,9 +207,10 @@ const [state, setState] = useState<Record<string, OptionValue>>({
           </div>
         </SectionCard>
 
-        <SectionCard className="md:ml-2">
-          <label className="block text-sm text-white/80 mb-2">Urgency</label>
-          <div className="flex gap-2">
+  <SectionCard>
+    {/* Urgency */}
+    <label className="block text-sm text-white/80 mb-2">Urgency</label>
+    <div className="flex gap-2">
             {URGENCY.map(u => (
               <button
                 key={u.key}
@@ -290,47 +314,52 @@ const [state, setState] = useState<Record<string, OptionValue>>({
         </SectionCard>
 
         {/* Summary */}
-        <SectionCard>
-          <h3 className="text-lg font-medium mb-3">Summary</h3>
-          <div className="space-y-2 max-h-[280px] overflow-y-auto pr-1">
-            {breakdown.map((b, i) => (
-              <div key={i} className="flex items-center justify-between text-sm">
-                <span className="text-white/80">{b.label}</span>
-                <span className="text-white/90">€{b.amount}</span>
-              </div>
-            ))}
-          </div>
+       {/* Summary */}
+<SectionCard>
+  <div className="flex flex-col h-full">
+    <h3 className="text-lg font-medium mb-3">Summary</h3>
 
-          <div className="h-px bg-white/10 my-4" />
-
-          <div className="flex items-center justify-between">
-            <div>
-              <div className="text-sm text-white/70">Estimated Time</div>
-              <div className="text-lg font-semibold">
-                {days >= 7 ? `${Math.floor(days/7)} wk ${days%7 ? `${days%7} d` : ''}` : `${days} days`}
-              </div>
-            </div>
-            <div className="text-right">
-              <div className="text-sm text-white/70">Total</div>
-              <div className="text-2xl font-semibold">€{total}</div>
-            </div>
+    {/* Breakdown + totals */}
+    <div className="flex-1 flex flex-col">
+      <div className="space-y-2 overflow-y-auto pr-1">
+        {breakdown.map((b, i) => (
+          <div key={i} className="flex items-center justify-between text-sm">
+            <span className="text-white/80">{b.label}</span>
+            <span className="text-white/90">€{b.amount}</span>
           </div>
+        ))}
+      </div>
 
-          <div className="mt-4 grid gap-2">
-            <Link
-              href={`/contact?subject=${encodeURIComponent(BASES[type].title + ' — Quote')}&budget=${total}`}
-              className="w-full inline-flex items-center justify-center px-5 py-3 rounded-full bg-white text-[#0B0A10] font-medium shadow hover:bg-white/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B89EFF] transition"
-            >
-              Let’s Talk
-            </Link>
-            <button
-              onClick={() => navigator?.share?.({ title: 'DuoCom Quote', text: `Estimate: €${total}`, url: typeof window !== 'undefined' ? window.location.href : '' })}
-              className="w-full inline-flex items-center justify-center px-4 py-3 border border-[#B89EFF] text-[#B89EFF] rounded-[10px] hover:bg-[#B89EFF]/10 transition"
-            >
-              Share estimate
-            </button>
+      <div className="h-px bg-white/10 my-4" />
+
+      <div className="flex items-center justify-between mb-4">
+        <div>
+          <div className="text-sm text-white/70">Estimated Time</div>
+          <div className="text-lg font-semibold">
+            {days >= 7
+              ? `${Math.floor(days / 7)} wk ${days % 7 ? `${days % 7} d` : ''}`
+              : `${days} days`}
           </div>
-        </SectionCard>
+        </div>
+        <div className="text-right">
+          <div className="text-sm text-white/70">Total</div>
+          <div className="text-2xl font-semibold">€{total}</div>
+        </div>
+      </div>
+    </div>
+
+    {/* Button pinned bottom */}
+    <div className="mt-auto pt-2">
+      <Link
+        href={`/contact?subject=${encodeURIComponent(BASES[type].title + ' — Quote')}&budget=${total}`}
+        className="w-full inline-flex items-center justify-center px-5 py-3 rounded-full bg-white text-[#0B0A10] font-medium shadow hover:bg-white/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B89EFF] transition"
+      >
+        Let’s Talk
+      </Link>
+    </div>
+  </div>
+</SectionCard>
+
       </div>
 
       <p className="mt-4 text-xs text-white/60">
