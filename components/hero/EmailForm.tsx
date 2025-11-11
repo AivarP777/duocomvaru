@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
+import { motion } from "framer-motion";
 
 interface EmailFormProps {
   /** Gradient värvid, näiteks: "from-pink-500 via-purple-500 to-blue-500" */
@@ -23,8 +24,11 @@ export function EmailForm({
   };
 
   return (
-    <form
+    <motion.form
       onSubmit={handleSubmit}
+      initial={{ opacity: 0, y: 25 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.7, delay: 1 }}
       className={`relative flex items-center w-full max-w-[367px] h-[50px]
                   rounded-full p-[1px] mb-5
                   bg-gradient-to-r ${gradient}
@@ -57,6 +61,6 @@ export function EmailForm({
           Let’s Talk
         </Button>
       </div>
-    </form>
+    </motion.form>
   );
 }

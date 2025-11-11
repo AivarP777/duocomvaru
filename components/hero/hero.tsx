@@ -5,12 +5,14 @@ import { motion } from "framer-motion";
 import { Palette, PackageCheck, HeartHandshake } from "lucide-react";
 
 // 💡 Lazy-load EmailForm – ainult kliendis, SSR välja
-const EmailForm = dynamic(() => import("./EmailForm").then((m) => m.EmailForm), {
-  ssr: false,
-  loading: () => (
-    <div className="h-12 w-[320px] md:w-[420px] rounded bg-white/5 animate-pulse mx-auto" />
-  ),
-});
+const EmailForm = dynamic(
+  () => import("./EmailForm").then((m) => m.EmailForm),
+  {
+    ssr: false,
+    // loading fallback maha, et ei tekiks halli plokki
+  }
+);
+
 
 // 💡 Lazy-load GalaxyScene – ainult kliendis
 const GalaxyScene = dynamic(() => import("@/components/threejs/GalaxyScene"), {
