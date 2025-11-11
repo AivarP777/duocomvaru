@@ -109,11 +109,12 @@ export default async function BlogPage() {
     excerpt: p.excerpt ?? '',
     category: 'general',
     date: p.publishedAt ? new Date(p.publishedAt).toLocaleDateString('en-GB') : '',
-    author: p.author?.name ?? 'Unknown',
+    author: p.author?.name ?? '',
     image: p.mainImage
       ? urlFor(p.mainImage).width(1200).height(800).fit('crop').url()
       : '/fallback.jpg',
   });
+
 
   const hero = heroRaw ? mapPost(heroRaw) : undefined;
   const side = (sideRaw ?? []).map(mapPost);
