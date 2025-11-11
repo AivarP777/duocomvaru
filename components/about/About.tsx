@@ -78,15 +78,16 @@ export default function About() {
               const isActive = t.key === active;
               return (
                 <button
-                  key={t.key}
-                  onClick={() => setActive(t.key)}
-                  className={[
-                    'px-2 py-2 text-sm md:text-base font-medium transition-colors',
-                    isActive ? 'text-[#A76BF2]' : 'text-white',
-                  ].join(' ')}
-                >
-                  {t.label}
-                </button>
+  key={t.key}
+  onClick={() => setActive(t.key)}
+  className={[
+    'px-2 py-2 text-sm md:text-base font-medium transition-colors cursor-pointer',
+    isActive ? 'text-[#A76BF2]' : 'text-white',
+  ].join(' ')}
+>
+  {t.label}
+</button>
+
               );
             })}
           </div>
