@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 
 import PriceCalculator from '@/components/PriceCalculator';
 import { getCalcData } from '@/lib/getCalcData';
+import PriceCalculator2 from '@/components/PriceCalculator2';
 
 // Uuenda sisu iga 60s (ISR).
 export const revalidate = 60;
@@ -76,7 +77,7 @@ export default async function Page() {
           </p>
         </header>
 
-        <PriceCalculator data={data} />
+        <PriceCalculator2 />
       </section>
     </main>
   );
