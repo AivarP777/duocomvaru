@@ -63,9 +63,9 @@ function AboutUs() {
             Whether youre starting fresh or updating an outdated site, we help
             turn your vision into a powerful online presence.
             <br />
-            Were a small, <br />
+
             <br />
-            Focused team of a designer and a developer, working closely with
+            Were a small, focused team of a designer and a developer, working closely with
             clients to build modern, user-friendly websites that stand out and
             deliver results.
           </div>
