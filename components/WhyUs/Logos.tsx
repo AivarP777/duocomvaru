@@ -4,13 +4,14 @@ import Image from 'next/image'
 import React from 'react'
 
 const logos = [
+  { name: 'Tailwind CSS', src: '/logos/tailwind.svg', className: 'scale-130' },
   { name: 'Next.js', src: '/logos/nextjs.svg' },
   { name: 'Figma', src: '/logos/figma.svg' },
   { name: 'Node.js', src: '/logos/nodejs.svg' },
   { name: 'Payload', src: '/logos/payload.svg' },
   { name: 'Three.js', src: '/logos/threejs.svg' },
-  { name: 'Tailwind CSS', src: '/logos/tailwind.svg' },
 ]
+
 
 function Logos() {
   return (
@@ -38,17 +39,18 @@ function Logos() {
             "
           >
             <Image
-              src={logo.src}
-              alt={logo.name}
-              width={200}
-              height={60}
-              className="
-                object-contain
-                opacity-70 grayscale
-                transition duration-300
-                hover:opacity-100 hover:grayscale-0
-              "
-            />
+  src={logo.src}
+  alt={logo.name}
+  width={200}
+  height={60}
+  className={`
+    object-contain
+    opacity-70 grayscale
+    transition duration-300
+    hover:opacity-100 hover:grayscale-0
+    ${logo.className ?? ''}
+  `}
+/>
           </div>
         ))}
       </div>
