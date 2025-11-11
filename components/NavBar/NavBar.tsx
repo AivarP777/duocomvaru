@@ -109,11 +109,20 @@ export default function NavBar() {
           {/* Parem CTA – ainult desktopil */}
           <div className="hidden md:flex flex-shrink-0 ml-6">
             <Link
-              href="/contact"
-              className="inline-flex items-center justify-center px-8 py-2 rounded-full bg-white text-[#0B0A10] font-medium shadow hover:bg-white/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B89EFF] transition"
-            >
-              Let’s Talk
-            </Link>
+  href="/contact"
+  className={`
+    inline-flex items-center justify-center
+    px-8 py-2 rounded-full font-medium transition-all duration-300
+    bg-white text-[#0B0A10] shadow-sm
+    hover:bg-gradient-to-r hover:from-[#C22B89] hover:to-[#A76BF2] hover:text-white
+    hover:shadow-[0_0_18px_rgba(167,107,242,0.6)]
+    active:scale-[0.97]
+    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B89EFF]/60
+  `}
+>
+  Let’s Talk
+</Link>
+
           </div>
         </div>
       </div>
