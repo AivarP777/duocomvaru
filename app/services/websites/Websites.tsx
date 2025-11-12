@@ -90,31 +90,31 @@ export default function Websites({
 
   const fsDefaults: FeatureShowcaseConfig = {
     title: 'Features',
-    main: {
-      heading: 'SEO optimeerimine',
-      description: 'Teeme lehe Google’ile leitavaks ja kiireks, mis toob omakorda palju kliente.',
-      imageSrc: '/backgrounds/graph1.jpg',
-      imageAlt: 'Analytics graph',
-      gradientFrom: '#841D5D',
-      gradientTo: '#654391',
-    },
-    items: [
-      {
-        icon: Smartphone,
-        title: 'PWA funktsioon',
-        description: 'Lisame võimaluse salvestada leht äpina ja töötada offline.',
-      },
-      {
-        icon: Code2,
-        title: 'Rätseplahendus',
-        description: 'Täiesti käsitsi arendatud lehed — mitte valmis mallidel põhinevad.',
-      },
-      {
-        icon: ChartLine,
-        title: 'Statistika ja jälgimine',
-        description:
-          'Integreerime Google Analyticsi või Matomo andmete kogumiseks ja analüüsiks.',
-      },
+main: {
+  heading: 'SEO Optimization',
+  description: 'We make your website discoverable and fast for Google, bringing in more clients.',
+  imageSrc: '/backgrounds/graph1.jpg',
+  imageAlt: 'Analytics graph',
+  gradientFrom: '#841D5D',
+  gradientTo: '#654391',
+},
+items: [
+  {
+    icon: Smartphone,
+    title: 'PWA Functionality',
+    description: 'We add the ability to save the site as an app and use it offline.',
+  },
+  {
+    icon: Code2,
+    title: 'Custom Solution',
+    description: 'Fully hand-crafted pages — not based on pre-built templates.',
+  },
+  {
+    icon: ChartLine,
+    title: 'Statistics & Tracking',
+    description:
+      'We integrate Google Analytics or Matomo for data collection and analysis.',
+  },
     ],
     theme: {
       borderColor: '#2B2A2A',
