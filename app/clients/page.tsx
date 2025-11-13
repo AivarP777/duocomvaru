@@ -98,7 +98,7 @@ export default function PortfolioPage() {
           <div className="mt-10 space-y-8 pt-56 md:pt-[400px] pb-10">
             <PortfolioTriple
               title="Sixapples"
-              siteLabel="www.sixapples.ee"
+              siteLabel="Coming Soon!"
               siteHref="https://sixapples.ee"
               readMoreHref="/blog/sixapples-ee-new-website-by-duocom"
               images={[
