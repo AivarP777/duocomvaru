@@ -56,7 +56,10 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  // Soovi korral võid siit ka propsidega sisu üle sõita:
-  // return <Websites hero={{ title: 'Custom title' }} hideWhatWeDo />;
-  return <Websites />;
+  return (
+    <div className="overflow-x-hidden w-full">
+      <Websites />
+    </div>
+  );
 }
+
