@@ -1,4 +1,4 @@
-// app/websites/page.tsx  (SERVER COMPONENT)
+// app/websites/page.tsx (SERVER COMPONENT)
 import type { Metadata } from 'next';
 import Websites from './Websites';
 
@@ -12,18 +12,24 @@ export const metadata: Metadata = {
     'Modern, fast and SEO-friendly websites built on Next.js & TypeScript. Headless CMS, API integrations and top Core Web Vitals.',
   keywords: [
     // EN
-    'website development', 'next.js agency', 'headless cms', 'typescript developers',
-    'seo friendly websites', 'web design studio',
+    'website development',
+    'next.js agency',
+    'headless cms',
+    'typescript developers',
+    'seo friendly websites',
+    'web design studio',
     // ET (võid hiljem i18n-iga eraldada)
-    'veebilehe tegemine', 'veebiarendus', 'veebidisain', 'headless CMS',
+    'veebilehe tegemine',
+    'veebiarendus',
+    'veebidisain',
+    'headless CMS',
   ],
   alternates: {
     canonical: 'https://duocom.ee/websites',
   },
   openGraph: {
     title: 'Website design & development | DuoCom',
-    description:
-      'Modern, fast and SEO-friendly websites built on Next.js & TypeScript.',
+    description: 'Modern, fast and SEO-friendly websites built on Next.js & TypeScript.',
     url: 'https://duocom.ee/websites',
     siteName: 'DuoCom',
     type: 'website',
@@ -39,8 +45,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Website design & development | DuoCom',
-    description:
-      'Modern, fast and SEO-friendly websites built on Next.js & TypeScript.',
+    description: 'Modern, fast and SEO-friendly websites built on Next.js & TypeScript.',
     images: ['https://duocom.ee/backgrounds/websites-og.png'],
     creator: '@duocomdev',
   },
