@@ -240,20 +240,21 @@ export default function Websites({
         </div>
 
         {/* MOBILE/TABLET */}
-        <div className="relative z-10 w-full lg:hidden">
-          <div className="w-full">
-            <div className="relative w-full aspect-[16/10] sm:aspect-[16/9] overflow-hidden">
-              <Image
-                src={heroData.imageSrc}
-                alt="websites background"
-                fill
-                priority
-                className="object-cover"
-                sizes="100vw"
-              />
-              <div className="absolute inset-0 bg-gradient-to-b from-black/10 via-black/25 to-black/70" />
-            </div>
-          </div>
+<div className="relative z-10 w-full lg:hidden -mt-16 sm:-mt-20 lg:mt-0">
+  <div className="w-full">
+    <div className="relative w-full aspect-[16/10] sm:aspect-[16/9] overflow-hidden">
+      <Image
+        src={heroData.imageSrc}
+        alt="websites background"
+        fill
+        priority
+        className="object-cover"
+        sizes="100vw"
+      />
+      <div className="absolute inset-0 bg-gradient-to-b from-black/10 via-black/25 to-black/70" />
+    </div>
+  </div>
+
 
           <div className="mx-auto w-full max-w-6xl px-5 sm:px-6 md:px-8 py-8 sm:py-10">
             <div className="max-w-[680px]">
