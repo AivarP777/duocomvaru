@@ -1,9 +1,10 @@
-'use client'
-import React, { useRef } from 'react'
-import Image from 'next/image'
-import { motion, useScroll, useTransform, useSpring } from 'framer-motion'
+'use client';
 
-type Item = { key:string; title:string; text:string; img:string; alt:string }
+import React from 'react';
+import Image from 'next/image';
+import { motion } from 'framer-motion';
+
+type Item = { key: string; title: string; text: string; img: string; alt: string };
 
 const ITEMS: Item[] = [
   {
@@ -38,163 +39,124 @@ const ITEMS: Item[] = [
     img: '/placeholders/graph.png',
     alt: 'SEO metrics preview',
   },
-]
+];
+
+const rowVariants = {
+  hidden: { opacity: 0, y: 24 },
+  visible: { opacity: 1, y: 0 },
+};
 
 export default function WhatWeDo() {
-  // ⬇️ Progress ainult selle sektsiooni ulatuses
-  const sectionRef = useRef<HTMLElement | null>(null)
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ['start end', 'end start'], // 0 kui sektsioon siseneb, 1 kui väljub
-  })
-  const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 20, mass: 0.2 })
-
   return (
-    <section ref={sectionRef} className="relative w-full ">
-      {/* Aurora / glow taust (soovi korral jäta) */}
-      <AuroraBackground />
+    <section className="relative w-full bg-black text-white py-16 sm:py-20 lg:py-28">
+      {/* taustaglow’d – kerged dekoratsioonid */}
+      <div className="pointer-events-none absolute inset-0 -z-10">
+        <div className="absolute -left-24 -top-24 h-80 w-80 rounded-full bg-[#C22B89]/18 blur-3xl" />
+        <div className="absolute right-[-60px] bottom-[-40px] h-80 w-80 rounded-full bg-[#A76BF2]/16 blur-3xl" />
+      </div>
 
-      {/* ✅ Progress-riba ainult selle komponendi sees */}
-      <div className="hidden lg:block pointer-events-none absolute inset-y-0 right-4 z-40">
-        <div className="sticky top-24 h-[60vh] w-[3px] bg-white/10">
-          <motion.div
-            style={{ scaleY: progress }}
-            className="origin-top absolute left-0 top-0 h-full w-full bg-[#B89EFF]"
-          />
+      <div className="mx-auto max-w-6xl px-5 sm:px-6 md:px-8">
+        {/* Ülemine pealkirjaplokk */}
+        <div className="mb-12 sm:mb-14 lg:mb-18 max-w-3xl">
+          <p className="text-sm uppercase tracking-[0.18em] text-pink-300/80 mb-3">
+            WHAT WE DO
+          </p>
+          <h2 className="text-3xl sm:text-4xl lg:text-[40px] font-semibold mb-4">
+            What we build
+          </h2>
+          <p className="text-gray-300 text-[15px] sm:text-[16px] leading-relaxed">
+            From quick launch landing pages to fully custom portals and booking systems, we design
+            and build digital products that look sharp, feel fast, and support real business goals.
+          </p>
+        </div>
+
+        {/* Read */}
+        <div className="space-y-14 sm:space-y-16 lg:space-y-20">
+          {ITEMS.map((item, index) => {
+            const isEven = index % 2 === 0;
+
+            const textColClass = isEven
+              ? 'lg:order-1'
+              : 'lg:order-2 lg:pl-10';
+            const imageColClass = isEven
+              ? 'lg:order-2 lg:pl-10'
+              : 'lg:order-1 lg:pr-10';
+
+            return (
+              <motion.div
+                key={item.key}
+                variants={rowVariants}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, amount: 0.25 }}
+                transition={{ duration: 0.5, delay: index * 0.06 }}
+                className="border-t border-white/8 pt-10 lg:pt-12"
+              >
+                {/* MOBILE layout: pealkiri → pilt → tekst */}
+                <div className="grid gap-5 sm:gap-6 lg:hidden">
+                  <div>
+                    <p className="text-xs font-mono uppercase tracking-[0.2em] text-gray-400 mb-1.5">
+                      {String(index + 1).padStart(2, '0')}
+                    </p>
+                    <h3 className="text-white text-xl sm:text-[22px] font-semibold">
+                      {item.title}
+                    </h3>
+                  </div>
+
+                  <div className="relative h-[210px] sm:h-[240px] rounded-2xl overflow-hidden border border-white/10 bg-white/5">
+                    <Image
+                      src={item.img}
+                      alt={item.alt}
+                      fill
+                      className="object-cover"
+                      sizes="100vw"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent pointer-events-none" />
+                    <div className="absolute inset-x-0 top-0 h-10 bg-white/5 mix-blend-overlay pointer-events-none" />
+                  </div>
+
+                  <div>
+                    <p className="text-gray-300 leading-relaxed text-[15px] sm:text-[16px]">
+                      {item.text}
+                    </p>
+                  </div>
+                </div>
+
+                {/* DESKTOP layout: vaheldumisi (tekst/pilt) */}
+                <div className="hidden lg:grid lg:grid-cols-2 lg:items-center lg:gap-16">
+                  {/* TEXT */}
+                  <div className={textColClass}>
+                    <p className="text-xs font-mono uppercase tracking-[0.2em] text-gray-400 mb-2">
+                      {String(index + 1).padStart(2, '0')}
+                    </p>
+                    <h3 className="text-white text-[22px] font-semibold mb-4">
+                      {item.title}
+                    </h3>
+                    <p className="text-gray-300 leading-relaxed text-[16px]">
+                      {item.text}
+                    </p>
+                  </div>
+
+                  {/* IMAGE */}
+                  <div className={imageColClass}>
+                    <div className="relative h-[260px] xl:h-[320px] rounded-2xl overflow-hidden border border-white/10 bg-white/5">
+                      <Image
+                        src={item.img}
+                        alt={item.alt}
+                        fill
+                        className="object-cover"
+                        sizes="(min-width:1280px) 34vw, 40vw"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent pointer-events-none" />
+                      <div className="absolute inset-x-0 top-0 h-10 bg-white/5 mix-blend-overlay pointer-events-none" />
+                    </div>
+                  </div>
+                </div>
+              </motion.div>
+            );
+          })}
         </div>
       </div>
-
-      <div className="mx-auto max-w-[1800px] px-0 lg:px-35 grid lg:grid-cols-[24px_1fr] gap-0 lg:gap-0">
-        {/* LEFT: sticky SVG pane */}
-        <aside className="hidden lg:block sticky top-0 h-[100svh] w-[464px]">
-          <div className="relative h-full flex items-center">
-           
-          </div>
-        </aside>
-
-        {/* RIGHT: sektsioonid */}
-        <main className="px-6 lg:px-10">
-          {/* Sektsioon 1 */}
-          <section className="min-h-[100svh] snap-start flex items-center">
-            <div className="grid w-full items-center gap-8 lg:gap-12 lg:grid-cols-2">
-              <motion.div
-                initial={{ opacity: 0, x: -30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, amount: 0.4 }}
-                transition={{ duration: 0.6 }}
-                className="max-w-[690px]"
-              >
-                <h2 className="text-[40px] lg:text-[44px] font-semibold mb-6 text-left">What we build</h2>
-                <h3 className="text-white text-xl font-semibold mb-3">{ITEMS[0].title}</h3>
-                <p className="text-gray-300 leading-relaxed">{ITEMS[0].text}</p>
-              </motion.div>
-
-              <ParallaxImage src={ITEMS[0].img} alt={ITEMS[0].alt} />
-            </div>
-          </section>
-
-          {/* Ülejäänud sektsioonid */}
-          {ITEMS.slice(1).map((item, i) => (
-            <SectionRow item={item} key={item.key} index={i + 1} />
-          ))}
-        </main>
-      </div>
-
-      
     </section>
-  )
-}
-
-/* --- ülejäänud abikomponendid jäävad samaks --- */
-function SectionRow({ item, index }: { item: Item; index: number }) {
-  const ref = useRef<HTMLDivElement | null>(null)
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 80%', 'end 20%'] })
-  const yImg = useTransform(scrollYProgress, [0, 1], [30, -30])
-  const rot = useTransform(scrollYProgress, [0, 1], [2, -2])
-  const shineX = useTransform(scrollYProgress, [0, 1], ['-120%', '120%'])
-
-  return (
-    <section ref={ref} className="min-h-[100svh] snap-start flex items-center">
-      <div className="grid w-full items-center gap-8 lg:gap-12 lg:grid-cols-2">
-        <motion.div
-          initial={{ opacity: 0, x: -30 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, amount: 0.4 }}
-          transition={{ duration: 0.6 }}
-          className="max-w-[690px]"
-        >
-          <h3 className="text-white text-xl font-semibold mb-3">{item.title}</h3>
-          <p className="text-gray-300 leading-relaxed">{item.text}</p>
-        </motion.div>
-
-        <motion.div
-          style={{ y: yImg, rotate: rot }}
-          className="group relative h-[220px] sm:h-[300px] lg:h-[360px] rounded-2xl overflow-hidden border border-white/10 bg-white/5 will-change-transform"
-          whileHover={{ scale: 1.02, rotate: 0 }}
-          transition={{ type: 'spring', stiffness: 120, damping: 20 }}
-        >
-          <Image src={item.img} alt={item.alt} fill className="object-cover" sizes="(min-width:1024px) 40vw, 92vw" priority={index === 0} />
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />
-          <motion.div style={{ x: shineX }} className="pointer-events-none absolute -inset-y-4 -left-1/3 w-1/3 rotate-12 bg-white/10 blur-md" />
-        </motion.div>
-      </div>
-    </section>
-  )
-}
-
-function ParallaxImage({ src, alt }: { src: string; alt: string }) {
-  const ref = useRef<HTMLDivElement | null>(null)
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 80%', 'end 20%'] })
-  const y = useTransform(scrollYProgress, [0, 1], [30, -30])
-  const rot = useTransform(scrollYProgress, [0, 1], [2, -2])
-
-  return (
-    <motion.div
-      ref={ref}
-      style={{ y, rotate: rot }}
-      className="group relative h-[220px] sm:h-[300px] lg:h-[360px] rounded-2xl overflow-hidden border border-white/10 bg-white/5 will-change-transform"
-      whileHover={{ scale: 1.02, rotate: 0 }}
-      transition={{ type: 'spring', stiffness: 120, damping: 20 }}
-    >
-      <Image src={src} alt={alt} fill className="object-cover" sizes="(min-width:1024px) 40vw, 92vw" priority />
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />
-    </motion.div>
-  )
-}
-
-function AuroraBackground() {
-  return (
-    <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-      {/* pehme “aurora” blob vasakul */}
-      <motion.div
-        className="absolute -left-24 -top-24 h-[42rem] w-[42rem] rounded-full blur-3xl"
-        style={{
-          background:
-            'radial-gradient(closest-side, rgba(194,43,137,0.25), rgba(194,43,137,0.08), transparent)',
-        }}
-        animate={{ x: [0, 30, 0], y: [0, -20, 0], scale: [1, 1.05, 1] }}
-        transition={{ duration: 18, repeat: Infinity, ease: 'easeInOut' }}
-      />
-      {/* heledam blob paremal */}
-      <motion.div
-        className="absolute right-[-12rem] top-[20%] h-[36rem] w-[36rem] rounded-full blur-3xl"
-        style={{
-          background:
-            'radial-gradient(closest-side, rgba(184,158,255,0.22), rgba(184,158,255,0.08), transparent)',
-        }}
-        animate={{ x: [0, -20, 0], y: [0, 15, 0], scale: [1, 1.04, 1] }}
-        transition={{ duration: 16, repeat: Infinity, ease: 'easeInOut', delay: 0.5 }}
-      />
-      {/* diskreetne diagonaalne glare */}
-      <motion.div
-        className="absolute left-1/4 top-1/3 h-[22rem] w-[60rem] -rotate-12 blur-2xl"
-        style={{
-          background:
-            'linear-gradient(90deg, rgba(255,255,255,0.04), rgba(255,255,255,0.08), rgba(255,255,255,0.02))',
-        }}
-        animate={{ opacity: [0.4, 0.7, 0.4] }}
-        transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
-      />
-    </div>
-  )
+  );
 }
