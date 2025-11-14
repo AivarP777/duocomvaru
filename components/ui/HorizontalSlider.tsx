@@ -70,7 +70,7 @@ export default function HorizontalSlider({
       <div
         aria-hidden
         className={[
-          'pointer-events-none absolute inset-y-0 left-0 w-10',
+          'pointer-events-none absolute inset-y-0 left-0 w-3',
           'bg-gradient-to-r from-black to-transparent',
           pad ? 'ml-0' : '',
         ].join(' ')}
