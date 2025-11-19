@@ -17,7 +17,11 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: "DuoCom — Full-Stack Development & UI/UX Design",
-  description: "DuoCom is a full-stack development and UI/UX design agency based in Estonia. We build fast, scalable, and beautiful web experiences for startups and SMEs across Northern Europe.",
+  description:
+    "DuoCom is a full-stack development and UI/UX design agency based in Estonia. We build fast, scalable, and beautiful web experiences for startups and SMEs across Northern Europe.",
+  other: {
+    "apple-mobile-web-app-title": "DuoCom",
+  },
 };
 
 export default function RootLayout({
@@ -28,7 +32,7 @@ export default function RootLayout({
   return (
     // ⬇️ Lülitame kogu saidi dark-teemasse (kasutab .dark muutujad globals.css-is)
     <html lang="en" className="dark">
-         <head>
+       <head>
         {/* Google Analytics Script */}
         <Script
           strategy="afterInteractive"
@@ -49,12 +53,10 @@ export default function RootLayout({
         />
         </head>
 
-
       <body className={`${orbitronSans.variable} ${inter.variable} antialiased`}>
         <NavBar />
         {children}
         <Footer />
-        
       </body>
     </html>
   );

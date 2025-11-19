@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 
 import PriceCalculator from '@/components/PriceCalculator';
 import { getCalcData } from '@/lib/getCalcData';
+import PriceCalculator2 from '@/components/PriceCalculator2';
 
 // Uuenda sisu iga 60s (ISR).
 export const revalidate = 60;
@@ -69,14 +70,9 @@ export default async function Page() {
   return (
     <main className="min-h-[100svh] bg-black text-white">
       <section className="mx-auto max-w-6xl px-4 py-10">
-        <header className="text-center mb-8">
-          <h1 className="text-3xl md:text-4xl font-semibold">Price Calculator</h1>
-          <p className="mt-2 opacity-70">
-            Vali tüüp (e-pood või koduleht), lisa moodulid ja näed kohe hinda ning ajakulu.
-          </p>
-        </header>
+        
 
-        <PriceCalculator data={data} />
+        <PriceCalculator2 />
       </section>
     </main>
   );

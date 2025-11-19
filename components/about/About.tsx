@@ -31,7 +31,7 @@ const CONTENT: Record<
       'I turn product ideas into reliable, fast web apps. Strong focus on DX, performance budgets and thoughtful abstractions. ' +
       'Typescript, React/Next, testing-first mindset.',
     portfolio: '/clients',
-    image: '/backgrounds/developerabout.jpg',
+    image: '/backgrounds/duocomabout.png',
   },
   uiux: {
     name: 'Aivar Ploom',
@@ -40,7 +40,7 @@ const CONTENT: Record<
       'From wireframes to polished UI: research, information architecture, and high-fidelity components that convert. ' +
       'I optimise for readability, hierarchy and micro-interactions.',
     portfolio: '/clients',
-    image: '/backgrounds/designerabout.jpg',
+    image: '/backgrounds/duocomabout.png',
   },
 };
 
@@ -52,7 +52,7 @@ export default function About() {
   const imageClass =
     `rounded-2xl object-cover transition-transform duration-500 will-change-transform
      ${active === 'developer'
-        ? 'scale-[1.10] object-[25%_50%] lg:scale-[1.25] lg:object-[20%_50%]'
+        ? 'scale-100 object-[50%_70%] lg:scale-100 lg:object-[50%_90%]'
         : active === 'duocom'
         ? 'scale-[1.02] object-[50%_45%] lg:scale-[1.10] lg:object-[50%_40%]'
         : 'scale-100 object-[50%_70%] lg:scale-100 lg:object-[50%_90%]'

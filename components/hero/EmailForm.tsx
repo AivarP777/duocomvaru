@@ -50,16 +50,21 @@ export function EmailForm({
                      rounded-[999px] max-sm:text-[14px]"
         />
         <Button
-          type="submit"
-          variant="secondary"
-          className="rounded-full bg-white text-black font-medium px-7 h-[38px] ml-2
-                     transition-all duration-300 cursor-pointer
-                     hover:shadow-[0_0_12px_rgba(255,255,255,0.6)] hover:scale-[1.03]
-                     max-sm:px-6 max-sm:h-[36px] max-sm:text-[14px]
-                     max-sm:translate-x-[4px]"
-        >
-          Let’s Talk
-        </Button>
+  type="submit"
+  variant="secondary"
+  className={`
+    rounded-full bg-white text-black font-medium px-7 h-[38px] ml-2
+    transition-all duration-300 cursor-pointer
+    hover:bg-gradient-to-r hover:from-[#C22B89] hover:to-[#A76BF2] hover:text-white
+    hover:shadow-[0_0_18px_rgba(167,107,242,0.6)]
+    active:scale-[0.97]
+    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A76BF2]/60
+    max-sm:px-6 max-sm:h-[36px] max-sm:text-[14px] max-sm:translate-x-[4px]
+  `}
+>
+  Let’s Talk
+</Button>
+
       </div>
     </motion.form>
   );
