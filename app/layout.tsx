@@ -4,7 +4,7 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import NavBar from "@/components/NavBar/NavBar";
 import Footer from "@/components/footer/Footer";
-
+import Script from 'next/script';+
 const orbitronSans = Orbitron({
   variable: "--font-orbitron-sans",
   subsets: ["latin"],
@@ -28,7 +28,28 @@ export default function RootLayout({
   return (
     // ⬇️ Lülitame kogu saidi dark-teemasse (kasutab .dark muutujad globals.css-is)
     <html lang="en" className="dark">
-      {/* NB! Footer peab olema body sees (õige HTML struktuur) */}
+         <head>
+        {/* Google Analytics Script */}
+        <Script
+          strategy="afterInteractive"
+          src="https://www.googletagmanager.com/gtag/js?id=G-5VWYD712ZZ"
+        />
+        <Script
+          id="google-analytics"
+          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+              gtag('config', 'G-5VWYD712ZZ');
+            `,
+          }}
+          
+        />
+        </head>
+
+
       <body className={`${orbitronSans.variable} ${inter.variable} antialiased`}>
         <NavBar />
         {children}
