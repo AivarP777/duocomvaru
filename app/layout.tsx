@@ -4,7 +4,7 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import NavBar from "@/components/NavBar/NavBar";
 import Footer from "@/components/footer/Footer";
-import Script from 'next/script';+
+import Script from 'next/script';
 const orbitronSans = Orbitron({
   variable: "--font-orbitron-sans",
   subsets: ["latin"],
