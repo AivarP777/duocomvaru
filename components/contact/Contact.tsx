@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
 import Link from "next/link";
-import React from "react";
+import React, { useState } from "react";
 import { Inter } from "next/font/google";
 import { useSearchParams } from "next/navigation";
 
@@ -11,6 +11,69 @@ export default function Contact() {
   // loe ?email= footerist
   const searchParams = useSearchParams();
   const prefillEmail = searchParams.get("email") ?? "";
+
+  const [loading, setLoading] = useState(false);
+  const [status, setStatus] = useState<null | "ok" | "error">(null);
+
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+  e.preventDefault();
+
+  const formEl = e.currentTarget; // 👈 salvesta kohe viide vormile
+
+  setLoading(true);
+  setStatus(null);
+
+  try {
+    const formData = new FormData(formEl);
+
+    const name = (formData.get("name") ?? "").toString().trim();
+    const email = (formData.get("email") ?? "").toString().trim();
+    const subject = (formData.get("subject") ?? "").toString().trim();
+    const message = (formData.get("message") ?? "").toString().trim();
+
+    const selectedServices: string[] = [];
+    if (formData.get("web")) selectedServices.push("Web Design");
+    if (formData.get("startup")) selectedServices.push("Start Up");
+    if (formData.get("ecom")) selectedServices.push("eCommerce");
+    if (formData.get("apps")) selectedServices.push("Applications");
+
+    if (!name || !email || !message) {
+      throw new Error("Required fields missing");
+    }
+
+    const fullMessage =
+      [
+        subject && `Subject: ${subject}`,
+        selectedServices.length > 0 &&
+          `Services: ${selectedServices.join(", ")}`,
+        "",
+        "Message:",
+        message,
+      ]
+        .filter(Boolean)
+        .join("\n");
+
+    const res = await fetch("/api/contact", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        name,
+        email,
+        message: fullMessage,
+      }),
+    });
+
+    if (!res.ok) throw new Error("Failed to send");
+
+    formEl.reset(); // 👈 enam ei kasuta e.currentTarget, vaid formEl
+    setStatus("ok");
+  } catch (err) {
+    console.error("Contact form error:", err);
+    setStatus("error");
+  } finally {
+    setLoading(false);
+  }
+}
 
   return (
     <section className="py-10 md:py-16">
@@ -30,17 +93,15 @@ export default function Contact() {
                 <p
                   className={`${inter.className} mt-2 text-xs font-medium bg-gradient-to-r from-[#7A7A8A] via-[#BDBDBD] to-[#837C8E] bg-clip-text text-transparent`}
                 >
-                  Powered by Next.js — for speed, stability, and seamless user journeys
+                  Powered by Next.js — for speed, stability, and seamless user
+                  journeys
                 </p>
               </div>
 
               {/* VORM */}
               <form
                 className="grid grid-cols-1 md:grid-cols-2 gap-3"
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  alert("Form submitted (demo)");
-                }}
+                onSubmit={handleSubmit}
               >
                 {/* Name + Email */}
                 <Field id="name" label="Name" placeholder="Your name" />
@@ -49,17 +110,26 @@ export default function Contact() {
                   type="email"
                   label="Email"
                   placeholder="you@company.com"
-                  defaultValue={prefillEmail}   // 👈 täidame automaatselt
+                  defaultValue={prefillEmail} // 👈 täidame automaatselt
                 />
 
                 {/* Subject (täislaius) */}
                 <div className="md:col-span-2">
-                  <Field id="subject" label="Subject" placeholder="Brief subject" />
+                  <Field
+                    id="subject"
+                    label="Subject"
+                    placeholder="Brief subject"
+                  />
                 </div>
 
                 {/* Message (täislaius) */}
                 <div className="md:col-span-2">
-                  <TextAreaField id="message" label="Your message" rows={5} placeholder="Write your message..." />
+                  <TextAreaField
+                    id="message"
+                    label="Your message"
+                    rows={5}
+                    placeholder="Write your message..."
+                  />
                 </div>
 
                 {/* Divider */}
@@ -81,15 +151,32 @@ export default function Contact() {
                       required
                       className="h-[14px] w-[14px] appearance-none border border-white/30 rounded-[3px] checked:bg-white checked:border-white"
                     />
-                    <span>Agree to  our <a href="/privacy" className="text-purple-500">terms and conditions</a></span>
+                    <span>
+                      Agree to our{" "}
+                      <a href="/privacy" className="text-purple-500">
+                        terms and conditions
+                      </a>
+                    </span>
                   </label>
 
                   <button
                     type="submit"
-                    className="h-12 rounded-full bg-[#E2DEDE] text-[#2C2C2C] font-medium shadow hover:bg-[#E2DEDE]/90 transition"
+                    disabled={loading}
+                    className="h-12 rounded-full bg-[#E2DEDE] text-[#2C2C2C] font-medium shadow hover:bg-[#E2DEDE]/90 transition disabled:opacity-60"
                   >
-                    Send!
+                    {loading ? "Sending..." : "Send!"}
                   </button>
+
+                  {status === "ok" && (
+                    <p className="text-xs text-green-400">
+                      Message sent. We’ll get back to you soon.
+                    </p>
+                  )}
+                  {status === "error" && (
+                    <p className="text-xs text-red-400">
+                      Something went wrong. Please try again.
+                    </p>
+                  )}
                 </div>
               </form>
             </div>
@@ -97,31 +184,41 @@ export default function Contact() {
             {/* LEFT: 3 kaarti (📱 order-2, 💻 order-1) */}
             <div className="flex flex-col gap-5 order-2 lg:order-1">
               <CTABox>
-  <h4 className="text-white font-medium">Book Zoom Call</h4>
-  <p className="text-white/80 text-sm">Choose preferred time for you</p>
-  <Link
-    href="https://calendly.com/duocom"
-    target="_blank"
-    rel="noopener noreferrer"
-    className="underline underline-offset-2 text-white"
-  >
-    Calendly.com/Duocom
-  </Link>
-</CTABox>
-
+                <h4 className="text-white font-medium">Book Zoom Call</h4>
+                <p className="text-white/80 text-sm">
+                  Choose preferred time for you
+                </p>
+                <Link
+                  href="https://calendly.com/duocom"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline underline-offset-2 text-white"
+                >
+                  Calendly.com/Duocom
+                </Link>
+              </CTABox>
 
               <CTABox gradient="pink">
                 <h4 className="text-white font-medium">Email Us</h4>
-                <p className="text-white/80 text-sm">Email us and we reach back less than 24h</p>
-                <a href="mailto:hello@duocom.ee" className="underline underline-offset-2 text-white">
+                <p className="text-white/80 text-sm">
+                  Email us and we reach back less than 24h
+                </p>
+                <a
+                  href="mailto:hello@duocom.ee"
+                  className="underline underline-offset-2 text-white"
+                >
                   hello@duocom.ee
                 </a>
               </CTABox>
 
               <CTABox gradient="teal">
                 <h4 className="text-white font-medium">WhatsApp us</h4>
-                <p className="text-white/80 text-sm">One of the fastest way to reach us</p>
-                <span className="text-white underline underline-offset-2">+372 5308 7885</span>
+                <p className="text-white/80 text-sm">
+                  One of the fastest way to reach us
+                </p>
+                <span className="text-white underline underline-offset-2">
+                  +372 5308 7885
+                </span>
               </CTABox>
             </div>
           </div>
@@ -162,7 +259,7 @@ function Field({
   label: string;
   type?: string;
   placeholder?: string;
-  defaultValue?: string;          // 👈 lubame defaultValue
+  defaultValue?: string;
 }) {
   return (
     <div className="flex flex-col gap-1">
@@ -174,7 +271,7 @@ function Field({
         name={id}
         type={type}
         placeholder={placeholder}
-        defaultValue={defaultValue}  // 👈 kasutame siin
+        defaultValue={defaultValue}
         className="h-10 rounded-md border border-white/20 bg-black/30 text-white placeholder-white/50 px-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B89EFF]"
       />
     </div>
@@ -210,9 +307,13 @@ function TextAreaField({
 
 function Checkbox({ id, label }: { id: string; label: string }) {
   return (
-    <label htmlFor={id} className="inline-flex items-center gap-2 text-white/70 text-[12px]">
+    <label
+      htmlFor={id}
+      className="inline-flex items-center gap-2 text-white/70 text-[12px]"
+    >
       <input
         id={id}
+        name={id}
         type="checkbox"
         className="h-[14px] w-[14px] appearance-none border border-white/30 rounded-[3px] checked:bg-white checked:border-white"
       />
