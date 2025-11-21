@@ -1,0 +1,43 @@
+{
+  "LocaleSwitcher": {
+    "et": "Estonian",
+    "en": "English"
+  },
+   "Hero": {
+    "badge": "Software Company Active",
+    "titleLine1": "Speed Up Your",
+    "titleLine2": "Software Success",
+    "subtitle": "Powered by Next.js — for speed, stability, and seamless user journeys",
+    "featureModernDesign": "Modern design",
+    "featureDelivery": "Delivery",
+    "featureSupport": "Reliable support"
+  },
+    "EmailForm": {
+    "placeholder": "Enter Your Email",
+    "button": "Let’s Talk"
+  },
+  
+  "Nav": {
+    "home": "Home",
+    "about": "About Us",
+    "services": "Services",
+    "servicesBusinessWeb": "Business web",
+    "servicesEcommerce": "E-Commerce solutions",
+    "servicesMvp": "Start-up MVP",
+    "clients": "Our Clients",
+    "blog": "Blog",
+    "priceCalculator": "Price Calculator",
+    "ctaTalk": "Let’s Talk",
+    "openMenuAria": "Open menu",
+    "closeMenuAria": "Close menu"
+  },
+  "HomeServices": {
+    "title": "Services",
+    "webTitle": "Websites & apps with purpose",
+    "webDescription": "Custom-built sites and web apps that are fast, intuitive, and grow with your business",
+    "ecomTitle": "Online stores that sell",
+    "ecomDescription": "Fast, stylish eCommerce sites built to convert and keep customers coming back",
+    "mvpTitle": "Startup MVPs that launch fast",
+    "mvpDescription": "We build lean, scalable MVPs to get your idea to market quickly and test what really matters"
+  }
+}

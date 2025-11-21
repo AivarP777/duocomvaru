@@ -5,6 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
 import { motion } from "framer-motion";
+import { useTranslations } from "next-intl";
 
 interface EmailFormProps {
   /** Gradient värvid, näiteks: "from-pink-500 via-purple-500 to-blue-500" */
@@ -15,6 +16,8 @@ export function EmailForm({
   gradient = "from-[#C22B89] via-[#498DAA] to-[#A76BF2]",
 }: EmailFormProps) {
   const router = useRouter();
+  const t = useTranslations("EmailForm");
+
   const [email, setEmail] = useState("");
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -44,27 +47,27 @@ export function EmailForm({
           type="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          placeholder="Enter Your Email"
+          placeholder={t("placeholder")}
           className="flex-1 border-none bg-transparent text-white placeholder:text-zinc-300
                      focus-visible:ring-0 focus-visible:ring-offset-0
                      rounded-[999px] max-sm:text-[14px]"
         />
-        <Button
-  type="submit"
-  variant="secondary"
-  className={`
-    rounded-full bg-white text-black font-medium px-7 h-[38px] ml-2
-    transition-all duration-300 cursor-pointer
-    hover:bg-gradient-to-r hover:from-[#C22B89] hover:to-[#A76BF2] hover:text-white
-    hover:shadow-[0_0_18px_rgba(167,107,242,0.6)]
-    active:scale-[0.97]
-    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A76BF2]/60
-    max-sm:px-6 max-sm:h-[36px] max-sm:text-[14px] max-sm:translate-x-[4px]
-  `}
->
-  Let’s Talk
-</Button>
 
+        <Button
+          type="submit"
+          variant="secondary"
+          className={`
+            rounded-full bg-white text-black font-medium px-7 h-[38px] ml-2
+            transition-all duration-300 cursor-pointer
+            hover:bg-gradient-to-r hover:from-[#C22B89] hover:to-[#A76BF2] hover:text-white
+            hover:shadow-[0_0_18px_rgba(167,107,242,0.6)]
+            active:scale-[0.97]
+            focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A76BF2]/60
+            max-sm:px-6 max-sm:h-[36px] max-sm:text-[14px] max-sm:translate-x-[4px]
+          `}
+        >
+          {t("button")}
+        </Button>
       </div>
     </motion.form>
   );

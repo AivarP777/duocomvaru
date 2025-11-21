@@ -1,44 +1,44 @@
-'use client'
+'use client';
 
-import React from 'react'
-import Link from 'next/link'
-import { Laptop, ShoppingCart, Rocket } from 'lucide-react'
-
-const services = [
-  {
-    icon: <Laptop size={28} />,
-    title: 'Websites & apps with purpose',
-    description:
-      'Custom-built sites and web apps that are fast, intuitive, and grow with your business',
-    hoverColor: '#C22889',
-    link: '/services/websites',
-  },
-  {
-    icon: <ShoppingCart size={28} />,
-    title: 'Online stores that sell',
-    description:
-      'Fast, stylish eCommerce sites built to convert and keep customers coming back',
-    hoverColor: '#498DAA',
-    link: '/services/ecommerce',
-  },
-  {
-    icon: <Rocket size={28} />,
-    title: 'Startup MVPs that launch fast',
-    description:
-      'We build lean, scalable MVPs to get your idea to market quickly and test what really matters',
-    hoverColor: '#7600DD',
-    link: '/services/mvp',
-  },
-]
+import React from 'react';
+import { Laptop, ShoppingCart, Rocket } from 'lucide-react';
+import { Link } from '@/i18n/navigation';
+import { useTranslations } from 'next-intl';
 
 export default function ServicesContainer() {
+  const t = useTranslations('HomeServices');
+
+  const services = [
+    {
+      icon: <Laptop size={28} />,
+      titleKey: 'webTitle',
+      descriptionKey: 'webDescription',
+      hoverColor: '#C22889',
+      link: '/services/websites',
+    },
+    {
+      icon: <ShoppingCart size={28} />,
+      titleKey: 'ecomTitle',
+      descriptionKey: 'ecomDescription',
+      hoverColor: '#498DAA',
+      link: '/services/ecommerce',
+    },
+    {
+      icon: <Rocket size={28} />,
+      titleKey: 'mvpTitle',
+      descriptionKey: 'mvpDescription',
+      hoverColor: '#7600DD',
+      link: '/services/mvp',
+    },
+  ] as const;
+
   return (
     <section
       className="
         relative 
-        py-20 md:py-24   /* 📱 mobiilis veidi väiksem ülemine padding */
+        py-20 md:py-24
         px-4 text-white z-10 border-t border-gray-800 overflow-hidden 
-        -mt-32 md:-mt-44 /* 📱 tõstetud sektsioon veidi ülespoole */
+        -mt-32 md:-mt-44
       "
     >
       {/* pehme top-radial taust */}
@@ -54,13 +54,13 @@ export default function ServicesContainer() {
         <div className="text-center mb-12 md:mb-16">
           <h1
             className="
-              text-4xl sm:text-5xl   /* 📱 väiksem ja paremini sobitatud pealkiri */
+              text-4xl sm:text-5xl
               tracking-wider 
               bg-gradient-to-r from-[#717186] via-[#FEFEFE] to-[#887AB4]
               bg-clip-text text-transparent
             "
           >
-            Services
+            {t('title')}
           </h1>
         </div>
 
@@ -70,7 +70,7 @@ export default function ServicesContainer() {
               key={idx}
               href={service.link}
               prefetch={false}
-              aria-label={service.title}
+              aria-label={t(service.titleKey)}
               className="
                 group relative block w-full max-w-xs md:w-80 h-[300px]
                 rounded-[15px] p-[1px]
@@ -94,14 +94,16 @@ export default function ServicesContainer() {
                 </div>
 
                 <h2 className="text-lg font-semibold text-[#CDCDDD] mb-2">
-                  {service.title}
+                  {t(service.titleKey)}
                 </h2>
-                <p className="text-sm text-[#CDCDDD]">{service.description}</p>
+                <p className="text-sm text-[#CDCDDD]">
+                  {t(service.descriptionKey)}
+                </p>
               </div>
             </Link>
           ))}
         </div>
       </div>
     </section>
-  )
+  );
 }

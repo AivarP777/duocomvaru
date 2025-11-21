@@ -3,16 +3,15 @@
 import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
 import { Palette, PackageCheck, HeartHandshake } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 // 💡 Lazy-load EmailForm – ainult kliendis, SSR välja
 const EmailForm = dynamic(
   () => import("./EmailForm").then((m) => m.EmailForm),
   {
     ssr: false,
-    // loading fallback maha, et ei tekiks halli plokki
   }
 );
-
 
 // 💡 Lazy-load GalaxyScene – ainult kliendis
 const GalaxyScene = dynamic(() => import("@/components/threejs/GalaxyScene"), {
@@ -26,11 +25,40 @@ const GalaxyScene = dynamic(() => import("@/components/threejs/GalaxyScene"), {
 });
 
 export default function Hero() {
+  const t = useTranslations("Hero");
+
   const purpleSVG = (
-    <svg width="8" height="8" viewBox="0 0 8 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <svg
+      width="8"
+      height="8"
+      viewBox="0 0 8 8"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
       <circle cx="4" cy="4" r="4" fill="#A76BF2" />
     </svg>
   );
+
+  const features = [
+    {
+      icon: (
+        <Palette className="w-[14px] h-[14px] sm:w-[18px] sm:h-[18px]" />
+      ),
+      key: "featureModernDesign",
+    },
+    {
+      icon: (
+        <PackageCheck className="w-[14px] h-[14px] sm:w-[18px] sm:h-[18px]" />
+      ),
+      key: "featureDelivery",
+    },
+    {
+      icon: (
+        <HeartHandshake className="w-[14px] h-[14px] sm:w-[18px] sm:h-[18px]" />
+      ),
+      key: "featureSupport",
+    },
+  ] as const;
 
   return (
     <section
@@ -49,7 +77,7 @@ export default function Hero() {
       >
         {purpleSVG}
         <span className="text-sm sm:text-sm md:text-base font-medium">
-          Software Company Active
+          {t("badge")}
         </span>
       </motion.div>
 
@@ -66,7 +94,10 @@ export default function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
         >
-          Speed Up Your <br className="sm:hidden" /> Software Success
+          {/* kaheosaline tiitel, et säilitada <br /> */}
+          {t("titleLine1")}{" "}
+          <br className="sm:hidden" />
+          {t("titleLine2")}
         </motion.h1>
 
         <motion.p
@@ -77,7 +108,7 @@ export default function Hero() {
           animate={{ opacity: 1 }}
           transition={{ duration: 0.6, delay: 0.2 }}
         >
-          Powered by Next.js — for speed, stability, and seamless user journeys
+          {t("subtitle")}
         </motion.p>
       </div>
 
@@ -95,17 +126,16 @@ export default function Hero() {
           },
         }}
       >
-        {[
-          { icon: <Palette className="w-[14px] h-[14px] sm:w-[18px] sm:h-[18px]" />, text: "Modern design" },
-          { icon: <PackageCheck className="w-[14px] h-[14px] sm:w-[18px] sm:h-[18px]" />, text: "Delivery" },
-          { icon: <HeartHandshake className="w-[14px] h-[14px] sm:w-[18px] sm:h-[18px]" />, text: "Reliable Support" },
-        ].map((item, i) => (
+        {features.map((item, i) => (
           <motion.p
             key={i}
             className="text-[11px] sm:text-[15px] flex gap-2 items-center -mb-3 md:mb-0"
-            variants={{ hidden: { opacity: 0, y: 10 }, visible: { opacity: 1, y: 0 } }}
+            variants={{
+              hidden: { opacity: 0, y: 10 },
+              visible: { opacity: 1, y: 0 },
+            }}
           >
-            {item.icon} {item.text}
+            {item.icon} {t(item.key)}
           </motion.p>
         ))}
       </motion.div>

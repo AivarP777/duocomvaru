@@ -4,6 +4,7 @@ import Link from "next/link";
 import React, { useEffect, useRef, useState } from "react";
 import Menu from "./Menu";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 
 export default function NavBar() {
   const [hidden, setHidden] = useState(false);     // peidus kerides alla
@@ -12,7 +13,7 @@ export default function NavBar() {
   const lastY = useRef(0);
   const ticking = useRef(false);
   const barRef = useRef<HTMLDivElement>(null);
-
+    const t = useTranslations('Nav');
   // mõõdame navbari kõrguse ja hoiame seda spacer'iks
   useEffect(() => {
     const measure = () => {
@@ -120,7 +121,7 @@ export default function NavBar() {
     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B89EFF]/60
   `}
 >
-  Let’s Talk
+  {t("ctaTalk")}
 </Link>
 
           </div>

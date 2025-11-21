@@ -1,0 +1,44 @@
+{
+  "LocaleSwitcher": {
+    "et": "Eesti",
+    "en": "Inglise"
+  },
+   "Hero": {
+    "badge": "Tarkvarafirma aktiivselt töös",
+    "titleLine1": "Kiirenda oma",
+    "titleLine2": "tarkvaraprojekti edu",
+    "subtitle": "Ehitatud Next.js-ile — kiirus, stabiilsus ja sujuv kasutajakogemus sinu ärile",
+    "featureModernDesign": "Modernne disain",
+    "featureDelivery": "Kokkulepitud tarne",
+    "featureSupport": "Usaldusväärne tugi"
+  },
+    "EmailForm": {
+    "placeholder": "Sisesta oma e-post",
+    "button": "Võta ühendust"
+  },
+    "Nav": {
+    "home": "Avaleht",
+    "about": "Meist",
+    "services": "Teenused",
+    "servicesBusinessWeb": "Äriks loodud veebid",
+    "servicesEcommerce": "E-poe lahendused",
+    "servicesMvp": "Start-up MVP",
+    "clients": "Meie kliendid",
+    "blog": "Blogi",
+    "priceCalculator": "Hinnakalkulaator",
+    "ctaTalk": "Võta ühendust",
+    "openMenuAria": "Ava menüü",
+    "closeMenuAria": "Sulge menüü"
+  },
+   "HomeServices": {
+    "title": "Teenused",
+    "webTitle": "Veebid ja rakendused, millel on eesmärk",
+    "webDescription": "Rätseplahendusega veebid ja veebirakendused, mis on kiired, intuitiivsed ja kasvavad koos sinu ettevõttega",
+    "ecomTitle": "E-poed, mis päriselt müüvad",
+    "ecomDescription": "Kiired ja stiilsed e-poed, mis on ehitatud konverteerima ja kliente tagasi tooma",
+    "mvpTitle": "Startupi MVP-d, mis jõuavad turule kiiresti",
+    "mvpDescription": "Ehitatame lean’i ja skaleeruva MVP, et jõuaksid turule kiiresti ja testiksid seda, mis päriselt loeb"
+  }
+}
+
+

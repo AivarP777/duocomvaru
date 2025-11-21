@@ -1,5 +1,8 @@
 // next.config.ts
-import type { NextConfig } from 'next'
+import type { NextConfig } from 'next';
+import createNextIntlPlugin from 'next-intl/plugin';
+
+const withNextIntl = createNextIntlPlugin('./i18n/request.ts');
 
 const nextConfig: NextConfig = {
   images: {
@@ -8,9 +11,10 @@ const nextConfig: NextConfig = {
       { protocol: 'https', hostname: 'cdn.sanity.io', pathname: '/images/**' },
     ],
   },
-  turbopack: {
-    // jäta tühjaks, kui sul pole erireegleid vaja
-  },
-}
+  // kui kasutad Next 15, võib turbopack config olla 'experimental.turbo' all
+  experimental: {
+    turbo: {}
+  }
+};
 
-export default nextConfig
+export default withNextIntl(nextConfig);

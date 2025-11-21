@@ -2,26 +2,31 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import { Calculator, X, ChevronDown } from 'lucide-react';
-import Link from 'next/link';
 import { createPortal } from 'react-dom';
+
+import { Link } from '@/i18n/navigation';
+import { LocaleSwitcher } from '@/components/NavBar/LocaleSwitcher';
+import { useTranslations } from 'next-intl';
 
 type Variant = 'all' | 'desktop' | 'mobile';
 
 const menuItems = [
-  { label: 'About Us', href: '/about' },
+  { key: 'about', href: '/about' },
   {
-    label: 'Services',
+    key: 'services',
     dropdown: [
-      { label: 'Business web', href: '/services/websites' },
-      { label: 'E-Commerce solutions', href: '/services/ecommerce' },
-      { label: 'Start-up MVP', href: '/services/mvp' },
+      { key: 'servicesBusinessWeb', href: '/services/websites' },
+      { key: 'servicesEcommerce', href: '/services/ecommerce' },
+      { key: 'servicesMvp', href: '/services/mvp' },
     ],
   },
-  { label: 'Our Clients', href: '/clients' },
-  { label: 'Blog', href: '/blog' },
-];
+  { key: 'clients', href: '/clients' },
+  { key: 'blog', href: '/blog' },
+] as const;
 
 export default function Menu({ variant = 'all' }: { variant?: Variant }) {
+  const t = useTranslations('Nav');
+
   const [desktopServicesOpen, setDesktopServicesOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
@@ -35,7 +40,9 @@ export default function Menu({ variant = 'all' }: { variant?: Variant }) {
     if (!mobileOpen) return;
     const prev = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-    return () => { document.body.style.overflow = prev; };
+    return () => {
+      document.body.style.overflow = prev;
+    };
   }, [mobileOpen]);
 
   // Hover intent desktopi dropdownile
@@ -68,8 +75,11 @@ export default function Menu({ variant = 'all' }: { variant?: Variant }) {
               if (!('dropdown' in item)) {
                 return (
                   <div key={idx} className="relative">
-                    <Link href={item.href} className="px-3 py-2 hover:text-[#B89EFF] transition">
-                      <p className="font-normal">{item.label}</p>
+                    <Link
+                      href={item.href}
+                      className="px-3 py-2 hover:text-[#B89EFF] transition"
+                    >
+                      <p className="font-normal">{t(item.key)}</p>
                     </Link>
                   </div>
                 );
@@ -86,7 +96,7 @@ export default function Menu({ variant = 'all' }: { variant?: Variant }) {
                     aria-haspopup="menu"
                     aria-expanded={desktopServicesOpen}
                   >
-                    {item.label}
+                    {t(item.key)}
                     <ChevronDown size={14} className="opacity-70" />
                   </button>
 
@@ -110,7 +120,7 @@ export default function Menu({ variant = 'all' }: { variant?: Variant }) {
                             href={sub.href}
                             className="block px-4 py-2 text-sm text-gray-200 hover:bg-[#1a1a1a] hover:text-white transition"
                           >
-                            {sub.label}
+                            {t(sub.key)}
                           </Link>
                         ))}
                       </div>
@@ -125,8 +135,11 @@ export default function Menu({ variant = 'all' }: { variant?: Variant }) {
               className="flex items-center gap-2 px-4 py-2 border border-[#B89EFF] text-[#B89EFF] rounded-[8px] hover:bg-[#B89EFF]/10 transition"
             >
               <Calculator size={16} />
-              <span className="text-sm">Price Calculator</span>
+              <span className="text-sm">{t('priceCalculator')}</span>
             </Link>
+
+            {/* Locale switcher desktopis – ei mingit hard-coded 'et' jama */}
+            <LocaleSwitcher />
           </nav>
         )}
 
@@ -134,9 +147,9 @@ export default function Menu({ variant = 'all' }: { variant?: Variant }) {
         {showMobile && (
           <div className="md:hidden flex items-center">
             <button
-              aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+              aria-label={mobileOpen ? t('closeMenuAria') : t('openMenuAria')}
               aria-expanded={mobileOpen}
-              onClick={() => setMobileOpen(v => !v)}
+              onClick={() => setMobileOpen((v) => !v)}
               className="relative w-10 h-10 flex items-center justify-center rounded-md hover:bg-white/5 transition"
             >
               {mobileOpen ? (
@@ -172,107 +185,115 @@ export default function Menu({ variant = 'all' }: { variant?: Variant }) {
         )}
       </div>
 
-      {/* Mobile FULLSCREEN MENU via PORTAL (vältimaks transform-stacking probleemi) */}
-      {mounted && showMobile && mobileOpen && createPortal(
-        <div
-          className="fixed inset-0 z-[999] text-white"
-          role="dialog"
-          aria-modal="true"
-        >
-          {/* taust: tume + blur */}
-          <div className="absolute inset-0 bg-black/70 backdrop-blur-xl" />
+      {/* Mobile FULLSCREEN MENU via PORTAL */}
+      {mounted &&
+        showMobile &&
+        mobileOpen &&
+        createPortal(
+          <div
+            className="fixed inset-0 z-[999] text-white"
+            role="dialog"
+            aria-modal="true"
+          >
+            {/* taust: tume + blur */}
+            <div className="absolute inset-0 bg-black/70 backdrop-blur-xl" />
 
-          {/* sisu */}
-          <div className="relative h-full w-full flex flex-col p-6">
-            <div className="flex justify-end">
-              <button
-                aria-label="Close menu"
-                onClick={() => setMobileOpen(false)}
-                className="p-2 rounded-md border border-white/10 hover:bg-white/5"
-              >
-                <X size={24} stroke="white" strokeWidth={1.5} />
-              </button>
-            </div>
+            {/* sisu */}
+            <div className="relative h-full w-full flex flex-col p-6">
+              <div className="flex items-center justify-between">
+                {/* Locale switcher mobiili menüü päises */}
+                <LocaleSwitcher />
 
-            <div className="flex flex-col gap-4 mt-10 text-lg overflow-y-auto overscroll-contain">
-              {/* Home esimesena */}
-              <Link
-                href="/"
-                onClick={() => setMobileOpen(false)}
-                className="hover:text-[#B89EFF] transition"
-              >
-                Home
-              </Link>
+                <button
+                  aria-label={t('closeMenuAria')}
+                  onClick={() => setMobileOpen(false)}
+                  className="p-2 rounded-md border border-white/10 hover:bg-white/5"
+                >
+                  <X size={24} stroke="white" strokeWidth={1.5} />
+                </button>
+              </div>
 
-              {/* ülejäänud menüüelemendid */}
-              {menuItems.map((item, idx) => {
-                if (!('dropdown' in item)) {
+              <div className="flex flex-col gap-4 mt-10 text-lg overflow-y-auto overscroll-contain">
+                {/* Home esimesena */}
+                <Link
+                  href="/"
+                  onClick={() => setMobileOpen(false)}
+                  className="hover:text-[#B89EFF] transition"
+                >
+                  {t('home')}
+                </Link>
+
+                {/* ülejäänud menüüelemendid */}
+                {menuItems.map((item, idx) => {
+                  if (!('dropdown' in item)) {
+                    return (
+                      <Link
+                        key={idx}
+                        href={item.href}
+                        onClick={() => setMobileOpen(false)}
+                        className="hover:text-[#B89EFF] transition"
+                      >
+                        {t(item.key)}
+                      </Link>
+                    );
+                  }
                   return (
-                    <Link
-                      key={idx}
-                      href={item.href}
-                      onClick={() => setMobileOpen(false)}
-                      className="hover:text-[#B89EFF] transition"
-                    >
-                      {item.label}
-                    </Link>
+                    <div key={idx} className="flex flex-col">
+                      <button
+                        onClick={() => setMobileServicesOpen((v) => !v)}
+                        className="flex items-center justify-between hover:text-[#B89EFF] transition"
+                        aria-expanded={mobileServicesOpen}
+                      >
+                        <span>{t(item.key)}</span>
+                        <ChevronDown
+                          size={18}
+                          className={`transition-transform ${
+                            mobileServicesOpen ? 'rotate-180' : ''
+                          }`}
+                        />
+                      </button>
+                      {mobileServicesOpen && (
+                        <div className="flex flex-col mt-2 ml-4 gap-2 text-base text-gray-300">
+                          {item.dropdown?.map((sub, i) => (
+                            <Link
+                              key={i}
+                              href={sub.href}
+                              onClick={() => setMobileOpen(false)}
+                              className="hover:text-white transition"
+                            >
+                              {t(sub.key)}
+                            </Link>
+                          ))}
+                        </div>
+                      )}
+                    </div>
                   );
-                }
-                return (
-                  <div key={idx} className="flex flex-col">
-                    <button
-                      onClick={() => setMobileServicesOpen(v => !v)}
-                      className="flex items-center justify-between hover:text-[#B89EFF] transition"
-                      aria-expanded={mobileServicesOpen}
-                    >
-                      <span>{item.label}</span>
-                      <ChevronDown
-                        size={18}
-                        className={`transition-transform ${mobileServicesOpen ? 'rotate-180' : ''}`}
-                      />
-                    </button>
-                    {mobileServicesOpen && (
-                      <div className="flex flex-col mt-2 ml-4 gap-2 text-base text-gray-300">
-                        {item.dropdown?.map((sub, i) => (
-                          <Link
-                            key={i}
-                            href={sub.href}
-                            onClick={() => setMobileOpen(false)}
-                            className="hover:text-white transition"
-                          >
-                            {sub.label}
-                          </Link>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
+                })}
 
-              {/* CTA-d menüüs */}
-              <div className="mt-8 space-y-3">
-                <Link
-                  href="/contact"
-                  onClick={() => setMobileOpen(false)}
-                  className="w-full inline-flex items-center justify-center px-5 py-3 rounded-full bg-white text-[#0B0A10] font-medium shadow hover:bg-white/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B89EFF] transition"
-                >
-                  Let’s Talk
-                </Link>
+                {/* CTA-d menüüs */}
+                <div className="mt-8 space-y-3">
+                  <Link
+                    href="/contact"
+                    onClick={() => setMobileOpen(false)}
+                    className="w-full inline-flex items-center justify-center px-5 py-3 rounded-full bg-white text-[#0B0A10] font-medium shadow hover:bg_white/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B89EFF] transition"
+                  >
+                    {t('ctaTalk')}
+                  </Link>
 
-                <Link
-                  href="/calculator"
-                  onClick={() => setMobileOpen(false)}
-                  className="w-full flex items-center justify-center gap-2 px-4 py-3 border border-[#B89EFF] text-[#B89EFF] rounded-[10px] hover:bg-[#B89EFF]/10 transition"
-                >
-                  <Calculator size={18} />
-                  <span className="text-base">Price Calculator</span>
-                </Link>
+                  <Link
+                    href="/calculator"
+                    onClick={() => setMobileOpen(false)}
+                    className="w-full flex items-center justify-center gap-2 px-4 py-3 border border-[#B89EFF] text-[#B89EFF] rounded-[10px] hover:bg-[#B89EFF]/10 transition"
+                  >
+                    <Calculator size={18} />
+                    <span className="text-base">{t('priceCalculator')}</span>
+                  </Link>
+                </div>
               </div>
             </div>
-          </div>
-        </div>,
-        document.body
-      )}
+          </div>,
+          document.body
+        )}
     </div>
   );
 }
