@@ -5,6 +5,7 @@ import React, { useEffect, useRef, useState } from "react";
 import Menu from "./Menu";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
+import { LocaleSwitcher } from "./LocaleSwitcher";
 
 export default function NavBar() {
   const [hidden, setHidden] = useState(false);     // peidus kerides alla
@@ -12,8 +13,9 @@ export default function NavBar() {
   const [barHeight, setBarHeight] = useState(0);   // navbari tegelik kõrgus
   const lastY = useRef(0);
   const ticking = useRef(false);
-  const barRef = useRef<HTMLDivElement>(null);
-    const t = useTranslations('Nav');
+  const barRef = useRef<HTMLDivElement | null>(null);
+  const t = useTranslations("Nav");
+
   // mõõdame navbari kõrguse ja hoiame seda spacer'iks
   useEffect(() => {
     const measure = () => {
@@ -51,9 +53,9 @@ export default function NavBar() {
         const threshold = 6;
 
         if (delta > threshold) {
-          setHidden(true);      // alla → peida
+          setHidden(true); // alla → peida
         } else if (delta < -threshold) {
-          setHidden(false);     // üles → näita
+          setHidden(false); // üles → näita
         }
 
         lastY.current = y;
@@ -79,51 +81,61 @@ export default function NavBar() {
           ref={barRef}
           className={[
             "w-full",
-            "bg-black/55",                 // läbipaistev must
-            "backdrop-blur-md",            // kerge blur
+            "bg-black/55", // läbipaistev must
+            "backdrop-blur-md", // kerge blur
             "border-b",
-            scrolled ? "border-white/10 shadow-[0_6px_20px_rgba(0,0,0,0.35)]" : "border-transparent",
-            "flex items-center",
-            // mobiilis vasak/parem padjund — siit nihutad logo/burgerit servadest
-            "pl-2 pr-6 md:px-35",
-            // kõrgus: mobiil õhem, desktop sama
+            scrolled
+              ? "border-white/10 shadow-[0_6px_20px_rgba(0,0,0,0.35)]"
+              : "border-transparent",
             "py-3 md:py-5",
+            "pl-2 pr-6 xl:px-35", // suurem padding alates XL
           ].join(" ")}
         >
-          {/* Vasak: logo */}
-          <div className="flex-shrink-0">
-            <Link href="/" aria-label="DuoCom home">
-              <Image src="/svg/logo.svg" alt="DuoCom logo" width={142} height={36} />
-            </Link>
-          </div>
+          <div className="flex items-center w-full">
+            {/* Vasak: logo */}
+            <div className="flex flex-1 items-center">
+              <Link href="/" aria-label="DuoCom home">
+                <Image
+                  src="/svg/logo.svg"
+                  alt="DuoCom logo"
+                  width={142}
+                  height={36}
+                />
+              </Link>
+            </div>
 
-          {/* Kesk: desktop nav */}
-          <div className="hidden md:flex flex-grow justify-center">
-            <Menu variant="desktop" />
-          </div>
+            {/* Kesk: desktop nav – ainult XL ja suurem, hoitakse keskel */}
+            <div className="hidden xl:flex justify-center">
+              <Menu variant="desktop" />
+            </div>
 
-          {/* Parem: mobiiliburger */}
-          <div className="ml-auto md:hidden">
-            <Menu variant="mobile" />
-          </div>
+            {/* Parem: CTA + keeleswitcher + burger */}
+            <div className="flex flex-1 items-center justify-end gap-3">
+              {/* Desktop: keeleswitcher + CTA – ainult XL ja suurem */}
+              <div className="hidden xl:flex items-center gap-3">
+                <LocaleSwitcher />
 
-          {/* Parem CTA – ainult desktopil */}
-          <div className="hidden md:flex flex-shrink-0 ml-6">
-            <Link
-  href="/contact"
-  className={`
-    inline-flex items-center justify-center
-    px-8 py-2 rounded-full font-medium transition-all duration-300
-    bg-white text-[#0B0A10] shadow-sm
-    hover:bg-gradient-to-r hover:from-[#C22B89] hover:to-[#A76BF2] hover:text-white
-    hover:shadow-[0_0_18px_rgba(167,107,242,0.6)]
-    active:scale-[0.97]
-    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B89EFF]/60
-  `}
->
-  {t("ctaTalk")}
-</Link>
+                <Link
+                  href="/contact"
+                  className="
+                    inline-flex items-center justify-center
+                    px-8 py-2 rounded-full font-medium transition-all duration-300
+                    bg-white text-[#0B0A10] shadow-sm
+                    hover:bg-gradient-to-r hover:from-[#C22B89] hover:to-[#A76BF2] hover:text-white
+                    hover:shadow-[0_0_18px_rgba(167,107,242,0.6)]
+                    active:scale-[0.97]
+                    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B89EFF]/60
+                  "
+                >
+                  {t("ctaTalk")}
+                </Link>
+              </div>
 
+              {/* Mobile / tablet / väiksemad läpakad: burger-menüü */}
+              <div className="xl:hidden">
+                <Menu variant="mobile" />
+              </div>
+            </div>
           </div>
         </div>
       </div>

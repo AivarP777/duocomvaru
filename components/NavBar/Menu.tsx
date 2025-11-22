@@ -68,9 +68,9 @@ export default function Menu({ variant = 'all' }: { variant?: Variant }) {
   return (
     <div className="relative w-full">
       <div className="flex items-center justify-center gap-4">
-        {/* Desktop nav */}
+        {/* Desktop nav – ainult XL ja suurem */}
         {showDesktop && (
-          <nav className="hidden md:flex items-center justify-center gap-6 text-sm text-white font-medium">
+          <nav className="hidden xl:flex items-center justify-center gap-6 text-sm text-white font-medium">
             {menuItems.map((item, idx) => {
               if (!('dropdown' in item)) {
                 return (
@@ -137,15 +137,13 @@ export default function Menu({ variant = 'all' }: { variant?: Variant }) {
               <Calculator size={16} />
               <span className="text-sm">{t('priceCalculator')}</span>
             </Link>
-
-            {/* Locale switcher desktopis – ei mingit hard-coded 'et' jama */}
-            <LocaleSwitcher />
+            {/* Desktopis LocaleSwitcherit ei ole – see on NavBaris CTA juures */}
           </nav>
         )}
 
-        {/* Mobile burger */}
+        {/* Mobile burger – KÕIK ekraanid alla 1280px */}
         {showMobile && (
-          <div className="md:hidden flex items-center">
+          <div className="xl:hidden flex items-center">
             <button
               aria-label={mobileOpen ? t('closeMenuAria') : t('openMenuAria')}
               aria-expanded={mobileOpen}
@@ -200,18 +198,21 @@ export default function Menu({ variant = 'all' }: { variant?: Variant }) {
 
             {/* sisu */}
             <div className="relative h-full w-full flex flex-col p-6">
-              <div className="flex items-center justify-between">
-                {/* Locale switcher mobiili menüü päises */}
-                <LocaleSwitcher />
+  <div className="flex items-center justify-end gap-3">
+    {/* Locale switcher — risti vasakul, mõlemad paremal */}
+    <div className="shrink-0">
+      <LocaleSwitcher />
+    </div>
 
-                <button
-                  aria-label={t('closeMenuAria')}
-                  onClick={() => setMobileOpen(false)}
-                  className="p-2 rounded-md border border-white/10 hover:bg-white/5"
-                >
-                  <X size={24} stroke="white" strokeWidth={1.5} />
-                </button>
-              </div>
+    {/* Close button */}
+    <button
+      aria-label={t('closeMenuAria')}
+      onClick={() => setMobileOpen(false)}
+      className="p-2 rounded-md border border-white/10 hover:bg-white/5"
+    >
+      <X size={24} stroke="white" strokeWidth={1.5} />
+    </button>
+  </div>
 
               <div className="flex flex-col gap-4 mt-10 text-lg overflow-y-auto overscroll-contain">
                 {/* Home esimesena */}
