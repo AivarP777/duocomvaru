@@ -3,24 +3,27 @@
     "et": "Eesti",
     "en": "Inglise"
   },
-   "Hero": {
-    "badge": "Tarkvarafirma aktiivselt töös",
+
+  "Hero": {
+    "badge": "Aktiivne tarkvaraettevõte",
     "titleLine1": "Kiirenda oma",
-    "titleLine2": "tarkvaraprojekti edu",
-    "subtitle": "Ehitatud Next.js-ile — kiirus, stabiilsus ja sujuv kasutajakogemus sinu ärile",
-    "featureModernDesign": "Modernne disain",
-    "featureDelivery": "Kokkulepitud tarne",
+    "titleLine2": "tarkvara edu",
+    "subtitle": "Next.js platvorm – kiirus, stabiilsus ja sujuvad kasutajateekonnad",
+    "featureModernDesign": "Moodne disain",
+    "featureDelivery": "Tarne",
     "featureSupport": "Usaldusväärne tugi"
   },
-    "EmailForm": {
-    "placeholder": "Sisesta oma e-post",
+
+  "EmailForm": {
+    "placeholder": "Sisesta oma email",
     "button": "Võta ühendust"
   },
-    "Nav": {
+
+  "Nav": {
     "home": "Avaleht",
     "about": "Meist",
     "services": "Teenused",
-    "servicesBusinessWeb": "Äriks loodud veebid",
+    "servicesBusinessWeb": "Ärikodulehed",
     "servicesEcommerce": "E-poe lahendused",
     "servicesMvp": "Start-up MVP",
     "clients": "Meie kliendid",
@@ -30,15 +33,109 @@
     "openMenuAria": "Ava menüü",
     "closeMenuAria": "Sulge menüü"
   },
-   "HomeServices": {
+
+  "HomeServices": {
     "title": "Teenused",
-    "webTitle": "Veebid ja rakendused, millel on eesmärk",
-    "webDescription": "Rätseplahendusega veebid ja veebirakendused, mis on kiired, intuitiivsed ja kasvavad koos sinu ettevõttega",
+    "webTitle": "Eesmärgipärased veebid ja rakendused",
+    "webDescription": "Rätseplahendustega veebid ja veebirakendused – kiired, intuitiivsed ja sinu äriga koos kasvavad",
     "ecomTitle": "E-poed, mis päriselt müüvad",
-    "ecomDescription": "Kiired ja stiilsed e-poed, mis on ehitatud konverteerima ja kliente tagasi tooma",
-    "mvpTitle": "Startupi MVP-d, mis jõuavad turule kiiresti",
-    "mvpDescription": "Ehitatame lean’i ja skaleeruva MVP, et jõuaksid turule kiiresti ja testiksid seda, mis päriselt loeb"
+    "ecomDescription": "Stiilsed ja kiired e-poed, mis on ehitatud konverteerima ja kliente tagasi tooma",
+    "mvpTitle": "Start-up MVP-d, mis jõuavad turule kiiresti",
+    "mvpDescription": "Ehitasme lihtsad ja skaleeritavad MVP-d, et saaksid ideega kiiresti turule jõuda ja testida, mis päriselt töötab"
+  },
+
+  "ContactPage": {
+    "metaTitle": "Võta ühendust | DuoCom",
+    "metaDescription": "Kas sul on projekt? Võta ühendust DuoComiga — ehitame kaasaegseid Next.js platvorme üle Euroopa.",
+    "metaKeywords": "kontakt, veebiarendus, duocom, tarkvaraarendus",
+    "ogTitle": "Võta ühendust | DuoCom",
+    "ogDescription": "Räägime sinu ideest — ehitame Next.js platvorme Baltikumis ja Põhjamaades.",
+    "ogAlt": "DuoCom kontaktilehe taust",
+    "twitterTitle": "Kontakt | DuoCom",
+    "twitterDescription": "Saada meile sõnum — vastame tavaliselt 24h jooksul."
+  },
+
+  "Contact": {
+    "heading1": "On sul projekt mõttes?",
+    "heading2": "Arutame seda koos.",
+    "poweredBy": "Next.js platvorm — kiirus, stabiilsus ja sujuvad kasutajateekonnad.",
+
+    "fieldNameLabel": "Nimi",
+    "fieldNamePlaceholder": "Sinu nimi",
+    "fieldEmailLabel": "Email",
+    "fieldEmailPlaceholder": "sina@ettevõte.com",
+    "fieldSubjectLabel": "Teema",
+    "fieldSubjectPlaceholder": "Lühike teema",
+    "fieldMessageLabel": "Sõnum",
+    "fieldMessagePlaceholder": "Kirjuta oma sõnum...",
+
+    "serviceWeb": "Veebidisain",
+    "serviceStartup": "Start-up / MVP",
+    "serviceEcom": "E-kaubandus",
+    "serviceApps": "Rakendused",
+
+    "termsPrefix": "Nõustun",
+    "termsLinkText": "tingimustega",
+
+    "buttonSend": "Saada!",
+    "buttonSending": "Saadan...",
+
+    "statusOk": "Sõnum saadetud. Võtame sinuga peagi ühendust.",
+    "statusError": "Midagi läks valesti. Palun proovi uuesti.",
+
+    "ctaZoomTitle": "Broneeri Zoomi kõne",
+    "ctaZoomDescription": "Vali endale sobiv aeg",
+
+    "ctaEmailTitle": "Saada email",
+    "ctaEmailDescription": "Vastame üldjuhul 24h jooksul",
+
+    "ctaWhatsAppTitle": "Kirjuta WhatsAppi",
+    "ctaWhatsAppDescription": "Üks kiiremaid viise ühendust saada"
+  },
+
+    "ClientsPage": {
+    "metaTitle": "Kliendid ja portfoolio | DuoCom",
+    "metaDescription": "Valik DuoComi tehtud projekte — kiired, kättesaadavad ja skaleeritavad veebid ja rakendused, ehitatud Next.js ja TypeScriptiga.",
+    "metaKeywords": "duocom portfoolio, tööd ja kliendid, case study, next.js arendus, veebiarendus",
+    "ogTitle": "Kliendid ja portfoolio | DuoCom",
+    "ogDescription": "Vaata valikut projektidest, mille oleme teinud klientidele Eestis ja mujal Euroopas.",
+    "ogAlt": "DuoComi kliendiprojektide eelvaated",
+    "twitterTitle": "Kliendid ja portfoolio | DuoCom",
+    "twitterDescription": "Uuri, milliseid veebilehti ja lahendusi oleme klientidele loonud."
+  },
+
+  "Clients": {
+    "hero": {
+      "title": "Portfoolio",
+      "label": "Viimane projekt: Leigri Puukoda",
+      "body": {
+        "intro": "Leigri Puukojale disainisime ja arendasime täiesti uue kodulehe, mis peegeldab nende käsitööoskust ja detailitäpsust. Eesmärk oli edasi anda puidutöö soojust ja ehedust ning anda brändile puhas ja professionaalne veebikogemus, mis töötab laitmatult igal seadmel.",
+        "point1": "Next.js ja Tailwind CSS",
+        "point2": "Kiire laadimine ja tugev jõudlus",
+        "point3": "Responsiivne ja SEO-sõbralik struktuur",
+        "point4": "Sujuvad animatsioonid ja selged visuaalid"
+      },
+      "cta": "Loe edasi"
+    },
+    "readMore": "Loe edasi",
+    "projects": {
+      "sixapples": {
+        "title": "Sixapples",
+        "siteLabel": "Tulekul!"
+      },
+      "leigri": {
+        "title": "Leigri Puukoda",
+        "siteLabel": "Tulekul!"
+      },
+      "puidubutiik": {
+        "title": "Puidubutiik",
+        "siteLabel": "www.puidubutiik.ee"
+      },
+      "gregorhargel": {
+        "title": "GregorHargel",
+        "siteLabel": "www.gregorhargel.com"
+      }
+    }
   }
+
 }
-
-

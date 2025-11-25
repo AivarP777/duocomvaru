@@ -1,8 +1,8 @@
-'use client';
+"use client";
 
-import Image from 'next/image';
-import Link from 'next/link';
-import CardShell from '@/components/ui/CardShell';
+import Image from "next/image";
+import Link from "next/link";
+import CardShell from "@/components/ui/CardShell";
 
 type Img = { src: string; alt?: string; href?: string };
 
@@ -11,6 +11,7 @@ type Props = {
   siteLabel?: string;
   siteHref?: string;
   readMoreHref?: string;
+  readMoreLabel?: string; // 👈 uus prop
   images: [Img, Img, Img];
   className?: string;
 };
@@ -20,13 +21,14 @@ export default function PortfolioTriple({
   siteLabel,
   siteHref,
   readMoreHref,
+  readMoreLabel = "Read More",
   images,
-  className = '',
+  className = "",
 }: Props) {
   const [left, topRight, bottomRight] = images;
 
-  // <-- SIIN: üks ühtne fallback kõikidele piltidele
-  const defaultImageHref = readMoreHref ?? siteHref ?? '#';
+  // üks ühtne fallback kõikidele piltidele
+  const defaultImageHref = readMoreHref ?? siteHref ?? "#";
 
   return (
     <CardShell className={`rounded-[25px] p-4 md:p-5 ${className}`}>
@@ -36,7 +38,7 @@ export default function PortfolioTriple({
         <div className="justify-self-start hidden md:block">
           {siteLabel && (
             <Link
-              href={siteHref ?? '#'}
+              href={siteHref ?? "#"}
               className="text-[14px] md:text-[16px] font-medium
                          bg-[linear-gradient(92.55deg,#717186_-14.53%,#FEFEFE_52.61%,#887AB4_132.13%)]
                          bg-clip-text text-transparent hover:opacity-90"
@@ -70,7 +72,7 @@ export default function PortfolioTriple({
                          bg-[linear-gradient(92.55deg,#717186_-14.53%,#FEFEFE_52.61%,#887AB4_132.13%)]
                          bg-clip-text text-transparent hover:opacity-90"
             >
-              Read More
+              {readMoreLabel}
             </Link>
           )}
         </div>
@@ -124,7 +126,7 @@ export default function PortfolioTriple({
               text-white hover:bg-white/10 transition
             "
           >
-            Read More
+            {readMoreLabel}
           </Link>
         </div>
       )}

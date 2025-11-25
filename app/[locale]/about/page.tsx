@@ -1,4 +1,4 @@
-// app/about/page.tsx
+// app/[locale]/about/page.tsx
 import type { Metadata } from "next";
 import About from "@/components/about/About";
 import StudyCases from "@/components/blog/StudyCases";
@@ -54,7 +54,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://duocom.ee/about" },
 };
 
-// --- sama DTO + query + map mis avalehel --- //
+// --- Sanity DTO + query --- //
 type PostDTO = {
   _id: string;
   title: string;
@@ -65,7 +65,6 @@ type PostDTO = {
   author?: { name?: string };
 };
 
-// 5 viimast postitust (uuemad esimesena), draftid välja
 const latestPostsQuery = groq`
 *[_type == "post" && !(_id in path("drafts.**"))]
 | order(publishedAt desc)[0..4]{
@@ -87,7 +86,7 @@ const mapPost = (p: PostDTO) => ({
     : "/fallback.jpg",
 });
 
-// NB! Muudame AboutPage async-iks, et saaks Sanityst fetchida
+// About + StudyCases
 export default async function AboutPage() {
   const latest = await sanityFetch<PostDTO[]>({ query: latestPostsQuery });
   const blockData = (latest ?? []).map(mapPost);

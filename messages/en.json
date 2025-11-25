@@ -3,8 +3,9 @@
     "et": "Estonian",
     "en": "English"
   },
-   "Hero": {
-    "badge": "Software Company Active",
+
+  "Hero": {
+    "badge": "Software company actively working",
     "titleLine1": "Speed Up Your",
     "titleLine2": "Software Success",
     "subtitle": "Powered by Next.js — for speed, stability, and seamless user journeys",
@@ -12,17 +13,18 @@
     "featureDelivery": "Delivery",
     "featureSupport": "Reliable support"
   },
-    "EmailForm": {
-    "placeholder": "Enter Your Email",
+
+  "EmailForm": {
+    "placeholder": "Enter your email",
     "button": "Let’s Talk"
   },
-  
+
   "Nav": {
     "home": "Home",
     "about": "About Us",
     "services": "Services",
-    "servicesBusinessWeb": "Business web",
-    "servicesEcommerce": "E-Commerce solutions",
+    "servicesBusinessWeb": "Business websites",
+    "servicesEcommerce": "E-commerce solutions",
     "servicesMvp": "Start-up MVP",
     "clients": "Our Clients",
     "blog": "Blog",
@@ -31,13 +33,109 @@
     "openMenuAria": "Open menu",
     "closeMenuAria": "Close menu"
   },
+
   "HomeServices": {
     "title": "Services",
     "webTitle": "Websites & apps with purpose",
-    "webDescription": "Custom-built sites and web apps that are fast, intuitive, and grow with your business",
-    "ecomTitle": "Online stores that sell",
-    "ecomDescription": "Fast, stylish eCommerce sites built to convert and keep customers coming back",
+    "webDescription": "Custom-built websites and web applications that are fast, intuitive, and scale with your business",
+    "ecomTitle": "Online stores that actually sell",
+    "ecomDescription": "Fast and stylish e-commerce stores built to convert and bring customers back",
     "mvpTitle": "Startup MVPs that launch fast",
-    "mvpDescription": "We build lean, scalable MVPs to get your idea to market quickly and test what really matters"
+    "mvpDescription": "We build lean, scalable MVPs so you can reach the market quickly and test what really matters"
+  },
+
+  "ContactPage": {
+    "metaTitle": "Contact Us | DuoCom",
+    "metaDescription": "Have a project? Contact DuoCom – we build modern Next.js platforms across Europe.",
+    "metaKeywords": "contact, web development, duocom, software agency",
+    "ogTitle": "Contact Us | DuoCom",
+    "ogDescription": "Let’s talk about your idea — we build Next.js platforms for businesses across the Nordics & Baltics.",
+    "ogAlt": "DuoCom contact page background",
+    "twitterTitle": "Contact | DuoCom",
+    "twitterDescription": "Send us a message — we’ll get back to you shortly."
+  },
+
+  "Contact": {
+    "heading1": "Have a project in mind?",
+    "heading2": "Let’s discuss it together.",
+    "poweredBy": "Powered by Next.js — for speed, stability, and seamless user journeys.",
+
+    "fieldNameLabel": "Name",
+    "fieldNamePlaceholder": "Your name",
+    "fieldEmailLabel": "Email",
+    "fieldEmailPlaceholder": "you@company.com",
+    "fieldSubjectLabel": "Subject",
+    "fieldSubjectPlaceholder": "Brief subject",
+    "fieldMessageLabel": "Your message",
+    "fieldMessagePlaceholder": "Write your message...",
+
+    "serviceWeb": "Web Design",
+    "serviceStartup": "Start-up / MVP",
+    "serviceEcom": "E-commerce",
+    "serviceApps": "Applications",
+
+    "termsPrefix": "Agree to our",
+    "termsLinkText": "terms and conditions",
+
+    "buttonSend": "Send!",
+    "buttonSending": "Sending...",
+
+    "statusOk": "Message sent. We’ll get back to you soon.",
+    "statusError": "Something went wrong. Please try again.",
+
+    "ctaZoomTitle": "Book a Zoom call",
+    "ctaZoomDescription": "Choose a time that works for you",
+
+    "ctaEmailTitle": "Email Us",
+    "ctaEmailDescription": "We usually reply within 24 hours",
+
+    "ctaWhatsAppTitle": "WhatsApp us",
+    "ctaWhatsAppDescription": "One of the fastest ways to reach us"
+  },
+
+  "ClientsPage": {
+    "metaTitle": "Clients & Portfolio | DuoCom",
+    "metaDescription": "Selected client work by DuoCom — fast, accessible, and scalable websites and apps built with Next.js and TypeScript.",
+    "metaKeywords": "duocom portfolio, client work, case studies, next.js development, web development",
+    "ogTitle": "Clients & Portfolio | DuoCom",
+    "ogDescription": "See selected projects built by DuoCom for clients in Estonia and across Europe.",
+    "ogAlt": "DuoCom client project previews",
+    "twitterTitle": "Clients & Portfolio | DuoCom",
+    "twitterDescription": "Explore selected client work — clean, fast, and conversion-focused websites and apps."
+  },
+
+  "Clients": {
+    "hero": {
+      "title": "Portfolio",
+      "label": "Latest Project: Leigri Puukoda",
+      "body": {
+        "intro": "For Leigri Puukoda, we designed and developed a completely new website that reflects their craftsmanship and attention to detail. The goal was to capture the warmth and authenticity of woodwork while giving the brand a clean, professional online presence that works flawlessly on every device.",
+        "point1": "Next.js and Tailwind CSS",
+        "point2": "Fast loading and strong performance",
+        "point3": "Responsive layout and SEO-ready structure",
+        "point4": "Smooth animations and clear visuals"
+      },
+      "cta": "Read more"
+    },
+    "readMore": "Read More",
+    "projects": {
+      "sixapples": {
+        "title": "Sixapples",
+        "siteLabel": "Coming Soon!"
+      },
+      "leigri": {
+        "title": "Leigri Puukoda",
+        "siteLabel": "Coming Soon!"
+      },
+      "puidubutiik": {
+        "title": "Puidubutiik",
+        "siteLabel": "www.puidubutiik.ee"
+      },
+      "gregorhargel": {
+        "title": "GregorHargel",
+        "siteLabel": "www.gregorhargel.com"
+      }
+    }
   }
+
 }
