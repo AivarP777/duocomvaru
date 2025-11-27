@@ -21,11 +21,11 @@ const META: Record<TabKey, { image?: string; portfolio?: string }> = {
   },
   developer: {
     portfolio: '/clients',
-    image: '/backgrounds/duocomabout.png',
+    image: '/backgrounds/erik12.png',
   },
   uiux: {
     portfolio: '/clients',
-    image: '/backgrounds/duocomabout.png',
+    image: '/backgrounds/aivar12.png',
   },
 };
 
@@ -35,14 +35,17 @@ export default function About() {
 
   const meta = META[active];
 
-  const imageClass =
-    `rounded-2xl object-cover transition-transform duration-500 will-change-transform
-     ${active === 'developer'
-        ? 'scale-100 object-[50%_70%] lg:scale-100 lg:object-[50%_90%]'
-        : active === 'duocom'
-        ? 'scale-[1.02] object-[50%_45%] lg:scale-[1.10] lg:object-[50%_40%]'
-        : 'scale-100 object-[50%_70%] lg:scale-100 lg:object-[50%_90%]'
-     }`;
+  // Pildi fookus: mobiil/tahvel rohkem pea peal, desktop jääb samaks
+ const imageClass = `
+  rounded-2xl object-cover transition-transform duration-500 will-change-transform
+  ${active === 'developer'
+    ? 'object-[50%_25%] sm:object-[50%_30%] md:object-[50%_25%] lg:object-[50%_90%]'
+    : active === 'duocom'
+    ? 'object-[50%_30%] sm:object-[50%_35%] md:object-[50%_40%] lg:object-[50%_40%]'
+    : 'object-[50%_25%] sm:object-[50%_30%] md:object-[50%_25%] lg:object-[50%_90%]'
+  }
+`;
+
 
   return (
     <section className="py-10 md:py-10">
@@ -84,7 +87,8 @@ export default function About() {
           {/* Vasak: pilt */}
           <div className="w-full max-w-full lg:max-w-[420px] justify-self-center lg:justify-self-start">
             <div className="rounded-2xl border border-white/15 bg-white/[0.04] backdrop-blur-xl shadow-[0_10px_30px_rgba(0,0,0,0.35)]">
-              <div className="relative h-72 sm:h-80 md:h-[420px] lg:h-[520px] rounded-2xl overflow-hidden">
+              {/* kõrgus veidi suurem mobiil/tahvel, et pea sisse mahuks */}
+              <div className="relative h-80 sm:h-96 md:h-[720px] lg:h-[520px] rounded-2xl overflow-hidden">
                 {meta.image ? (
                   <Image
                     src={meta.image}

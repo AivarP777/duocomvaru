@@ -136,6 +136,329 @@
         "siteLabel": "www.gregorhargel.com"
       }
     }
-  }
+  },
 
+  "About": {
+    "title": "About Us",
+
+    "tabs": {
+      "duocom": "Company",
+      "developer": "Developer",
+      "uiux": "Designer"
+    },
+
+    "buttons": {
+      "talk": "Let’s Talk",
+      "portfolio": "Portfolio"
+    },
+
+    "duocom": {
+      "name": "DuoCom",
+      "role": "Software Company",
+      "text": "Duocom is a two-person studio where designer and developer work side-by-side. We plan, design, and build fast, clean websites — from landing pages and portfolios to full e-commerce and custom solutions. Our focus is on clear structure, sensible tech stacks, and results you can measure, not just pretty mock-ups."
+    },
+
+    "developer": {
+      "name": "Erik Ernits",
+      "role": "Full Stack",
+      "text": "I turn product ideas into reliable, fast web apps. Strong focus on DX, performance budgets and thoughtful abstractions. Typescript, React/Next, testing-first mindset."
+    },
+
+    "uiux": {
+      "name": "Aivar Ploom",
+      "role": "UI/UX & Frontend",
+      "text": "From wireframes to polished UI: research, information architecture, and high-fidelity components that convert. I optimise for readability, hierarchy and micro-interactions."
+    }
+  },
+
+  "Websites": {
+    "hero": {
+      "title": "Website design & development",
+      "description": "We help businesses build and grow effective e-commerce solutions — whether it’s an online store, booking system, or custom-built platform.",
+      "bullets": [
+        "✔ All in one",
+        "✔ Fully secured",
+        "✔ Best user experience",
+        "✔ All responsive"
+      ]
+    },
+
+    "info": {
+      "sectionTitle": "How we work",
+      "blocks": [
+        {
+          "h": "What tools do we use?",
+          "p": "We start in Figma to map user flows and create a clickable prototype. From there we build with a modern stack — Next.js, Node.js, TypeScript, and Tailwind CSS. For content, we use a headless CMS such as Sanity, Payload, or Medusa, or we’ll build a lightweight custom CMS. The goal: fast, secure, and easy for your team to update without developers."
+        },
+        {
+          "h": "Why is this stack a great choice?",
+          "p": "Performance and SEO by default (SSR/SSG/ISR), fewer brittle plugins, and strong security. It scales from a simple site to a complex portal, integrates cleanly with APIs, and keeps maintenance predictable. In short: faster delivery now, flexibility for later."
+        },
+        {
+          "h": "So… will it be expensive?",
+          "p": "It depends on scope, but our pricing is often comparable to a WordPress build of similar complexity—without the usual plugin overhead. Ask us for a free consultation and a clear quote. We can start small and grow with your needs."
+        },
+        {
+          "h": "Do we work with WordPress as well?",
+          "p": "Even if WordPress isn't our first tool, if a client really asks for WordPress then of course we know how to use it. If your current site needs improvements but you want to keep WordPress — we can help."
+        }
+      ]
+    },
+
+    "features": {
+      "title": "Features",
+      "mainHeading": "SEO Optimization",
+      "mainDescription": "We make your website discoverable and fast for Google, bringing in more clients.",
+      "mainImageAlt": "Analytics graph",
+      "items": [
+        {
+          "title": "PWA Functionality",
+          "description": "We add the ability to save the site as an app and use it offline."
+        },
+        {
+          "title": "Custom Solution",
+          "description": "Fully hand-crafted pages — not based on pre-built templates."
+        },
+        {
+          "title": "Statistics & Tracking",
+          "description": "We integrate Google Analytics or Matomo for data collection and analysis."
+        }
+      ]
+    },
+
+    "faq": {
+      "title": "Got any questions? We have answers",
+      "subtitle": "Everything you need to know about web design and more.",
+      "items": [
+        {
+          "q": "Which payment option is best for me?",
+          "a": "If you want a one-off project with a clear scope, a single upfront payment usually makes the most sense. If you prefer lower risk, predictable monthly costs and ongoing support, the monthly plan is often better. We can walk you through both options and recommend what fits your stage, budget and goals."
+        },
+        {
+          "q": "Do I own the website with the monthly plan?",
+          "a": "Yes. You always own your content, your domain name and your business data. With the monthly plan, we handle hosting, maintenance and technical setup as a managed service."
+        },
+        {
+          "q": "What’s included in the monthly plan?",
+          "a": "The monthly plan typically includes hosting, security updates, monitoring, backups, small content or design tweaks, and ongoing technical support. Bigger feature requests or redesigns are priced separately."
+        },
+        {
+          "q": "Can I switch plans later?",
+          "a": "Yes. You can start with a one-time project and later move to a monthly plan. Or begin with a monthly plan and switch arrangements as your site matures."
+        },
+        {
+          "q": "What happens if I cancel the monthly plan?",
+          "a": "If you cancel, your website stays online until the end of the paid period. After that, hosting and support stop. We can help export or migrate the site beforehand."
+        }
+      ]
+    },
+
+    "whatWeDo": {
+      "kicker": "WHAT WE DO",
+      "title": "What we build",
+      "subtitle": "From quick launch landing pages to fully custom portals and booking systems, we design and build digital products that look sharp, feel fast, and support real business goals.",
+      "items": {
+        "landing": {
+          "title": "Landing pages & homepages",
+          "text": "We design and ship fast, brand-accurate landing pages with clear conversion goals. Pixel-perfect, accessible, and SEO-ready. Need extras—price calculators, lead forms, multilingual support, or integrations? We’ll wire them in."
+        },
+        "booking": {
+          "title": "Dynamic booking systems",
+          "text": "Booking engines for HoReCa, rentals, healthcare, education, and more. Real-time availability, calendar sync (Google/Outlook), payments (Stripe, Montonio), reminders, deposits, capacity rules, and admin dashboards. API-first, so it connects cleanly to your existing tools."
+        },
+        "portals": {
+          "title": "Web portals",
+          "text": "Client portals, intranets, and partner dashboards with role-based access, workflows, file exchange, messaging, and analytics. Built on Next.js with a headless CMS (Sanity or Payload) or a custom backend—secure, fast, and scalable."
+        },
+        "seo": {
+          "title": "SEO & performance",
+          "text": "Technical SEO by default: Core Web Vitals, SSR/SSG/ISR, structured data (schema.org), sitemaps, redirects, and clean IA. We support content planning and on-page basics to help you rank—and convert."
+        }
+      }
+    }
+  },
+
+  "Ecommerce": {
+    "hero": {
+      "title": "eCommerce design & development",
+      "description": "Sell your products or services with a fast, secure e-commerce platform. We make your store visually delightful, technically lightning-fast, and seamlessly integrated with your business logic.",
+      "bullets": [
+        "Fast & SEO-friendly",
+        "Secure payments",
+        "Parcel lockers & couriers",
+        "Integrations (CMS/ERP)"
+      ]
+    },
+    "howWeBuild": {
+      "title": "How we build your store",
+      "blocks": [
+        {
+          "h": "Stack & Tools",
+          "p": "We prototype in Figma and build with Next.js / Node.js / TypeScript / Tailwind. Use a headless CMS (Sanity / Payload / Medusa) or a lightweight admin tailored to your needs. The result: a fast, secure, and scalable store—without plugin bloat."
+        },
+        {
+          "h": "Payments & Shipping",
+          "p": "We integrate Montonio, Stripe, MakeCommerce, and more. Shipping via Itella / Omniva / DPD (parcel lockers, courier, in-store pickup). Email/SMS confirmations and rule-based shipping rates."
+        },
+        {
+          "h": "SEO, Performance & Reporting",
+          "p": "SSR/ISR, clean markup, schema.org, and Core Web Vitals. Analytics (GA4 / Matomo) with a dashboard to track sales, conversion, and checkout drop-offs."
+        },
+        {
+          "h": "Integrations",
+          "p": "Sync product catalog, inventory, and orders (WMS/ERP/CRM). Webhooks, APIs, and background jobs—pricing rules, promotions, and automated emails included."
+        }
+      ]
+    },
+    "apis": {
+      "title": "APIs & Payment solutions",
+      "p1": "We primarily use the Next.js framework, and the content management system (CMS) is chosen based on your specific needs.",
+      "p2": "We regularly work with API integrations, enabling both custom and standard solutions—payment gateways, shipping systems, inventory management, and accounting software."
+    },
+    "features": {
+      "title": "Features",
+      "mainHeading": "Fast checkout & scalable architecture",
+      "mainDescription": "An optimized cart and payment flow that reduces drop-offs. The architecture lets you add marketing pages, B2B price lists, and custom features as you grow.",
+      "mainImageAlt": "Checkout flow",
+      "items": [
+        {
+          "title": "Payment solutions",
+          "description": "Montonio, Stripe, MakeCommerce, bank links. Refunds and payment statuses via API."
+        },
+        {
+          "title": "Shipping solutions",
+          "description": "Itella / Omniva / DPD — parcel lockers, courier, in-store pickup; smart, rule-based shipping rates."
+        },
+        {
+          "title": "Headless CMS",
+          "description": "Sanity / Payload — products, categories, promotions, landings — all managed in one admin."
+        }
+      ]
+    },
+    "values": {
+      "tiles": [
+        {
+          "h": "B2C & B2B",
+          "p": "Customer groups, wholesale pricing, verified accounts, credit limits, PDF quotes."
+        },
+        {
+          "h": "Sales funnel",
+          "p": "Upsell, related products, abandoned cart recovery, coupons, and segmentation."
+        },
+        {
+          "h": "Low maintenance cost",
+          "p": "Fewer plugin dependencies — easier to update and scale."
+        }
+      ]
+    },
+    "faq": {
+      "title": "Questions about e-commerce?",
+      "subtitle": "Everything you need to know about choosing and launching your online store.",
+      "items": [
+        {
+          "q": "Can you migrate my existing store?",
+          "a": "Yes. We help with data import (products, customers, orders) and URL preservation for SEO."
+        },
+        {
+          "q": "Which payment solutions do you support?",
+          "a": "Montonio, Stripe, MakeCommerce, and more. We’ll choose the best option for your business together."
+        },
+        {
+          "q": "Can you enable B2B pricing and verified clients?",
+          "a": "Yes. We can implement customer groups, special pricing, and access roles."
+        },
+        {
+          "q": "How fast can we go LIVE?",
+          "a": "Starter solution ~2–4 weeks; more complex projects depend on integrations and design."
+        },
+        {
+          "q": "Is a maintenance contract required?",
+          "a": "We recommend it. We offer monthly maintenance, reporting, and optimization packages."
+        }
+      ]
+    }
+  },
+   "Mvps": {
+    "hero": {
+      "title": "Startup MVPs",
+      "description": "Validate your idea fast. We design and build lean MVPs with a production-grade Next.js stack, so you can ship in weeks — not months — and learn from real users.",
+      "imageAlt": "MVP landing screen mockup",
+      "bullets": [
+        "Launch in 2–6 weeks",
+        "Clean, scalable code",
+        "Auth, payments, dashboards",
+        "CMS & API integrations"
+      ]
+    },
+    "techStrip": {
+      "text": "We primarily use the Next.js framework and choose the right CMS for the job (Sanity, Payload, or Medusa). The stack is picked for speed today and flexibility tomorrow.",
+      "items": [
+        { "k": "Next.js", "d": "App Router, Server Actions" },
+        { "k": "TypeScript", "d": "Strict by default" },
+        { "k": "Tailwind", "d": "Design system ready" },
+        { "k": "Prisma", "d": "MySQL / Postgres" },
+        { "k": "Auth", "d": "NextAuth / custom" },
+        { "k": "Payments", "d": "Stripe / Montonio" }
+      ]
+    },
+    "mvpForWhat": {
+      "title": "MVP – for what?",
+      "body": "Whether you’re pitching investors, testing a new revenue stream, or validating core features with early adopters — an MVP reduces risk and focuses spend where it actually teaches you something.",
+      "imageAlt": "3D cube visualising MVP architecture",
+      "items": [
+        "SaaS dashboards & admin tools",
+        "Marketplaces & job boards",
+        "E-commerce experiments",
+        "Internal platforms & portals"
+      ]
+    },
+    "workProcess": {
+      "title": "Work process",
+      "steps": [
+        {
+          "t": "Plan",
+          "d": "Scope the MVP and define the smallest set of features that prove value. User stories, acceptance criteria, milestones."
+        },
+        {
+          "t": "Build",
+          "d": "Design core flows, implement backend & UI, connect auth, payments and the CMS. Ship to staging."
+        },
+        {
+          "t": "Iterate",
+          "d": "Release to early users, track analytics, fix critical issues, and iterate quickly based on real feedback."
+        }
+      ]
+    },
+    "cta": {
+      "title": "Ready to build?",
+      "body": "Tell us about your idea and must-have features. We’ll suggest a lean scope and realistic timeline."
+    },
+    "faq": {
+      "title": "Got any questions? We have answers.",
+      "subtitle": "Everything you need to know about MVP scope, timeline, and tech.",
+      "items": [
+        {
+          "q": "How fast can you launch?",
+          "a": "Simple MVPs in 2–4 weeks. More complex scopes (integrations, multi-role dashboards) usually land in 4–8 weeks."
+        },
+        {
+          "q": "What’s included by default?",
+          "a": "Auth, user roles, CRUD for your core entities, clean UI, analytics, and a production-ready deployment."
+        },
+        {
+          "q": "Who owns the code?",
+          "a": "You do. We deliver a private Git repo and full access to the infrastructure, plus docs on how to run it."
+        },
+        {
+          "q": "Can we keep building after launch?",
+          "a": "Absolutely. We can stay on as your product team or hand off to your developers with a smooth transition."
+        },
+        {
+          "q": "Do you help with fundraising demos?",
+          "a": "Yes — demo environments, scripted data, and pitch-friendly dashboards to show traction and potential."
+        }
+      ]
+    }
+  }
 }
+

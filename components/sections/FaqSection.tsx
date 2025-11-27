@@ -43,7 +43,7 @@ export default function FaqSection({
   return (
     <section id={id} className={`w-full bg-black text-white ${className}`}>
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6 md:px-8 py-12 sm:py-14 md:py-20">
-        <div className="grid items-start gap-8 sm:gap-10 md:gap-16 md:grid-cols-[minmax(0,1fr)_minmax(0,560px)]">
+       <div className="grid items-start gap-8 sm:gap-10 md:gap-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,560px)]">
           {/* LEFT */}
           <div>
             <p

@@ -24,7 +24,7 @@
     "about": "Meist",
     "services": "Teenused",
     "servicesBusinessWeb": "Ärikodulehed",
-    "servicesEcommerce": "E-poe lahendused",
+    "servicesEcommerce": "E-pood",
     "servicesMvp": "Start-up MVP",
     "clients": "Meie kliendid",
     "blog": "Blogi",
@@ -37,11 +37,11 @@
   "HomeServices": {
     "title": "Teenused",
     "webTitle": "Eesmärgipärased veebid ja rakendused",
-    "webDescription": "Rätseplahendustega veebid ja veebirakendused – kiired, intuitiivsed ja sinu äriga koos kasvavad",
+    "webDescription": "Rätseplahendustega veebid ja veebirakendused – kiired, intuitiivsed ja sinu äriga koos kasvavad.",
     "ecomTitle": "E-poed, mis päriselt müüvad",
-    "ecomDescription": "Stiilsed ja kiired e-poed, mis on ehitatud konverteerima ja kliente tagasi tooma",
+    "ecomDescription": "Stiilsed ja kiired e-poed, mis on ehitatud konverteerima ja kliente tagasi tooma.",
     "mvpTitle": "Start-up MVP-d, mis jõuavad turule kiiresti",
-    "mvpDescription": "Ehitasme lihtsad ja skaleeritavad MVP-d, et saaksid ideega kiiresti turule jõuda ja testida, mis päriselt töötab"
+    "mvpDescription": "Ehitasme lihtsad ja skaleeritavad MVP-d, et saaksid ideega kiiresti turule jõuda ja testida, mis päriselt töötab."
   },
 
   "ContactPage": {
@@ -93,7 +93,7 @@
     "ctaWhatsAppDescription": "Üks kiiremaid viise ühendust saada"
   },
 
-    "ClientsPage": {
+  "ClientsPage": {
     "metaTitle": "Kliendid ja portfoolio | DuoCom",
     "metaDescription": "Valik DuoComi tehtud projekte — kiired, kättesaadavad ja skaleeritavad veebid ja rakendused, ehitatud Next.js ja TypeScriptiga.",
     "metaKeywords": "duocom portfoolio, tööd ja kliendid, case study, next.js arendus, veebiarendus",
@@ -136,6 +136,328 @@
         "siteLabel": "www.gregorhargel.com"
       }
     }
-  }
+  },
 
+  "About": {
+    "title": "Meist",
+
+    "tabs": {
+      "duocom": "Ettevõte",
+      "developer": "Arendaja",
+      "uiux": "Disainer"
+    },
+
+    "buttons": {
+      "talk": "Võta ühendust",
+      "portfolio": "Portfolio"
+    },
+
+    "duocom": {
+      "name": "DuoCom",
+      "role": "Tarkvarafirma",
+      "text": "DuoCom on kaheliikmeline stuudio, kus disainer ja arendaja töötavad kõrvuti. Planeerime, disainime ja ehitame kiired, puhtad ja läbimõeldud veebilahendused — alates maandumislehtedest kuni e-poodide ja rätsepalahendusteni. Keskendume selgusele, õigele tehnoloogiale ja tulemustele, mida saab mõõta, mitte lihtsalt ilusatele makettidele."
+    },
+
+    "developer": {
+      "name": "Erik Ernits",
+      "role": "Full Stack arendaja",
+      "text": "Muudan ideed töökindlateks ja kiireteks veebirakendusteks. Keskendun arendajakogemusele, jõudlusele ja läbimõeldud arhitektuurile. Typescript, React/Next, testid ja puhas kood."
+    },
+
+    "uiux": {
+      "name": "Aivar Ploom",
+      "role": "UI/UX & Frontend disainer",
+      "text": "Alates wireframe’ist kuni valmis UI-ni: uurimistöö, infoarhitektuur, ja kõrgekvaliteediline disain, mis konverteerib. Fookuses on loetavus, hierarhia ja mikrokasutajakogemused."
+    }
+  },
+
+  "Websites": {
+    "hero": {
+      "title": "Kodulehtede disain ja arendus",
+      "description": "Aitame ettevõtetel ehitada ja kasvatada toimivaid veebilahendusi — olgu selleks e-pood, broneeringusüsteem või rätseplahendus.",
+      "bullets": [
+        "✔ Kõik ühes",
+        "✔ Täielikult turvatud",
+        "✔ Parim kasutajakogemus",
+        "✔ Täielikult responsiivne"
+      ]
+    },
+
+    "info": {
+      "sectionTitle": "Kuidas me töötame",
+      "blocks": [
+        {
+          "h": "Milliseid tööriistu me kasutame?",
+          "p": "Alustame Figma’s, kus kaardistame kasutajateekonnad ja loome klikitava prototüübi. Seejärel ehitame tänapäevase stackiga — Next.js, Node.js, TypeScript ja Tailwind CSS. Sisuhalduseks kasutame peamiselt headless CMS-e (Sanity, Payload, Medusa) või loome kerge custom CMS-i. Eesmärk: kiire, turvaline ja lihtne hallata ilma arendajata."
+        },
+        {
+          "h": "Miks on see stack hea valik?",
+          "p": "Jõudlus ja SEO vaikimisi (SSR/SSG/ISR), vähem hapraid pluginaid ja tugev turvalisus. Sobib nii väikese kodulehe kui ka suure portaali ehitamiseks, töötab puhtalt API-dega ja hoiab hoolduse etteaimatava. Lihtsalt öeldes: kiirem arendus nüüd, paindlikkus hiljem."
+        },
+        {
+          "h": "Kas see tuleb kallis?",
+          "p": "Sõltub mahust, kuid hind on tihti sarnane sama keerukusega WordPressi projektiga — lihtsalt ilma pluginate ülekülluseta. Küsi tasuta konsultatsiooni ja selget hinnapakkumist. Saame alustada väikselt ja kasvada vastavalt vajadustele."
+        },
+        {
+          "h": "Kas teeme ka WordPressi?",
+          "p": "Kui klient soovib spetsiaalselt WordPressi, siis loomulikult suudame seda kasutada. Kui sinu olemasolev WordPressi leht vajab parandamist või uuendamist — aitame."
+        }
+      ]
+    },
+
+    "features": {
+      "title": "Funktsioonid",
+      "mainHeading": "SEO Optimeerimine",
+      "mainDescription": "Muudame sinu veebilehe kiireks ja otsingus hästi leitavaks, et tuua rohkem kliente.",
+      "mainImageAlt": "Analüütika graafik",
+      "items": [
+        {
+          "title": "PWA funktsionaalsus",
+          "description": "Lisame võimaluse salvestada veebileht rakendusena ja kasutada seda ka offline."
+        },
+        {
+          "title": "Custom lahendus",
+          "description": "Täielikult käsitööna loodud lehed — mitte template'ite peale ehitatud."
+        },
+        {
+          "title": "Statistika & mõõdikud",
+          "description": "Integreerime Google Analyticsi või Matomo, et koguda andmeid ja jälgida tulemusi."
+        }
+      ]
+    },
+
+    "faq": {
+      "title": "Küsimusi? Meil on vastused",
+      "subtitle": "Kõik, mida pead teadma veebidisaini kohta ja rohkemgi veel.",
+      "items": [
+        {
+          "q": "Milline makseviis on mulle parim?",
+          "a": "Kui soovid ühekordset projekti kindla mahuga, sobib tavaliselt ühekordne tasu. Kui eelistad väiksemat riski ja igakuist stabiilsust koos toega, siis on parem kuupõhine plaan. Selgitame mõlemat varianti ja soovitame sobivaima."
+        },
+        {
+          "q": "Kas ma oman kodulehte ka kuupõhise plaani puhul?",
+          "a": "Jah. Sa omad alati oma sisu, domeeni ja ärikriitilist infot. Kuupõhise plaani puhul haldame hostingut, hooldust ja tehnilist poolt teenusena. Kui soovid kunagi lehe mujale viia, aitame selle sujuvalt üle anda."
+        },
+        {
+          "q": "Mis kuulub kuupõhise plaani sisse?",
+          "a": "Tavaliselt hosting, turvauuendused, monitooring, varundus, väikesed sisumuudatused ja tehniline tugi. Suuremad arendused või ümberdisainid hinnastatakse eraldi."
+        },
+        {
+          "q": "Kas ma saan hiljem plaani vahetada?",
+          "a": "Jah. Võid alustada ühekordsest projektist ja hiljem liikuda kuupõhisele hooldusplaanile või vastupidi — vastavalt sellele, kuidas leht areneb."
+        },
+        {
+          "q": "Mis juhtub, kui ma lõpetan kuupõhise plaani?",
+          "a": "Leht jääb aktiivseks kuni makstud perioodi lõpuni. Seejärel lõpetame hostinguteenuse ja toe. Enne lõpetamist aitame vajadusel lehe eksportida või mujale kolida."
+        }
+      ]
+    },
+
+    "whatWeDo": {
+      "kicker": "MIDA ME TEEME",
+      "title": "Mida me ehitame",
+      "subtitle": "Alates kiiretest maandumislehtedest kuni broneerimissüsteemide ja portaalideni – ehitame lahendusi, mis näevad head välja, on kiired ja toetavad päris ärieesmärke.",
+      "items": {
+        "landing": {
+          "title": "Maandumislehed ja avalehed",
+          "text": "Disainime ja arendame kiired, brändiga kooskõlas maandumislehed selgete konversioonieesmärkidega. Pikslitäpne UI, ligipääsetavus ja SEO. Vajad lisasid – hinnakalkulaatorid, päringuvormid, mitmekeelsus või integratsioonid? Teeme ära."
+        },
+        "booking": {
+          "title": "Broneerimissüsteemid",
+          "text": "Broneerimismootorid HoReCa, rendi, tervishoiu, hariduse ja muu jaoks. Reaalajas saadavus, kalendri sünk (Google/Outlook), maksed (Stripe, Montonio), meeldetuletused, deposiidid, mahupiirangud ja admin-liides. API-first, et saaks puhtalt liidestada olemasolevate tööriistadega."
+        },
+        "portals": {
+          "title": "Veebiportaalid",
+          "text": "Kliendiportaalid, intranetid ja partnerite töölauad rollipõhise ligipääsu, töövoogude, failivahetuse, sõnumite ja analüütikaga. Ehitame Next.js peale koos headless CMS-iga (Sanity või Payload) või custom backendiga – turvaline, kiire ja skaleeritav."
+        },
+        "seo": {
+          "title": "SEO ja jõudlus",
+          "text": "Tehniline SEO vaikimisi: Core Web Vitals, SSR/SSG/ISR, structured data (schema.org), sitemapid, redirectid ja selge infoarhitektuur. Aitame ka sisuplaani ja on-page põhiasjadega, et leht mitte ainult ei rankiks, vaid ka konverteeriks."
+        }
+      }
+    }
+  },
+
+  "Ecommerce": {
+    "hero": {
+      "title": "E-poe disain ja arendus",
+      "description": "Aitame sul müüa tooteid või teenuseid kiire ja turvalise e-poe platvormiga. Teeme sinu poe visuaalselt nauditavaks, tehniliselt välgukiireks ja sujuvalt integreerituks sinu äriloogikaga.",
+      "bullets": [
+        "Kiire ja SEO-sõbralik",
+        "Turvalised maksed",
+        "Pakiautomaadid ja kullerid",
+        "Integratsioonid (CMS/ERP)"
+      ]
+    },
+    "howWeBuild": {
+      "title": "Kuidas me sinu e-poe ehitame",
+      "blocks": [
+        {
+          "h": "Stack ja tööriistad",
+          "p": "Alustame Figma prototüübiga ja ehitame Next.js / Node.js / TypeScript / Tailwind stackiga. Sisuhalduseks kasutame headless CMS-i (Sanity / Payload / Medusa) või kerget custom admini. Tulemuseks on kiire, turvaline ja skaleeritav pood – ilma pluginamürata."
+        },
+        {
+          "h": "Maksed ja tarne",
+          "p": "Seome Montonio, Stripe’i, MakeCommerce’i ja muud. Tarne Itella / Omniva / DPD kaudu (pakiautomaadid, kuller, kauplusest järeletulek). E-kirja/SMS kinnitused ja reeglipõhised tarnetasud."
+        },
+        {
+          "h": "SEO, jõudlus ja raportid",
+          "p": "SSR/ISR, puhas markup, schema.org ja Core Web Vitals. Analytics (GA4 / Matomo) koos raportitega, et näha müüki, konversiooni ja katkestamiskohti kassas."
+        },
+        {
+          "h": "Integratsioonid",
+          "p": "Sünkroniseerime tootekataloogi, lao ja tellimused (WMS/ERP/CRM). Webhookid, API-d ja taustaprotsessid – hinnareeglid, kampaaniad ja automatiseeritud e-kirjad."
+        }
+      ]
+    },
+    "apis": {
+      "title": "API-d ja makselahendused",
+      "p1": "Ehitame peamiselt Next.js raamistikule ning CMS-i valime vastavalt sinu vajadustele.",
+      "p2": "Teeme igapäevaselt API-integratsioone – makselahendused, tarnesüsteemid, lao- ja raamatupidamistarkvara, CRM-id ja palju muud."
+    },
+    "features": {
+      "title": "Funktsioonid",
+      "mainHeading": "Kiire checkout ja skaleeritav arhitektuur",
+      "mainDescription": "Optimeeritud ostukorvi- ja maksevoog, mis vähendab katkestamisi. Arhitektuur võimaldab lisada maandumislehti, B2B hinnakirju ja custom funktsioone koos sinu äriga kasvades.",
+      "mainImageAlt": "Kassavoo eelvaade",
+      "items": [
+        {
+          "title": "Makselahendused",
+          "description": "Montonio, Stripe, MakeCommerce, pangalingid. Tagastused ja makseolekud API kaudu."
+        },
+        {
+          "title": "Tarnelahendused",
+          "description": "Itella / Omniva / DPD – pakiautomaadid, kuller, kauplusest järeletulek; nutikad, reeglipõhised tarnetasud."
+        },
+        {
+          "title": "Headless CMS",
+          "description": "Sanity / Payload – tooted, kategooriad, kampaaniad ja maandumislehed ühes mugavas halduses."
+        }
+      ]
+    },
+    "values": {
+      "tiles": [
+        {
+          "h": "B2C ja B2B",
+          "p": "Kliendigruppide põhine hinnastamine, hulgihinnad, kinnitatud kontod, krediidilimiidid, PDF-pakkumised."
+        },
+        {
+          "h": "Müügilehter",
+          "p": "Upsell, seotud tooted, mahajäetud ostukorvi taastamine, kupongid ja segmentimine."
+        },
+        {
+          "h": "Madal hoolduskulu",
+          "p": "Vähem pluginaid – lihtsam uuendada ja skaleerida."
+        }
+      ]
+    },
+    "faq": {
+      "title": "Küsimused e-poe kohta?",
+      "subtitle": "Kõik, mida vajad e-poe valimiseks ja käivitamiseks.",
+      "items": [
+        {
+          "q": "Kas saate mu olemasoleva e-poe üle tuua?",
+          "a": "Jah. Aitame andmete impordiga (tooted, kliendid, tellimused) ja URL-ide säilitamisega SEO jaoks."
+        },
+        {
+          "q": "Milliseid makselahendusi toetate?",
+          "a": "Montonio, Stripe, MakeCommerce ja teised. Valime koos, mis sinu ärile sobib."
+        },
+        {
+          "q": "Kas saate teha B2B hinnad ja kinnitatud kliendid?",
+          "a": "Jah. Teeme kliendigruppidepõhised hinnad, spetsiaalsed hinnakirjad ja eri ligipääsutasemed."
+        },
+        {
+          "q": "Kui kiiresti saame LIVE’i?",
+          "a": "Lihtsam stardilahendus ~2–4 nädalat; keerukamad projektid sõltuvad disainist ja integratsioonidest."
+        },
+        {
+          "q": "Kas hooldusleping on kohustuslik?",
+          "a": "Soovitame seda. Pakume igakuist hooldust, raporteid ja optimiseerimist, et pood püsiks kiire ja turvaline."
+        }
+      ]
+    }
+  },
+    "Mvps": {
+    "hero": {
+      "title": "Startup MVP-d",
+      "description": "Aitame sul ideed kiiresti valideerida. Disainime ja ehitame lean-MVP-d production-valmis Next.js stackiga, et saaksid laivi minna nädalatega – mitte kuudega – ja õppida päris kasutajatelt.",
+      "imageAlt": "MVP maandumislehe eelvaade",
+      "bullets": [
+        "Launch 2–6 nädalaga",
+        "Puhas, skaleeritav kood",
+        "Autentimine, maksed, dashboardid",
+        "CMS & API integratsioonid"
+      ]
+    },
+    "techStrip": {
+      "text": "Kasutame peamiselt Next.js raamistikku ja valime õiged tööriistad vastavalt projektile (Sanity, Payload või Medusa). Stack on valitud nii kiiruse kui ka hilisema paindlikkuse jaoks.",
+      "items": [
+        { "k": "Next.js", "d": "App Router, Server Actions" },
+        { "k": "TypeScript", "d": "Strict by default" },
+        { "k": "Tailwind", "d": "Disainisüsteem valmis" },
+        { "k": "Prisma", "d": "MySQL / Postgres" },
+        { "k": "Auth", "d": "NextAuth / custom" },
+        { "k": "Maksed", "d": "Stripe / Montonio" }
+      ]
+    },
+    "mvpForWhat": {
+      "title": "MVP – milleks?",
+      "body": "Olgu eesmärk investoritele demo tegemine, uue tuluvoolu testimine või võtmefunktsioonide valideerimine varajaste kasutajatega – MVP vähendab riski ja suunab kulud sinna, kus see päriselt midagi õpetab.",
+      "imageAlt": "3D kuubik MVP arhitektuuri illustratsiooniga",
+      "items": [
+        "SaaS dashboardid & admin-tööriistad",
+        "Turuväljakud & töökuulutuste portaalid",
+        "E-poe eksperimendid",
+        "Sisemised platvormid & portaalid"
+      ]
+    },
+    "workProcess": {
+      "title": "Tööprotsess",
+      "steps": [
+        {
+          "t": "Planeeri",
+          "d": "Määratleme MVP mahu ja kõige väiksema funktsionaalsuse, mis tõestab väärtust. User story’d, acceptance-kriteeriumid, verstapostid."
+        },
+        {
+          "t": "Ehita",
+          "d": "Disainime põhilised kasutajavood, ehitame backend'i ja UI, ühendame autentimise, maksed ja CMS-i. Toome projekti stagingusse."
+        },
+        {
+          "t": "Itereeri",
+          "d": "Läheme live’i varajaste kasutajatega, kogume andmeid, parandame kriitilised kohad ja itererime kiiresti päris tagasiside põhjal."
+        }
+      ]
+    },
+    "cta": {
+      "title": "Valmis MVP-d ehitama?",
+      "body": "Räägi meile oma ideest ja must-have funktsioonidest. Pakume välja lean-mahu ja realistliku ajakava."
+    },
+    "faq": {
+      "title": "Küsimusi MVP kohta? Leiame vastused.",
+      "subtitle": "Kõik, mida vajad MVP mahu, ajakava ja tehnilise poole osas.",
+      "items": [
+        {
+          "q": "Kui kiiresti saab MVP live’i?",
+          "a": "Lihtsamad MVP-d 2–4 nädalat. Keerukamad projektid (integratsioonid, mitmerollilised dashboardid) on reeglina 4–8 nädalat."
+        },
+        {
+          "q": "Mis on vaikimisi paketis?",
+          "a": "Autentimine, rollid, CRUD sinu põhientiteetidele, puhas UI, analüütika ja production-valmis deployment."
+        },
+        {
+          "q": "Kes omab koodi?",
+          "a": "Sina. Anname üle privaatse Git repo ja juurdepääsu infrale koos juhenditega, kuidas projekti käitada."
+        },
+        {
+          "q": "Kas saame pärast MVP-d edasi ehitada?",
+          "a": "Jah. Saame jätkata sinu tootemeeskonnana või aidata koodi ja teadmised su enda arendajatele sujuvalt üle anda."
+        },
+        {
+          "q": "Kas aitate ka fundraising pitch’iga?",
+          "a": "Jah – demo-keskkonnad, skriptitud andmed ja investorisõbralikud dashboardid, et näidata potentsiaali ja traction’it."
+        }
+      ]
+    }
+  }
 }
