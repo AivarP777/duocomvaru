@@ -2,8 +2,14 @@
 
 import Image from 'next/image';
 import { Orbitron, Inter } from 'next/font/google';
+<<<<<<< HEAD
 import { Link } from '@/i18n/navigation';
 import { useTranslations } from 'next-intl';
+=======
+import { useTranslations } from 'next-intl';
+// ⚠️ LOCALE-AWARE LINK
+import { Link } from '@/i18n/navigation';
+>>>>>>> 33d6b9f85ac70515ae0c04749d44fd5a6aaecdb3
 
 const orbitron = Orbitron({
   subsets: ['latin'],
@@ -21,9 +27,13 @@ export default function Footer() {
   const t = useTranslations('Footer');
 
   return (
+<<<<<<< HEAD
     <footer
       className={`${orbitron.variable} ${inter.variable} relative w-full bg-black`}
     >
+=======
+    <footer className={`${orbitron.variable} ${inter.variable} relative w-full bg-black`}>
+>>>>>>> 33d6b9f85ac70515ae0c04749d44fd5a6aaecdb3
       {/* ✅ Taustapilt */}
       <div className="absolute inset-0 -z-10 overflow-visible">
         <Image
@@ -67,7 +77,11 @@ export default function Footer() {
             <label className="block">
               <div
                 className="rounded-[20px] md:rounded-[24px] p-[2px] 
+<<<<<<< HEAD
                            bg-[linear-gradient(92.41deg,#717186_0%,#FEFEFE_45.6%,#887AB4_99.61%)]"
+=======
+                 bg-[linear-gradient(92.41deg,#717186_0%,#FEFEFE_45.6%,#887AB4_99.61%)]"
+>>>>>>> 33d6b9f85ac70515ae0c04749d44fd5a6aaecdb3
               >
                 <input
                   type="email"
@@ -75,8 +89,13 @@ export default function Footer() {
                   required
                   placeholder={t('emailPlaceholder')}
                   className="w-full h-12 md:h-[50px] rounded-[18px] md:rounded-[22px] px-4 md:px-5 
+<<<<<<< HEAD
                              bg-black/70 text-white/90 placeholder:text-[#D2D0D0] 
                              outline-none"
+=======
+                   bg-black/70 text-white/90 placeholder:text-[#D2D0D0] 
+                   outline-none"
+>>>>>>> 33d6b9f85ac70515ae0c04749d44fd5a6aaecdb3
                   style={{ fontFamily: 'var(--font-inter)' }}
                 />
               </div>
@@ -85,15 +104,22 @@ export default function Footer() {
             <button
               type="submit"
               className="mt-3 w-full h-12 md:h-[50px] rounded-[18px] md:rounded-[22px]
+<<<<<<< HEAD
                          bg-[#E2DEDE] text-[#2C2C2C] font-[500]"
               style={{ fontFamily: 'var(--font-orbitron)' }}
             >
               {t('sendCta')}
+=======
+               bg-[#E2DEDE] text-[#2C2C2C] font-[500]"
+              style={{ fontFamily: 'var(--font-orbitron)' }}
+            >
+              {t('sendButton')}
+>>>>>>> 33d6b9f85ac70515ae0c04749d44fd5a6aaecdb3
             </button>
           </form>
         </div>
 
-        {/* ===== Desktop nav (ainult desktopil) ===== */}
+        {/* ===== Desktop nav ===== */}
         <nav
           className="hidden md:flex mt-10 md:mt-12 flex-wrap items-center justify-center gap-8 md:gap-12 
                      text-[20px] leading-[25px] font-[500]
@@ -113,6 +139,7 @@ export default function Footer() {
           className="md:hidden mt-8 flex flex-col items-center text-center gap-2 text-sm font-[500] text-[#9A98A7]"
           style={{ fontFamily: 'var(--font-inter)' }}
         >
+<<<<<<< HEAD
           <Link
             href="/privacy"
             className="block px-3 py-1 hover:text-white transition"
@@ -123,6 +150,12 @@ export default function Footer() {
             href="/privacy"
             className="block px-3 py-1 hover:text-white transition"
           >
+=======
+          <Link href="/privacy" className="block px-3 py-1 hover:text-white transition">
+            {t('privacy')}
+          </Link>
+          <Link href="/privacy" className="block px-3 py-1 hover:text-white transition">
+>>>>>>> 33d6b9f85ac70515ae0c04749d44fd5a6aaecdb3
             {t('terms')}
           </Link>
         </div>

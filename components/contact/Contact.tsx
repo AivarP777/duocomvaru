@@ -4,10 +4,13 @@ import Link from "next/link";
 import React, { useState } from "react";
 import { Inter } from "next/font/google";
 import { useSearchParams } from "next/navigation";
+import { useTranslations } from "next-intl";
 
 const inter = Inter({ subsets: ["latin"] });
 
 export default function Contact() {
+  const t = useTranslations("Contact");
+
   // loe ?email= footerist
   const searchParams = useSearchParams();
   const prefillEmail = searchParams.get("email") ?? "";
@@ -16,64 +19,64 @@ export default function Contact() {
   const [status, setStatus] = useState<null | "ok" | "error">(null);
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
-  e.preventDefault();
+    e.preventDefault();
 
-  const formEl = e.currentTarget; // 👈 salvesta kohe viide vormile
+    const formEl = e.currentTarget;
 
-  setLoading(true);
-  setStatus(null);
+    setLoading(true);
+    setStatus(null);
 
-  try {
-    const formData = new FormData(formEl);
+    try {
+      const formData = new FormData(formEl);
 
-    const name = (formData.get("name") ?? "").toString().trim();
-    const email = (formData.get("email") ?? "").toString().trim();
-    const subject = (formData.get("subject") ?? "").toString().trim();
-    const message = (formData.get("message") ?? "").toString().trim();
+      const name = (formData.get("name") ?? "").toString().trim();
+      const email = (formData.get("email") ?? "").toString().trim();
+      const subject = (formData.get("subject") ?? "").toString().trim();
+      const message = (formData.get("message") ?? "").toString().trim();
 
-    const selectedServices: string[] = [];
-    if (formData.get("web")) selectedServices.push("Web Design");
-    if (formData.get("startup")) selectedServices.push("Start Up");
-    if (formData.get("ecom")) selectedServices.push("eCommerce");
-    if (formData.get("apps")) selectedServices.push("Applications");
+      const selectedServices: string[] = [];
+      if (formData.get("web")) selectedServices.push("Web Design");
+      if (formData.get("startup")) selectedServices.push("Start Up");
+      if (formData.get("ecom")) selectedServices.push("eCommerce");
+      if (formData.get("apps")) selectedServices.push("Applications");
 
-    if (!name || !email || !message) {
-      throw new Error("Required fields missing");
+      if (!name || !email || !message) {
+        throw new Error("Required fields missing");
+      }
+
+      const fullMessage =
+        [
+          subject && `Subject: ${subject}`,
+          selectedServices.length > 0 &&
+            `Services: ${selectedServices.join(", ")}`,
+          "",
+          "Message:",
+          message,
+        ]
+          .filter(Boolean)
+          .join("\n");
+
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name,
+          email,
+          message: fullMessage,
+        }),
+      });
+
+      if (!res.ok) throw new Error("Failed to send");
+
+      formEl.reset();
+      setStatus("ok");
+    } catch (err) {
+      console.error("Contact form error:", err);
+      setStatus("error");
+    } finally {
+      setLoading(false);
     }
-
-    const fullMessage =
-      [
-        subject && `Subject: ${subject}`,
-        selectedServices.length > 0 &&
-          `Services: ${selectedServices.join(", ")}`,
-        "",
-        "Message:",
-        message,
-      ]
-        .filter(Boolean)
-        .join("\n");
-
-    const res = await fetch("/api/contact", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        name,
-        email,
-        message: fullMessage,
-      }),
-    });
-
-    if (!res.ok) throw new Error("Failed to send");
-
-    formEl.reset(); // 👈 enam ei kasuta e.currentTarget, vaid formEl
-    setStatus("ok");
-  } catch (err) {
-    console.error("Contact form error:", err);
-    setStatus("error");
-  } finally {
-    setLoading(false);
   }
-}
 
   return (
     <section className="py-10 md:py-16">
@@ -85,16 +88,15 @@ export default function Contact() {
               {/* Pealkirjad */}
               <div className="mb-5">
                 <h1 className="text-white text-[22px] md:text-[24px] font-medium leading-tight">
-                  Have a project in mind?
+                  {t("heading1")}
                 </h1>
                 <h2 className="text-white text-[22px] md:text-[24px] font-semibold leading-tight">
-                  Lets discuss it together.
+                  {t("heading2")}
                 </h2>
                 <p
                   className={`${inter.className} mt-2 text-xs font-medium bg-gradient-to-r from-[#7A7A8A] via-[#BDBDBD] to-[#837C8E] bg-clip-text text-transparent`}
                 >
-                  Powered by Next.js — for speed, stability, and seamless user
-                  journeys
+                  {t("poweredBy")}
                 </p>
               </div>
 
@@ -104,21 +106,25 @@ export default function Contact() {
                 onSubmit={handleSubmit}
               >
                 {/* Name + Email */}
-                <Field id="name" label="Name" placeholder="Your name" />
+                <Field
+                  id="name"
+                  label={t("fieldNameLabel")}
+                  placeholder={t("fieldNamePlaceholder")}
+                />
                 <Field
                   id="email"
                   type="email"
-                  label="Email"
-                  placeholder="you@company.com"
-                  defaultValue={prefillEmail} // 👈 täidame automaatselt
+                  label={t("fieldEmailLabel")}
+                  placeholder={t("fieldEmailPlaceholder")}
+                  defaultValue={prefillEmail}
                 />
 
                 {/* Subject (täislaius) */}
                 <div className="md:col-span-2">
                   <Field
                     id="subject"
-                    label="Subject"
-                    placeholder="Brief subject"
+                    label={t("fieldSubjectLabel")}
+                    placeholder={t("fieldSubjectPlaceholder")}
                   />
                 </div>
 
@@ -126,9 +132,9 @@ export default function Contact() {
                 <div className="md:col-span-2">
                   <TextAreaField
                     id="message"
-                    label="Your message"
+                    label={t("fieldMessageLabel")}
                     rows={5}
-                    placeholder="Write your message..."
+                    placeholder={t("fieldMessagePlaceholder")}
                   />
                 </div>
 
@@ -137,10 +143,10 @@ export default function Contact() {
 
                 {/* Checkbox grid 2x2 */}
                 <div className="md:col-span-2 grid grid-cols-2 gap-y-3">
-                  <Checkbox id="web" label="Web Design" />
-                  <Checkbox id="startup" label="Start Up" />
-                  <Checkbox id="ecom" label="eCommerce" />
-                  <Checkbox id="apps" label="Applications" />
+                  <Checkbox id="web" label={t("serviceWeb")} />
+                  <Checkbox id="startup" label={t("serviceStartup")} />
+                  <Checkbox id="ecom" label={t("serviceEcom")} />
+                  <Checkbox id="apps" label={t("serviceApps")} />
                 </div>
 
                 {/* Terms + Submit */}
@@ -152,9 +158,9 @@ export default function Contact() {
                       className="h-[14px] w-[14px] appearance-none border border-white/30 rounded-[3px] checked:bg-white checked:border-white"
                     />
                     <span>
-                      Agree to our{" "}
+                      {t("termsPrefix")}{" "}
                       <a href="/privacy" className="text-purple-500">
-                        terms and conditions
+                        {t("termsLinkText")}
                       </a>
                     </span>
                   </label>
@@ -164,17 +170,17 @@ export default function Contact() {
                     disabled={loading}
                     className="h-12 rounded-full bg-[#E2DEDE] text-[#2C2C2C] font-medium shadow hover:bg-[#E2DEDE]/90 transition disabled:opacity-60"
                   >
-                    {loading ? "Sending..." : "Send!"}
+                    {loading ? t("buttonSending") : t("buttonSend")}
                   </button>
 
                   {status === "ok" && (
                     <p className="text-xs text-green-400">
-                      Message sent. We’ll get back to you soon.
+                      {t("statusOk")}
                     </p>
                   )}
                   {status === "error" && (
                     <p className="text-xs text-red-400">
-                      Something went wrong. Please try again.
+                      {t("statusError")}
                     </p>
                   )}
                 </div>
@@ -184,9 +190,11 @@ export default function Contact() {
             {/* LEFT: 3 kaarti (📱 order-2, 💻 order-1) */}
             <div className="flex flex-col gap-5 order-2 lg:order-1">
               <CTABox>
-                <h4 className="text-white font-medium">Book Zoom Call</h4>
+                <h4 className="text-white font-medium">
+                  {t("ctaZoomTitle")}
+                </h4>
                 <p className="text-white/80 text-sm">
-                  Choose preferred time for you
+                  {t("ctaZoomDescription")}
                 </p>
                 <Link
                   href="https://calendly.com/duocom"
@@ -199,9 +207,11 @@ export default function Contact() {
               </CTABox>
 
               <CTABox gradient="pink">
-                <h4 className="text-white font-medium">Email Us</h4>
+                <h4 className="text-white font-medium">
+                  {t("ctaEmailTitle")}
+                </h4>
                 <p className="text-white/80 text-sm">
-                  Email us and we reach back less than 24h
+                  {t("ctaEmailDescription")}
                 </p>
                 <a
                   href="mailto:hello@duocom.ee"
@@ -212,9 +222,11 @@ export default function Contact() {
               </CTABox>
 
               <CTABox gradient="teal">
-                <h4 className="text-white font-medium">WhatsApp us</h4>
+                <h4 className="text-white font-medium">
+                  {t("ctaWhatsAppTitle")}
+                </h4>
                 <p className="text-white/80 text-sm">
-                  One of the fastest way to reach us
+                  {t("ctaWhatsAppDescription")}
                 </p>
                 <span className="text-white underline underline-offset-2">
                   +372 5308 7885

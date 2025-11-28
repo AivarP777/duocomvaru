@@ -1,10 +1,9 @@
 import {defineRouting} from 'next-intl/routing';
 
 export const routing = defineRouting({
-  locales: ['et', 'en'],
+  // enne: locales: ['et', 'en'],
+  locales: ['et', 'en', 'ru'],
   defaultLocale: 'et',
-  // kui tahad, et URL-id oleks alati /et/..., /en/..., jäta 'always'
-  // kui tahad, et default locale oleks lihtsalt / (ilma /et), kasuta 'as-needed'
   localePrefix: 'always'
 });
 

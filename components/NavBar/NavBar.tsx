@@ -1,11 +1,12 @@
-'use client';
+"use client";
 
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import React, { useEffect, useRef, useState } from "react";
 import Menu from "./Menu";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { LocaleSwitcher } from "./LocaleSwitcher";
+
 
 export default function NavBar() {
   const [hidden, setHidden] = useState(false);     // peidus kerides alla

@@ -11,11 +11,14 @@ import { routing, type Locale } from "@/i18n/routing";
 
 import etMessages from "@/messages/et.json";
 import enMessages from "@/messages/en.json";
+import ruMessages from "@/messages/ru.json";
 
 const messagesByLocale: Record<Locale, any> = {
   et: etMessages,
   en: enMessages,
+  ru: ruMessages,
 };
+
 
 type Props = {
   children: ReactNode;

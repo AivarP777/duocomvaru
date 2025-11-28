@@ -1,43 +1,36 @@
-'use client';
+"use client";
 
-import React from 'react';
-import Image from 'next/image';
-import { motion } from 'framer-motion';
+import React from "react";
+import Image from "next/image";
+import { motion } from "framer-motion";
+import { useTranslations } from "next-intl";
 
-type Item = { key: string; title: string; text: string; img: string; alt: string };
+type ItemConfig = {
+  key: "landing" | "booking" | "portals" | "seo";
+  img: string;
+  alt: string;
+};
 
-const ITEMS: Item[] = [
+const ITEMS: ItemConfig[] = [
   {
-    key: 'landing',
-    title: 'Landing pages & homepages',
-    text:
-      'We design and ship fast, brand-accurate landing pages with clear conversion goals. Pixel-perfect, accessible, and SEO-ready. Need extras—price calculators, lead forms, multilingual support, or integrations? We’ll wire them in.',
-    img: '/placeholders/landing.png',
-    alt: 'Landing page design preview',
+    key: "landing",
+    img: "/placeholders/landing.png",
+    alt: "Landing page design preview",
   },
   {
-    key: 'booking',
-    title: 'Dynamic booking systems',
-    text:
-      'Booking engines for HoReCa, rentals, healthcare, education, and more. Real-time availability, calendar sync (Google/Outlook), payments (Stripe, Montonio), reminders, deposits, capacity rules, and admin dashboards. API-first, so it connects cleanly to your existing tools.',
-    img: '/placeholders/kalender.png',
-    alt: 'Booking system preview',
+    key: "booking",
+    img: "/placeholders/kalender.png",
+    alt: "Booking system preview",
   },
   {
-    key: 'portals',
-    title: 'Web portals',
-    text:
-      'Client portals, intranets, and partner dashboards with role-based access, workflows, file exchange, messaging, and analytics. Built on Next.js with a headless CMS (Sanity or Payload) or a custom backend—secure, fast, and scalable.',
-    img: '/placeholders/sise.png',
-    alt: 'Portal UI preview',
+    key: "portals",
+    img: "/placeholders/sise.png",
+    alt: "Portal UI preview",
   },
   {
-    key: 'seo',
-    title: 'SEO & performance',
-    text:
-      'Technical SEO by default: Core Web Vitals, SSR/SSG/ISR, structured data (schema.org), sitemaps, redirects, and clean IA. We support content planning and on-page basics to help you rank—and convert.',
-    img: '/placeholders/graph.png',
-    alt: 'SEO metrics preview',
+    key: "seo",
+    img: "/placeholders/graph.png",
+    alt: "SEO metrics preview",
   },
 ];
 
@@ -47,6 +40,12 @@ const rowVariants = {
 };
 
 export default function WhatWeDo() {
+  const t = useTranslations("Websites");
+
+  const kicker = t("whatWeDo.kicker");
+  const title = t("whatWeDo.title");
+  const subtitle = t("whatWeDo.subtitle");
+
   return (
     <section className="relative w-full bg-black text-white py-16 sm:py-20 lg:py-28">
       {/* taustaglow’d – kerged dekoratsioonid */}
@@ -59,14 +58,13 @@ export default function WhatWeDo() {
         {/* Ülemine pealkirjaplokk */}
         <div className="mb-12 sm:mb-14 lg:mb-18 max-w-3xl">
           <p className="text-sm uppercase tracking-[0.18em] text-pink-300/80 mb-3">
-            WHAT WE DO
+            {kicker}
           </p>
           <h2 className="text-3xl sm:text-4xl lg:text-[40px] font-semibold mb-4">
-            What we build
+            {title}
           </h2>
           <p className="text-gray-300 text-[15px] sm:text-[16px] leading-relaxed">
-            From quick launch landing pages to fully custom portals and booking systems, we design
-            and build digital products that look sharp, feel fast, and support real business goals.
+            {subtitle}
           </p>
         </div>
 
@@ -75,12 +73,11 @@ export default function WhatWeDo() {
           {ITEMS.map((item, index) => {
             const isEven = index % 2 === 0;
 
-            const textColClass = isEven
-              ? 'lg:order-1'
-              : 'lg:order-2 lg:pl-10';
-            const imageColClass = isEven
-              ? 'lg:order-2 lg:pl-10'
-              : 'lg:order-1 lg:pr-10';
+            const textColClass = isEven ? "lg:order-1" : "lg:order-2 lg:pl-10";
+            const imageColClass = isEven ? "lg:order-2 lg:pl-10" : "lg:order-1 lg:pr-10";
+
+            const itemTitle = t(`whatWeDo.items.${item.key}.title`);
+            const itemText = t(`whatWeDo.items.${item.key}.text`);
 
             return (
               <motion.div
@@ -96,10 +93,10 @@ export default function WhatWeDo() {
                 <div className="grid gap-5 sm:gap-6 lg:hidden">
                   <div>
                     <p className="text-xs font-mono uppercase tracking-[0.2em] text-gray-400 mb-1.5">
-                      {String(index + 1).padStart(2, '0')}
+                      {String(index + 1).padStart(2, "0")}
                     </p>
                     <h3 className="text-white text-xl sm:text-[22px] font-semibold">
-                      {item.title}
+                      {itemTitle}
                     </h3>
                   </div>
 
@@ -117,7 +114,7 @@ export default function WhatWeDo() {
 
                   <div>
                     <p className="text-gray-300 leading-relaxed text-[15px] sm:text-[16px]">
-                      {item.text}
+                      {itemText}
                     </p>
                   </div>
                 </div>
@@ -127,13 +124,13 @@ export default function WhatWeDo() {
                   {/* TEXT */}
                   <div className={textColClass}>
                     <p className="text-xs font-mono uppercase tracking-[0.2em] text-gray-400 mb-2">
-                      {String(index + 1).padStart(2, '0')}
+                      {String(index + 1).padStart(2, "0")}
                     </p>
                     <h3 className="text-white text-[22px] font-semibold mb-4">
-                      {item.title}
+                      {itemTitle}
                     </h3>
                     <p className="text-gray-300 leading-relaxed text-[16px]">
-                      {item.text}
+                      {itemText}
                     </p>
                   </div>
 
