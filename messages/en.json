@@ -44,6 +44,58 @@
     "mvpDescription": "We build lean, scalable MVPs so you can reach the market quickly and test what really matters"
   },
 
+  "LatestWork": {
+    "title": "Our Latest Work",
+    "projectName": "www.Leigri.ee",
+    "description": "We redesigned and built a new website for Leigri Puukoda, a woodworking company known for high-quality craftsmanship and timeless design. The new site highlights their work through clean visuals, warm tones, and a structure that reflects their precision and reliability. It’s simple, elegant, and fast — making it easy for visitors to explore their portfolio and get inspired by authentic Estonian woodwork.",
+    "cta": "Check Portfolio",
+    "imageAlt": "Leigri Puukoda website mockup on a laptop screen"
+  },
+
+  "WhyUs": {
+    "title": "Why Choose Us?",
+    "card1Title": "We also build internal tools",
+    "card1Body": "Need more than a public site? We create custom intranets to streamline teamwork and organize company processes.",
+    "card1ImageAlt": "Background image representing internal tools and collaboration",
+    "card2Title": "No WordPress. Just Next.js",
+    "card2Body": "We build with Next.js, not outdated templates or plugins. Fast, secure, and fully custom — built to last.",
+    "card2ImageAlt": "Next.js themed background image",
+    "card3Title": "Design-first. Always.",
+    "card3Body": "We don’t just make it work — we make it look great. Every pixel is crafted to match your brand and convert visitors.",
+    "card3ImageAlt": "Design-focused background image",
+    "card4Title": "Clear Communication & Support",
+    "card4Body": "We keep it simple and transparent — fast responses, clear roadmaps, and a partner who cares about outcomes.",
+    "card4ImageAlt": "Background image representing support and communication"
+  },
+
+  "Timeline": {
+    "step1Title": "Discussion and Planning",
+    "step1Description": "Everything starts with a thorough discussion of the client's goals and requirements.",
+    "step2Title": "Design and Mock-Up",
+    "step2Description": "Based on this, our designer creates the initial mock-up.",
+    "step3Title": "Development and MVP",
+    "step3Description": "Development begins in parallel with refining the mock-up. If the client prefers, we can release a lean MVP first.",
+    "step4Title": "Refinement & Feedback",
+    "step4Description": "We adjust based on feedback, refine the details, and keep communication clear at every step.",
+    "step5Title": "Launch and Support",
+    "step5Description": "When everything is ready, we launch — and can also support and improve the project long-term if needed."
+  },
+
+  "Testimonials": {
+    "portfolioTitle": "New Portfolio",
+    "portfolioContent": "“Working with this team has been really smooth and easy. Whenever I want to update something on my website, communication is clear and fast, and they always understand what I’m after. They also share great design suggestions and know how to bring a nice balance between my ideas and their creative input. A great team to build a beautiful website with!”",
+    "gregorName": "Gregor",
+    "gregorCompany": "GregorHargel.com",
+    "ecomTitle": "E-Commerce",
+    "ecomContent": "“Working with DuoCom felt effortless. They understood exactly what we wanted for our shop – clean, warm, and easy to use. Every idea turned into something better than expected. It honestly felt like building something cool with friends who really know their craft.”",
+    "ingaName": "Inga",
+    "ingaCompany": "Puidubutiik",
+    "oldToNewTitle": "From Old to New",
+    "oldToNewContent": "“DuoCom turned our old website into something we’re proud of. It’s modern, simple, and feels like us – just what we needed.”",
+    "meelisName": "Meelis",
+    "meelisCompany": "Leigri Puukoda"
+  },
+
   "ContactPage": {
     "metaTitle": "Contact Us | DuoCom",
     "metaDescription": "Have a project? Contact DuoCom – we build modern Next.js platforms across Europe.",
@@ -59,7 +111,6 @@
     "heading1": "Have a project in mind?",
     "heading2": "Let’s discuss it together.",
     "poweredBy": "Powered by Next.js — for speed, stability, and seamless user journeys.",
-
     "fieldNameLabel": "Name",
     "fieldNamePlaceholder": "Your name",
     "fieldEmailLabel": "Email",
@@ -68,27 +119,20 @@
     "fieldSubjectPlaceholder": "Brief subject",
     "fieldMessageLabel": "Your message",
     "fieldMessagePlaceholder": "Write your message...",
-
     "serviceWeb": "Web Design",
     "serviceStartup": "Start-up / MVP",
     "serviceEcom": "E-commerce",
     "serviceApps": "Applications",
-
     "termsPrefix": "Agree to our",
     "termsLinkText": "terms and conditions",
-
     "buttonSend": "Send!",
     "buttonSending": "Sending...",
-
     "statusOk": "Message sent. We’ll get back to you soon.",
     "statusError": "Something went wrong. Please try again.",
-
     "ctaZoomTitle": "Book a Zoom call",
     "ctaZoomDescription": "Choose a time that works for you",
-
     "ctaEmailTitle": "Email Us",
     "ctaEmailDescription": "We usually reply within 24 hours",
-
     "ctaWhatsAppTitle": "WhatsApp us",
     "ctaWhatsAppDescription": "One of the fastest ways to reach us"
   },
@@ -140,30 +184,25 @@
 
   "About": {
     "title": "About Us",
-
     "tabs": {
       "duocom": "Company",
       "developer": "Developer",
       "uiux": "Designer"
     },
-
     "buttons": {
       "talk": "Let’s Talk",
       "portfolio": "Portfolio"
     },
-
     "duocom": {
       "name": "DuoCom",
       "role": "Software Company",
       "text": "Duocom is a two-person studio where designer and developer work side-by-side. We plan, design, and build fast, clean websites — from landing pages and portfolios to full e-commerce and custom solutions. Our focus is on clear structure, sensible tech stacks, and results you can measure, not just pretty mock-ups."
     },
-
     "developer": {
       "name": "Erik Ernits",
       "role": "Full Stack",
       "text": "I turn product ideas into reliable, fast web apps. Strong focus on DX, performance budgets and thoughtful abstractions. Typescript, React/Next, testing-first mindset."
     },
-
     "uiux": {
       "name": "Aivar Ploom",
       "role": "UI/UX & Frontend",
@@ -182,7 +221,6 @@
         "✔ All responsive"
       ]
     },
-
     "info": {
       "sectionTitle": "How we work",
       "blocks": [
@@ -204,7 +242,6 @@
         }
       ]
     },
-
     "features": {
       "title": "Features",
       "mainHeading": "SEO Optimization",
@@ -225,7 +262,6 @@
         }
       ]
     },
-
     "faq": {
       "title": "Got any questions? We have answers",
       "subtitle": "Everything you need to know about web design and more.",
@@ -252,7 +288,6 @@
         }
       ]
     },
-
     "whatWeDo": {
       "kicker": "WHAT WE DO",
       "title": "What we build",
@@ -378,7 +413,8 @@
       ]
     }
   },
-   "Mvps": {
+
+  "Mvps": {
     "hero": {
       "title": "Startup MVPs",
       "description": "Validate your idea fast. We design and build lean MVPs with a production-grade Next.js stack, so you can ship in weeks — not months — and learn from real users.",
@@ -460,6 +496,7 @@
       ]
     }
   },
+
   "Footer": {
     "headlineLine1": "Stay Connected &",
     "headlineLine2": "let us know your idea!",
@@ -470,13 +507,13 @@
     "navAbout": "About",
     "navContact": "Contact",
     "privacy": "Privacy Policy",
-    "terms": "Terms of use",
-    "copyright": "All rights reserved {{year}} copyright"
+    "terms": "Terms of Use",
+    "copyright": "All rights reserved {year} copyright"
   },
-    "Privacy": {
+
+  "Privacy": {
     "title": "Privacy Policy",
     "effective": "Effective Date",
-
     "toc": {
       "who": "Who We Are",
       "collect": "1. Information We Collect",
@@ -486,23 +523,19 @@
       "rights": "5. Your Rights",
       "contact": "Contact Us"
     },
-
     "whoWeAre": "Duolution OÜ (“we”, “our company”, or “us”) is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website.",
-
     "section1": {
       "title": "1. Information We Collect",
       "p1": "Personal data: name, email address, contact details.",
       "p2": "Usage data: pages visited, time on site, browser type, IP address.",
       "p3": "Cookies: used to enhance your experience. You can disable them in browser settings."
     },
-
     "section2": {
       "title": "2. How We Use Your Information",
       "p1": "To provide and improve our website services.",
       "p2": "To communicate with you and send updates.",
       "p3": "To monitor and analyze website performance."
     },
-
     "section3": {
       "title": "3. Sharing Your Information",
       "intro": "We do not sell or rent your personal information.",
@@ -510,12 +543,10 @@
       "p2": "Legal authorities if required by law.",
       "p3": "Business partners with your consent."
     },
-
     "section4": {
       "title": "4. Data Security",
       "text": "We use encryption, firewalls, and modern security technology to protect your personal data."
     },
-
     "section5": {
       "title": "5. Your Rights",
       "p1": "Access: request your stored personal data.",
@@ -523,14 +554,10 @@
       "p3": "Deletion: request deletion of your personal information.",
       "note": "To exercise your rights, please contact us using the details below."
     },
-
     "contact": {
       "title": "Contact Us",
       "text": "If you have questions about this Privacy Policy, contact us:"
     },
-
     "footer": "We may update this Privacy Policy. Changes will appear on this page."
   }
 }
-
-

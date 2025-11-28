@@ -2,8 +2,7 @@
 
 import Image from 'next/image';
 import { Orbitron, Inter } from 'next/font/google';
-import { useTranslations } from 'next-intl';
-// ⚠️ LOCALE-AWARE LINK
+import { useTranslations, useLocale } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 
 const orbitron = Orbitron({
@@ -11,6 +10,7 @@ const orbitron = Orbitron({
   weight: ['400', '500', '600', '700'],
   variable: '--font-orbitron',
 });
+
 const inter = Inter({
   subsets: ['latin'],
   weight: ['400', '500', '600'],
@@ -20,10 +20,11 @@ const inter = Inter({
 export default function Footer() {
   const year = new Date().getFullYear();
   const t = useTranslations('Footer');
+  const locale = useLocale();
 
   return (
     <footer className={`${orbitron.variable} ${inter.variable} relative w-full bg-black`}>
-      {/* ✅ Taustapilt */}
+      {/* Taustapilt */}
       <div className="absolute inset-0 -z-10 overflow-visible">
         <Image
           src="/backgrounds/eclipse.jpg"
@@ -60,7 +61,7 @@ export default function Footer() {
 
           <form
             method="get"
-            action="/contact"
+            action={`/${locale}/contact`}
             className="w-full md:w-[380px] justify-self-center md:justify-self-end"
           >
             <label className="block">
@@ -92,7 +93,7 @@ export default function Footer() {
           </form>
         </div>
 
-        {/* ===== Desktop nav ===== */}
+        {/* Desktop nav */}
         <nav
           className="hidden md:flex mt-10 md:mt-12 flex-wrap items-center justify-center gap-8 md:gap-12 
                      text-[20px] leading-[25px] font-[500]
@@ -101,32 +102,40 @@ export default function Footer() {
           style={{ fontFamily: 'var(--font-orbitron)' }}
           aria-label="Footer"
         >
-          <Link href="/">{t('navHome')}</Link>
-          <Link href="/clients">{t('navPortfolio')}</Link>
-          <Link href="/about">{t('navAbout')}</Link>
-          <Link href="/contact">{t('navContact')}</Link>
+          <Link href="/" locale={locale}>{t('navHome')}</Link>
+          <Link href="/clients" locale={locale}>{t('navPortfolio')}</Link>
+          <Link href="/about" locale={locale}>{t('navAbout')}</Link>
+          <Link href="/contact" locale={locale}>{t('navContact')}</Link>
         </nav>
 
-        {/* ===== Poliitika lingid: mobiil ===== */}
+        {/* Poliitika lingid: mobiil */}
         <div
           className="md:hidden mt-8 flex flex-col items-center text-center gap-2 text-sm font-[500] text-[#9A98A7]"
           style={{ fontFamily: 'var(--font-inter)' }}
         >
-          <Link href="/privacy" className="block px-3 py-1 hover:text-white transition">
+          <Link
+            href="/privacy"
+            locale={locale}
+            className="block px-3 py-1 hover:text-white transition"
+          >
             {t('privacy')}
           </Link>
-          <Link href="/privacy" className="block px-3 py-1 hover:text-white transition">
+          <Link
+            href="/terms"
+            locale={locale}
+            className="block px-3 py-1 hover:text-white transition"
+          >
             {t('terms')}
           </Link>
         </div>
 
-        {/* ===== Poliitika lingid: desktop ===== */}
+        {/* Poliitika lingid: desktop */}
         <div
           className="hidden md:flex mt-8 items-center justify-center gap-8 text-[15px] leading-[18px] font-[500] text-[#717186]"
           style={{ fontFamily: 'var(--font-inter)' }}
         >
-          <Link href="/privacy">{t('privacy')}</Link>
-          <Link href="/privacy">{t('terms')}</Link>
+          <Link href="/privacy" locale={locale}>{t('privacy')}</Link>
+          <Link href="/terms" locale={locale}>{t('terms')}</Link>
         </div>
 
         {/* Copyright */}
