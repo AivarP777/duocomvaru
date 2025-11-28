@@ -578,5 +578,13 @@
       "text": "Kui sul on küsimusi, võta meiega ühendust:"
     },
     "footer": "Võime privaatsuspoliitikat uuendada. Muudatused avaldatakse siin."
-  }
+  },
+  "About": {
+  "title": "Päris arendajad",
+  "subtitle": "Ei mingeid jamasid.",
+  "bodyPart1": "DuoComis ühendame puhta disaini ja läbimõeldud tehnoloogia, et luua veebilehti, mis pole mitte ainult visuaalselt tugevad, vaid ka kiired, mobiilisõbralikud ja sinu ärieesmärkide järgi kohandatud.",
+  "bodyPart2": "Oled kas päris alguses või uuendad vana ja väsinud lehte — aitame sul visiooni muuta toimivaks veebiks, mis jätab hea mulje ja toob tulemusi.",
+  "bodyPart3": "Oleme väike, fokusseeritud tiim — disainer ja arendaja — kes töötab klientidega tihedalt koos, et luua kaasaegseid, kasutajasõbralikke veebilehti, mis paistavad silma ja töötavad päriselt."
+}
+
 }
