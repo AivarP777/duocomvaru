@@ -32,7 +32,7 @@ const BASES: Record<
   ProjectType,
   { base: number; baseDays: number; title: string }
 > = {
-  landing: { base: 900, baseDays: 7, title: "Landing Page" },
+  landing: { base: 900, baseDays: 7, title: "Sihtleht" },
   business: { base: 1800, baseDays: 14, title: "Ärikoduleht" },
   ecommerce: { base: 2800, baseDays: 18, title: "E-pood" },
   // numbreid me tegelikult ei kasuta startupi puhul kalkulatsioonis,
@@ -364,7 +364,7 @@ export default function PriceCalculatorEt() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
             {(
               [
-                { key: "landing", label: "Landing Page" },
+                { key: "landing", label: "Sihtleht" },
                 { key: "business", label: "Ärikoduleht" },
                 { key: "ecommerce", label: "E-pood" },
                 { key: "startup", label: "Start-up MVP" },
@@ -653,7 +653,7 @@ export default function PriceCalculatorEt() {
               {/* nupp all */}
               <div className="mt-auto pt-2">
                 <Link
-                  href={`/contact?subject=${encodeURIComponent(
+                  href={`/et/contact?subject=${encodeURIComponent(
                     `${BASES[type].title} — hinnapakkumine`
                   )}&budget=${total}`}
                   className="w-full inline-flex items-center justify-center px-5 py-3 rounded-full bg-white text-[#0B0A10] font-medium shadow hover:bg-white/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B89EFF] transition"

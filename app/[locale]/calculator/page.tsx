@@ -1,18 +1,17 @@
-// app/kalkukas/page.tsx
+// app/[locale]/calculator/page.tsx
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { getCalcData } from "@/lib/getCalcData";
 import PriceCalculatorByLocale from "@/components/PriceCalculatorByLocale";
 
-// Uuenda sisu iga 60s (ISR).
 export const revalidate = 60;
 
 export async function generateMetadata(): Promise<Metadata> {
   const title = "Price Calculator | DuoCom";
   const description =
     "Vali e-pood või koduleht, lisa moodulid ja näe kohe hinda ning ajakulu. Build estimate with our interactive price calculator.";
-  const url = "https://duocom.ee/kalkukas";
+  const url = "https://duocom.ee/calculator";
   const ogImage = "https://duocom.ee/backgrounds/calculator-og.png";
 
   return {
@@ -37,7 +36,9 @@ export async function generateMetadata(): Promise<Metadata> {
       url,
       siteName: "DuoCom",
       type: "website",
-      images: [{ url: ogImage, width: 1200, height: 630, alt: "Price Calculator" }],
+      images: [
+        { url: ogImage, width: 1200, height: 630, alt: "Price Calculator" },
+      ],
     },
     twitter: {
       card: "summary_large_image",
@@ -50,7 +51,7 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default async function Page() {
+export default async function CalculatorPage() {
   let data;
   try {
     data = await getCalcData();

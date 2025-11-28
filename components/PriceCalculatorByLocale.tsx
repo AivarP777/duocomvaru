@@ -1,20 +1,19 @@
+// components/PriceCalculatorByLocale.tsx
 "use client";
 
 import { useLocale } from "next-intl";
 import type { Locale } from "@/i18n/routing";
 
-// kõik kolm faili on samas /components kaustas → suhtelised importid
 import PriceCalculatorEt from "./PriceCalculatorEt";
 import PriceCalculatorEn from "./PriceCalculatorEn";
+import PriceCalculatorRu from "./PriceCalculatorRu";
 
 export default function PriceCalculatorByLocale() {
   const locale = useLocale() as Locale;
 
-  // ET → eestikeelne kalkulaator
-  if (locale === "et") {
-    return <PriceCalculatorEt />;
-  }
+  if (locale === "et") return <PriceCalculatorEt />;
+  if (locale === "ru") return <PriceCalculatorRu />;
 
-  // EN ja muu → ingliskeelne kalkulaator
+  // default EN
   return <PriceCalculatorEn />;
 }

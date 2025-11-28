@@ -404,7 +404,7 @@ export default function PriceCalculator() {
               {/* Button pinned bottom */}
               <div className="mt-auto pt-2">
                 <Link
-                  href={`/contact?subject=${encodeURIComponent(BASES[type].title + ' — Quote')}&budget=${total}`}
+                  href={`/en/contact?subject=${encodeURIComponent(BASES[type].title + ' — Quote')}&budget=${total}`}
                   className="w-full inline-flex items-center justify-center px-5 py-3 rounded-full bg-white text-[#0B0A10] font-medium shadow hover:bg-white/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B89EFF] transition"
                 >
                   Let’s Talk
