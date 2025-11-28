@@ -459,5 +459,77 @@
         }
       ]
     }
-  }
+  },
+  "Footer": {
+    "headlineLine1": "Hoia meiega ühendust",
+    "headlineLine2": "ja jaga oma ideed!",
+    "emailPlaceholder": "Sisesta oma e-posti aadress",
+    "sendButton": "Saada",
+    "navHome": "Avaleht",
+    "navPortfolio": "Portfoolio",
+    "navAbout": "Meist",
+    "navContact": "Kontakt",
+    "privacy": "Privaatsustingimused",
+    "terms": "Kasutustingimused",
+    "copyright": "Kõik õigused kaitstud {{year}}"
+  },
+  "Privacy": {
+  "title": "Privaatsuspoliitika",
+  "effective": "Jõustumiskuupäev",
+
+  "toc": {
+    "who": "Kes me oleme",
+    "collect": "1. Millist infot me kogume",
+    "use": "2. Kuidas me infot kasutame",
+    "share": "3. Kuidas me infot jagame",
+    "security": "4. Andmete turvalisus",
+    "rights": "5. Sinu õigused",
+    "contact": "Kontakt"
+  },
+
+  "whoWeAre": "Duolution OÜ („meie“ või „ettevõte“) on pühendunud sinu privaatsuse kaitsmisele. See poliitika selgitab, kuidas me kogume, kasutame ja kaitseme sinu andmeid meie veebilehel.",
+
+  "section1": {
+    "title": "1. Millist infot me kogume",
+    "p1": "Isikuandmed: nimi, e-post, kontaktinfo.",
+    "p2": "Kasutusandmed: külastatud lehed, aeg lehel, brauser, IP-aadress.",
+    "p3": "Küpsised: kasutame kasutuskogemuse parandamiseks."
+  },
+
+  "section2": {
+    "title": "2. Kuidas me infot kasutame",
+    "p1": "Teenuse pakkumiseks ja täiustamiseks.",
+    "p2": "Sinu teavitamiseks ja suhtluseks.",
+    "p3": "Veebilehe kasutuse analüüsimiseks."
+  },
+
+  "section3": {
+    "title": "3. Kuidas me infot jagame",
+    "intro": "Me ei müü ega rendi sinu andmeid.",
+    "p1": "Teenusepakkujatele, kes aitavad veebilehte hallata.",
+    "p2": "Õigusorganitele, kui seadus seda nõuab.",
+    "p3": "Partneritele sinu nõusolekul."
+  },
+
+  "section4": {
+    "title": "4. Andmete turvalisus",
+    "text": "Kasutame krüptimist, tulemüüre ja kaasaegseid turvatehnoloogiaid sinu andmete kaitsmiseks."
+  },
+
+  "section5": {
+    "title": "5. Sinu õigused",
+    "p1": "Juurdepääs sinu andmetele.",
+    "p2": "Andmete parandamine.",
+    "p3": "Andmete kustutamise nõudmine.",
+    "note": "Õiguste kasutamiseks võta meiega ühendust."
+  },
+
+  "contact": {
+    "title": "Kontakt",
+    "text": "Kui sul on küsimusi, võta meiega ühendust:"
+  },
+
+  "footer": "Võime privaatsuspoliitikat uuendada. Muudatused avaldatakse siin."
+}
+
 }

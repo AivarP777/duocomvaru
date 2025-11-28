@@ -1,6 +1,6 @@
 // next-intl.config.js
 module.exports = {
-  locales: ['et', 'en'],
+  locales: ['et', 'en', 'ru'],
   defaultLocale: 'et',
-  localePrefix: 'always' // või 'as-needed'
+  localePrefix: 'always'
 };

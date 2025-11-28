@@ -1,8 +1,10 @@
 'use client';
 
-import Link from 'next/link';
 import Image from 'next/image';
 import { Orbitron, Inter } from 'next/font/google';
+import { useTranslations } from 'next-intl';
+// ⚠️ LOCALE-AWARE LINK
+import { Link } from '@/i18n/navigation';
 
 const orbitron = Orbitron({
   subsets: ['latin'],
@@ -17,10 +19,10 @@ const inter = Inter({
 
 export default function Footer() {
   const year = new Date().getFullYear();
+  const t = useTranslations('Footer');
 
   return (
     <footer className={`${orbitron.variable} ${inter.variable} relative w-full bg-black`}>
-
       {/* ✅ Taustapilt */}
       <div className="absolute inset-0 -z-10 overflow-visible">
         <Image
@@ -41,7 +43,6 @@ export default function Footer() {
       <div className="h-px w-full bg-gradient-to-r from-black via-[#616161] to-black" />
 
       <div className="relative mx-auto w-full max-w-[1200px] px-4 md:px-8 py-8 md:py-15">
-        
         {/* Pealkiri + e-maili rida */}
         <div className="grid grid-cols-1 md:grid-cols-[1fr_auto] items-center gap-6 md:gap-10 mb-10 md:mb-25">
           <h2
@@ -52,45 +53,46 @@ export default function Footer() {
                        bg-clip-text text-transparent select-none"
             style={{ fontFamily: 'var(--font-orbitron)' }}
           >
-            Stay Connected &<br className="hidden sm:block" />
-            <span className="align-baseline">get us know your idea!</span>
+            {t('headlineLine1')}
+            <br className="hidden sm:block" />
+            <span className="align-baseline">{t('headlineLine2')}</span>
           </h2>
 
           <form
-  method="get"
-  action="/contact"
-  className="w-full md:w-[380px] justify-self-center md:justify-self-end"
->
-  <label className="block">
-    <div
-      className="rounded-[20px] md:rounded-[24px] p-[2px] 
+            method="get"
+            action="/contact"
+            className="w-full md:w-[380px] justify-self-center md:justify-self-end"
+          >
+            <label className="block">
+              <div
+                className="rounded-[20px] md:rounded-[24px] p-[2px] 
                  bg-[linear-gradient(92.41deg,#717186_0%,#FEFEFE_45.6%,#887AB4_99.61%)]"
-    >
-      <input
-        type="email"
-        name="email"               // 👈 OLULINE
-        required
-        placeholder="Enter Your Email"
-        className="w-full h-12 md:h-[50px] rounded-[18px] md:rounded-[22px] px-4 md:px-5 
+              >
+                <input
+                  type="email"
+                  name="email"
+                  required
+                  placeholder={t('emailPlaceholder')}
+                  className="w-full h-12 md:h-[50px] rounded-[18px] md:rounded-[22px] px-4 md:px-5 
                    bg-black/70 text-white/90 placeholder:text-[#D2D0D0] 
                    outline-none"
-        style={{ fontFamily: 'var(--font-inter)' }}
-      />
-    </div>
-  </label>
+                  style={{ fontFamily: 'var(--font-inter)' }}
+                />
+              </div>
+            </label>
 
-  <button
-    type="submit"
-    className="mt-3 w-full h-12 md:h-[50px] rounded-[18px] md:rounded-[22px]
+            <button
+              type="submit"
+              className="mt-3 w-full h-12 md:h-[50px] rounded-[18px] md:rounded-[22px]
                bg-[#E2DEDE] text-[#2C2C2C] font-[500]"
-    style={{ fontFamily: 'var(--font-orbitron)' }}
-  >
-    Send!
-  </button>
-</form>
+              style={{ fontFamily: 'var(--font-orbitron)' }}
+            >
+              {t('sendButton')}
+            </button>
+          </form>
         </div>
 
-        {/* ===== Desktop nav (ainult desktopil) ===== */}
+        {/* ===== Desktop nav ===== */}
         <nav
           className="hidden md:flex mt-10 md:mt-12 flex-wrap items-center justify-center gap-8 md:gap-12 
                      text-[20px] leading-[25px] font-[500]
@@ -99,10 +101,10 @@ export default function Footer() {
           style={{ fontFamily: 'var(--font-orbitron)' }}
           aria-label="Footer"
         >
-          <Link href="/">Home</Link>
-          <Link href="/clients">Portfolio</Link>
-          <Link href="/about">About</Link>
-          <Link href="/contact">Contact</Link>
+          <Link href="/">{t('navHome')}</Link>
+          <Link href="/clients">{t('navPortfolio')}</Link>
+          <Link href="/about">{t('navAbout')}</Link>
+          <Link href="/contact">{t('navContact')}</Link>
         </nav>
 
         {/* ===== Poliitika lingid: mobiil ===== */}
@@ -110,9 +112,12 @@ export default function Footer() {
           className="md:hidden mt-8 flex flex-col items-center text-center gap-2 text-sm font-[500] text-[#9A98A7]"
           style={{ fontFamily: 'var(--font-inter)' }}
         >
-          <Link href="/privacy" className="block px-3 py-1 hover:text-white transition">Privacy Policy</Link>
-          <Link href="/privacy" className="block px-3 py-1 hover:text-white transition">Terms of use</Link>
-          
+          <Link href="/privacy" className="block px-3 py-1 hover:text-white transition">
+            {t('privacy')}
+          </Link>
+          <Link href="/privacy" className="block px-3 py-1 hover:text-white transition">
+            {t('terms')}
+          </Link>
         </div>
 
         {/* ===== Poliitika lingid: desktop ===== */}
@@ -120,9 +125,8 @@ export default function Footer() {
           className="hidden md:flex mt-8 items-center justify-center gap-8 text-[15px] leading-[18px] font-[500] text-[#717186]"
           style={{ fontFamily: 'var(--font-inter)' }}
         >
-          <Link href="/privacy">Privacy Policy</Link>
-          <Link href="/privacy">Terms of use</Link>
-          
+          <Link href="/privacy">{t('privacy')}</Link>
+          <Link href="/privacy">{t('terms')}</Link>
         </div>
 
         {/* Copyright */}
@@ -130,7 +134,7 @@ export default function Footer() {
           className="mt-6 text-center text-sm md:text-[15px] leading-[18px] font-[500] text-[#717186]"
           style={{ fontFamily: 'var(--font-inter)' }}
         >
-          All rights reserved {year} copyright
+          {t('copyright', { year })}
         </div>
       </div>
     </footer>

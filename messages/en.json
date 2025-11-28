@@ -459,6 +459,78 @@
         }
       ]
     }
+  },
+  "Footer": {
+    "headlineLine1": "Stay Connected &",
+    "headlineLine2": "let us know your idea!",
+    "emailPlaceholder": "Enter Your Email",
+    "sendButton": "Send!",
+    "navHome": "Home",
+    "navPortfolio": "Portfolio",
+    "navAbout": "About",
+    "navContact": "Contact",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of use",
+    "copyright": "All rights reserved {{year}} copyright"
+  },
+    "Privacy": {
+    "title": "Privacy Policy",
+    "effective": "Effective Date",
+
+    "toc": {
+      "who": "Who We Are",
+      "collect": "1. Information We Collect",
+      "use": "2. How We Use Your Information",
+      "share": "3. Sharing Your Information",
+      "security": "4. Data Security",
+      "rights": "5. Your Rights",
+      "contact": "Contact Us"
+    },
+
+    "whoWeAre": "Duolution OÜ (“we”, “our company”, or “us”) is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website.",
+
+    "section1": {
+      "title": "1. Information We Collect",
+      "p1": "Personal data: name, email address, contact details.",
+      "p2": "Usage data: pages visited, time on site, browser type, IP address.",
+      "p3": "Cookies: used to enhance your experience. You can disable them in browser settings."
+    },
+
+    "section2": {
+      "title": "2. How We Use Your Information",
+      "p1": "To provide and improve our website services.",
+      "p2": "To communicate with you and send updates.",
+      "p3": "To monitor and analyze website performance."
+    },
+
+    "section3": {
+      "title": "3. Sharing Your Information",
+      "intro": "We do not sell or rent your personal information.",
+      "p1": "Service providers assisting with operations.",
+      "p2": "Legal authorities if required by law.",
+      "p3": "Business partners with your consent."
+    },
+
+    "section4": {
+      "title": "4. Data Security",
+      "text": "We use encryption, firewalls, and modern security technology to protect your personal data."
+    },
+
+    "section5": {
+      "title": "5. Your Rights",
+      "p1": "Access: request your stored personal data.",
+      "p2": "Correction: fix inaccurate or incomplete data.",
+      "p3": "Deletion: request deletion of your personal information.",
+      "note": "To exercise your rights, please contact us using the details below."
+    },
+
+    "contact": {
+      "title": "Contact Us",
+      "text": "If you have questions about this Privacy Policy, contact us:"
+    },
+
+    "footer": "We may update this Privacy Policy. Changes will appear on this page."
   }
 }
+
 
