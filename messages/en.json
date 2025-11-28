@@ -39,5 +39,76 @@
     "ecomDescription": "Fast, stylish eCommerce sites built to convert and keep customers coming back",
     "mvpTitle": "Startup MVPs that launch fast",
     "mvpDescription": "We build lean, scalable MVPs to get your idea to market quickly and test what really matters"
+  },
+   "About": {
+    "title": "Real developers",
+    "subtitle": "No Bullsh*it",
+    "bodyPart1": "At DuoCom, we combine clean design with smart technology to create websites that are not just visually striking, but also fast, responsive, and tailored to your goals.",
+    "bodyPart2": "Whether you're starting fresh or updating an outdated site, we help turn your vision into a powerful online presence.",
+    "bodyPart3": "We're a small, focused team of a designer and a developer, working closely with clients to build modern, user-friendly websites that stand out and deliver results."
+  },
+   "LatestWork": {
+    "title": "Our Latest Work",
+    "projectName": "www.Leigri.ee",
+    "description": "We redesigned and built a new website for Leigri Puukoda, a woodworking company known for high-quality craftsmanship and timeless design. The new site highlights their work through clean visuals, warm tones, and a structure that reflects their precision and reliability. It’s simple, elegant, and fast — making it easy for visitors to explore their portfolio and get inspired by authentic Estonian woodwork.",
+    "cta": "Check Portfolio",
+    "imageAlt": "Leigri Puukoda website mockup on a laptop screen"
+  },
+   "WhyUs": {
+    "title": "Why Choose Us?",
+    "card1Title": "We also build internal tools",
+    "card1Body": "Need more than a public site? We create custom intranets to streamline teamwork and organize company processes.",
+    "card1ImageAlt": "Background image representing internal tools and collaboration",
+    "card2Title": "No WordPress. Just Next.js",
+    "card2Body": "We build with Next.js, not outdated templates or plugins. Fast, secure, and fully custom — built to last.",
+    "card2ImageAlt": "Next.js themed background image",
+    "card3Title": "Design-first. Always.",
+    "card3Body": "We don’t just make it work — we make it look great. Every pixel is crafted to match your brand and convert visitors.",
+    "card3ImageAlt": "Design-focused background image",
+    "card4Title": "Clear Communication & Support",
+    "card4Body": "We keep it simple and transparent — fast responses, clear roadmaps, and a partner who cares about outcomes.",
+    "card4ImageAlt": "Background image representing support and communication"
+  },
+    "Timeline": {
+    "step1Title": "Discussion and Planning",
+    "step1Description": "Everything starts with a thorough discussion of the client's goals and requirements.",
+    "step2Title": "Design and Mock-Up",
+    "step2Description": "Based on this, our designer creates the initial mock-up.",
+    "step3Title": "Development and MVP",
+    "step3Description": "Development begins in parallel with refining the mock-up. If the client prefers, we can release a lean MVP first.",
+    "step4Title": "Refinement & Feedback",
+    "step4Description": "We adjust based on feedback, refine the details, and keep communication clear at every step.",
+    "step5Title": "Launch and Support",
+    "step5Description": "When everything is ready, we launch — and can also support and improve the project long-term if needed."
+  },
+   "Testimonials": {
+    "portfolioTitle": "New Portfolio",
+    "portfolioContent": "“Working with this team has been really smooth and easy. Whenever I want to update something on my website, communication is clear and fast, and they always understand what I’m after. They also share great design suggestions and know how to bring a nice balance between my ideas and their creative input. A great team to build a beautiful website with!”",
+    "gregorName": "Gregor",
+    "gregorCompany": "GregorHargel.com",
+
+    "ecomTitle": "E-Commerce",
+    "ecomContent": "“Working with DuoCom felt effortless. They understood exactly what we wanted for our shop – clean, warm, and easy to use. Every idea turned into something better than expected. It honestly felt like building something cool with friends who really know their craft.”",
+    "ingaName": "Inga",
+    "ingaCompany": "Puidubutiik",
+
+    "oldToNewTitle": "From Old to New",
+    "oldToNewContent": "“DuoCom turned our old website into something we’re proud of. It’s modern, simple, and feels like us – just what we needed.”",
+    "meelisName": "Meelis",
+    "meelisCompany": "Leigri Puukoda"
+  },
+   "Footer": {
+    "headlineLine1": "Stay Connected &",
+    "headlineLine2": "get us know your idea!",
+    "emailPlaceholder": "Enter Your Email",
+    "sendCta": "Send!",
+    "footerNavAria": "Footer navigation",
+    "navHome": "Home",
+    "navPortfolio": "Portfolio",
+    "navAbout": "About",
+    "navContact": "Contact",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Use",
+    "copyright": "All rights reserved {year} copyright"
   }
 }

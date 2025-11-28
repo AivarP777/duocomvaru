@@ -1,8 +1,13 @@
-import React from 'react'
-import Image from 'next/image'
-import Link from 'next/link'
+'use client';
+
+import React from "react";
+import Image from "next/image";
+import { Link } from "@/i18n/navigation";
+import { useTranslations } from "next-intl";
 
 function LatestWork() {
+  const t = useTranslations("LatestWork");
+
   return (
     <section className="relative overflow-hidden px-6 py-16 md:px-12 lg:py-24 lg:px-24">
       {/* vasak pehme taust */}
@@ -13,7 +18,7 @@ function LatestWork() {
       {/* pealkiri */}
       <div className="mb-0 lg:-mb-25 text-center">
         <h2 className="text-4xl md:text-5xl font-medium tracking-wider bg-gradient-to-r from-[#717186] via-[#FEFEFE] to-[#887AB4] bg-clip-text text-transparent">
-          Our Latest Work
+          {t("title")}
         </h2>
       </div>
 
@@ -34,7 +39,9 @@ function LatestWork() {
             xl:ml-[160px]
           "
         >
-          <h3 className="text-xl mb-14 text-center">www.Leigri.ee</h3>
+          <h3 className="text-xl mb-14 text-center">
+            {t("projectName")}
+          </h3>
 
           <p
             className="
@@ -46,10 +53,7 @@ function LatestWork() {
               lg:w-[446px]
             "
           >
-            We redesigned and built a new website for Leigri Puukoda, a woodworking company known for high-quality
-            craftsmanship and timeless design. The new site highlights their work through clean visuals, warm tones, and a
-            structure that reflects their precision and reliability. It’s simple, elegant, and fast — making it easy for
-            visitors to explore their portfolio and get inspired by authentic Estonian woodwork.
+            {t("description")}
           </p>
 
           <div className="flex justify-center lg:justify-start">
@@ -57,7 +61,7 @@ function LatestWork() {
               href="/clients"
               className="border border-[#887AB4] text-sm px-5 py-2 rounded-full hover:bg-[#887AB4] hover:text-black transition-colors duration-300"
             >
-              Check Portfolio
+              {t("cta")}
             </Link>
           </div>
         </div>
@@ -78,7 +82,7 @@ function LatestWork() {
           >
             <Image
               src="/portfolio/duocomleigri.png"
-              alt="Laptop mockup"
+              alt={t("imageAlt")}
               fill
               priority
               className="object-contain"
@@ -88,7 +92,7 @@ function LatestWork() {
         </div>
       </div>
     </section>
-  )
+  );
 }
 
-export default LatestWork
+export default LatestWork;

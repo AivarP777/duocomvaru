@@ -38,7 +38,82 @@
     "ecomDescription": "Kiired ja stiilsed e-poed, mis on ehitatud konverteerima ja kliente tagasi tooma",
     "mvpTitle": "Startupi MVP-d, mis jõuavad turule kiiresti",
     "mvpDescription": "Ehitatame lean’i ja skaleeruva MVP, et jõuaksid turule kiiresti ja testiksid seda, mis päriselt loeb"
+  },
+   "About": {
+    "title": "Päris arendajad",
+    "subtitle": "Kes ei tooda p*ska",
+    "bodyPart1": "DuoComis ühendame puhta disaini ja läbimõeldud tehnoloogia, et luua veebilehti, mis ei ole ainult visuaalselt tugevad, vaid ka kiired, mobiilisõbralikud ja sinu ärieesmärkide järgi kohandatud.",
+    "bodyPart2": "Oled kas päris alguses või uuendad vana ja väsinud lehte – aitame sul visiooni muuta toimivaks veebiks, mis jätab hea mulje ja toob tulemusi.",
+    "bodyPart3": "Oleme väike, fokusseeritud tiim – disainer ja arendaja –, kes töötab klientidega tihedalt koos, et luua kaasaegseid, kasutajasõbralikke veebilehti, mis paistavad silma ja töötavad päriselt."
+  },
+    "LatestWork": {
+    "title": "Meie värskeim töö",
+    "projectName": "www.Leigri.ee",
+    "description": "Uuendasime ja ehitasime uue veebilehe Leigri Puukojale – puutöökodale, mis on tuntud kõrge kvaliteedi ja ajatu disaini poolest. Uus leht toob nende töö esile puhta kujunduse, sooja tonaalsuse ja struktuuriga, mis peegeldab nende täpsust ja usaldusväärsust. Tulemuseks on lihtne, elegantne ja kiire veeb, kus külastajatel on mugav portfooliot avastada ja ehedast Eesti puidukäsitööst inspiratsiooni saada.",
+    "cta": "Vaata portfooliot",
+    "imageAlt": "Leigri Puukoda uue veebilehe mockup sülearvuti ekraanil"
+  },
+   "WhyUs": {
+    "title": "Miks valida just meid?",
+    "card1Title": "Ehitatame ka sisetööriistu",
+    "card1Body": "Vajad enamat kui avalik koduleht? Loome sinu tiimile rätseplahendusega intranete ja siselahendusi, mis korrastavad protsesse ja lihtsustavad koostööd.",
+    "card1ImageAlt": "Taustapilt, mis sümboliseerib sisetööriistu ja koostööd",
+    "card2Title": "Ei mingit WordPressi. Ainult Next.js",
+    "card2Body": "Ehitatame Next.js peale, mitte vanade templite ja pluginite peale. Kiire, turvaline ja täielikult kohandatud – lahendus, mis kestab.",
+    "card2ImageAlt": "Next.js-teemaline taustapilt",
+    "card3Title": "Disain ennekõike. Alati.",
+    "card3Body": "Me ei tee lihtsalt toimivat lehte – me teeme selle ilusaks. Iga detail on seatud sinu brändi järgi ja suunatud külastajaid päriselt konverteerima.",
+    "card3ImageAlt": "Disainile keskenduv taustapilt",
+    "card4Title": "Selge suhtlus ja tugi",
+    "card4Body": "Hoiame asja lihtsa ja läbipaistvana – kiired vastused, arusaadavad plaanid ja partner, keda päriselt huvitab tulemus.",
+    "card4ImageAlt": "Taustapilt, mis sümboliseerib tuge ja suhtlust"
+  },
+   "Timeline": {
+    "step1Title": "Arutelu ja planeerimine",
+    "step1Description": "Kõik algab põhjalikust arutelust sinu eesmärkide ja vajaduste üle.",
+    "step2Title": "Disain ja esialgne makett",
+    "step2Description": "Selle põhjal loob meie disainer esialgse kujunduse ja maketi.",
+    "step3Title": "Arendus ja MVP",
+    "step3Description": "Arendus algab paralleelselt disaini täpsustamisega. Soovi korral saame esmalt välja tuua minimaalse toimiva versiooni (MVP).",
+    "step4Title": "Täpsustused ja tagasiside",
+    "step4Description": "Teeme muudatusi vastavalt tagasisidele, lihvime detaile ja hoiame suhtluse selge ja ausa.",
+    "step5Title": "Lansseerimine ja tugi",
+    "step5Description": "Kui kõik on valmis, viime lahenduse live’i — ning soovi korral pakume pikaajalist tuge ja edasiarendust."
+  },
+  
+  "Testimonials": {
+    "portfolioTitle": "Uus portfoolio",
+    "portfolioContent": "“Selle tiimiga töötamine on olnud väga sujuv ja lihtne. Kui tahan oma veebis midagi muuta, on suhtlus kiire ja selge ning nad saavad alati aru, mida ma mõtlen. Nad pakuvad ise häid disainisoovitusi ja leiavad hea tasakaalu minu ideede ja oma loovuse vahel. Väga hea tiim, kellega ilus veeb valmis teha!”",
+    "gregorName": "Gregor",
+    "gregorCompany": "GregorHargel.com",
+
+    "ecomTitle": "E-pood",
+    "ecomContent": "“Koostöö DuoComiga oli väga loomulik. Nad said täpselt aru, millist poodi me tahtsime – puhas, soe ja lihtsasti kasutatav. Iga idee muutus millekski paremaks, kui alguses ette kujutasime. Tundus nagu ehitaks midagi ägedat koos sõpradega, kes päriselt teavad, mida teevad.”",
+    "ingaName": "Inga",
+    "ingaCompany": "Puidubutiik",
+
+    "oldToNewTitle": "Vanalest uueni",
+    "oldToNewContent": "“DuoCom tegi meie vanast veebist midagi, mille üle saame uhked olla. See on modernne, lihtne ja „meie nägu“ – täpselt seda oligi vaja.”",
+    "meelisName": "Meelis",
+    "meelisCompany": "Leigri Puukoda"
+  
+},
+
+  "Footer": {
+    "headlineLine1": "Hoia ühendust ja",
+    "headlineLine2": "jaga meiega oma ideed!",
+    "emailPlaceholder": "Sisesta oma e-post",
+    "sendCta": "Saada!",
+    "footerNavAria": "Jaluse navigatsioon",
+    "navHome": "Avaleht",
+    "navPortfolio": "Portfoolio",
+    "navAbout": "Meist",
+    "navContact": "Kontakt",
+    "privacy": "Privaatsuspoliitika",
+    "terms": "Kasutustingimused",
+    "copyright": "Kõik õigused kaitstud {year}"
   }
+
 }
 
 
