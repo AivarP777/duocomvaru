@@ -8,7 +8,7 @@
     "badge": "Aktiivne tarkvaraettevõte",
     "titleLine1": "Kiirenda oma",
     "titleLine2": "tarkvara edu",
-    "subtitle": "Next.js platvorm – kiirus, stabiilsus ja sujuvad kasutajateekonnad",
+    "subtitle": "Next.js platvorm - kiirus, stabiilsus ja sujuvad kasutajateekonnad",
     "featureModernDesign": "Moodne disain",
     "featureDelivery": "Tarne",
     "featureSupport": "Usaldusväärne tugi"
@@ -579,7 +579,7 @@
     },
     "footer": "Võime privaatsuspoliitikat uuendada. Muudatused avaldatakse siin."
   },
-  "About": {
+  "HomeAbout": {
   "title": "Päris arendajad",
   "subtitle": "Ei mingeid jamasid.",
   "bodyPart1": "DuoComis ühendame puhta disaini ja läbimõeldud tehnoloogia, et luua veebilehti, mis pole mitte ainult visuaalselt tugevad, vaid ka kiired, mobiilisõbralikud ja sinu ärieesmärkide järgi kohandatud.",

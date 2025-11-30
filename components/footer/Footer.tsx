@@ -83,13 +83,28 @@ export default function Footer() {
             </label>
 
             <button
-              type="submit"
-              className="mt-3 w-full h-12 md:h-[50px] rounded-[18px] md:rounded-[22px]
-               bg-[#E2DEDE] text-[#2C2C2C] font-[500]"
-              style={{ fontFamily: 'var(--font-orbitron)' }}
-            >
-              {t('sendButton')}
-            </button>
+  type="submit"
+  className="
+    mt-3 w-full h-12 md:h-[50px]
+    inline-flex items-center justify-center
+    rounded-[18px] md:rounded-[22px]
+    font-[500]
+    bg-white text-[#0B0A10] shadow-sm
+    transition-all duration-300
+    cursor-pointer
+
+    hover:bg-gradient-to-r hover:from-[#C22B89] hover:to-[#A76BF2] hover:text-white
+    hover:shadow-[0_0_18px_rgba(167,107,242,0.6)]
+
+    active:scale-[0.97]
+    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B89EFF]/60
+  "
+  style={{ fontFamily: 'var(--font-orbitron)' }}
+>
+  {t('sendButton')}
+</button>
+
+
           </form>
         </div>
 

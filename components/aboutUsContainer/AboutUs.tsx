@@ -5,7 +5,7 @@ import CubeScene from "../threejs/CubeScene";
 import { useTranslations } from "next-intl";
 
 function AboutUs() {
-  const t = useTranslations("About");
+  const t = useTranslations("HomeAbout");
 
   return (
     // 📱 mobiilis vert. paigutus + õhku ümber; 💻 säilitame algse kõrguse

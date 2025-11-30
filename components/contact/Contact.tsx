@@ -4,12 +4,13 @@ import Link from "next/link";
 import React, { useState } from "react";
 import { Inter } from "next/font/google";
 import { useSearchParams } from "next/navigation";
-import { useTranslations } from "next-intl";
+import { useTranslations, useLocale } from "next-intl";
 
 const inter = Inter({ subsets: ["latin"] });
 
 export default function Contact() {
   const t = useTranslations("Contact");
+  const locale = useLocale();
 
   // loe ?email= footerist
   const searchParams = useSearchParams();
@@ -159,9 +160,12 @@ export default function Contact() {
                     />
                     <span>
                       {t("termsPrefix")}{" "}
-                      <a href="/privacy" className="text-purple-500">
+                      <Link
+                        href={`/${locale}/privacy`}
+                        className="text-purple-500 underline underline-offset-2"
+                      >
                         {t("termsLinkText")}
-                      </a>
+                      </Link>
                     </span>
                   </label>
 
@@ -174,14 +178,10 @@ export default function Contact() {
                   </button>
 
                   {status === "ok" && (
-                    <p className="text-xs text-green-400">
-                      {t("statusOk")}
-                    </p>
+                    <p className="text-xs text-green-400">{t("statusOk")}</p>
                   )}
                   {status === "error" && (
-                    <p className="text-xs text-red-400">
-                      {t("statusError")}
-                    </p>
+                    <p className="text-xs text-red-400">{t("statusError")}</p>
                   )}
                 </div>
               </form>

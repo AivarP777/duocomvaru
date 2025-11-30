@@ -49,12 +49,24 @@ export function EmailForm({
         />
 
         <Button
-          type="submit"
-          variant="secondary"
-          className="rounded-full bg-white text-black font-medium px-7 h-[38px] ml-2"
-        >
-          {t("button")}
-        </Button>
+  type="submit"
+  className="
+    inline-flex items-center justify-center
+    px-7 h-[38px] ml-2 rounded-full font-medium transition-all duration-300
+    bg-white text-[#0B0A10] shadow-sm
+    cursor-pointer
+
+    hover:bg-gradient-to-r hover:from-[#C22B89] hover:to-[#A76BF2] hover:text-white
+    hover:shadow-[0_0_18px_rgba(167,107,242,0.6)]
+
+    active:scale-[0.97]
+    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B89EFF]/60
+  "
+>
+  {t('button')}
+</Button>
+
+
       </div>
     </motion.form>
   );
