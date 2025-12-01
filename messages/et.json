@@ -5,12 +5,12 @@
   },
 
   "Hero": {
-    "badge": "Aktiivne tarkvaraettevõte",
-    "titleLine1": "Kiirenda oma",
-    "titleLine2": "tarkvara edu",
-    "subtitle": "Next.js platvorm - kiirus, stabiilsus ja sujuvad kasutajateekonnad",
-    "featureModernDesign": "Moodne disain",
-    "featureDelivery": "Tarne",
+    "badge": "Aktiivselt tegutsev tarkvaraettevõte",
+    "titleLine1": "Sinu Projektid",
+    "titleLine2": "Järgmisele Tasemele",
+    "subtitle": "Next.js - parim valik, kui soovid kiiret, stabiilset ja sujuvat kasutajakogemust.",
+    "featureModernDesign": "Kaasaegne disain",
+    "featureDelivery": "Alati tähtaegselt",
     "featureSupport": "Usaldusväärne tugi"
   },
 
@@ -36,49 +36,49 @@
 
   "HomeServices": {
     "title": "Teenused",
-    "webTitle": "Eesmärgipärased veebid ja rakendused",
-    "webDescription": "Rätseplahendustega veebid ja veebirakendused – kiired, intuitiivsed ja sinu äriga koos kasvavad.",
+    "webTitle": "Veebilehtede disain ja arendus",
+    "webDescription": "Rätseplahendustega veebid ja veebirakendused, mis arenevad koos teie äriga",
     "ecomTitle": "E-poed, mis päriselt müüvad",
-    "ecomDescription": "Kiired ja stiilsed e-poed, mis on ehitatud konverteerima ja kliente tagasi tooma",
-    "mvpTitle": "Startupi MVP-d, mis jõuavad turule kiiresti",
-    "mvpDescription": "Ehitatame lean’i ja skaleeruva MVP, et jõuaksid turule kiiresti ja testiksid seda, mis päriselt loeb"
+    "ecomDescription": "Kiired ja stiilsed e-poed, mis muudavad külastajad püsiklientideks",
+    "mvpTitle": "Kiired ja tõhusad MVP-d startupidele",
+    "mvpDescription": "Loome MVP-sid, mis aitavad kiiresti turule jõuda ja projekti kohe käivitada."
   },
 
   "LatestWork": {
     "title": "Meie värskeim töö",
     "projectName": "www.Leigri.ee",
-    "description": "Uuendasime ja ehitasime uue veebilehe Leigri Puukojale – puutöökodale, mis on tuntud kõrge kvaliteedi ja ajatu disaini poolest. Uus leht toob nende töö esile puhta kujunduse, sooja tonaalsuse ja struktuuriga, mis peegeldab nende täpsust ja usaldusväärsust. Tulemuseks on lihtne, elegantne ja kiire veeb, kus külastajatel on mugav portfooliot avastada ja ehedast Eesti puidukäsitööst inspiratsiooni saada.",
+    "description": "Uuendasime ja ehitasime uue veebilehe Leigri Puukojale - puutöökodale, mis on tuntud kõrge kvaliteedi ja ajatu disaini poolest. Uus leht toob nende töö esile puhta kujunduse, sooja tonaalsuse ja struktuuriga, mis peegeldab nende täpsust ja usaldusväärsust. Tulemuseks on lihtne, elegantne ja kiire veeb, kus külastajatel on mugav portfooliot avastada ja ehedast Eesti puidukäsitööst inspiratsiooni saada.",
     "cta": "Vaata portfooliot",
     "imageAlt": "Leigri Puukoda uue veebilehe mockup sülearvuti ekraanil"
   },
 
   "WhyUs": {
     "title": "Miks valida just meid?",
-    "card1Title": "Ehitatame ka sisetööriistu",
-    "card1Body": "Vajad enamat kui avalik koduleht? Loome sinu tiimile rätseplahendusega intranete ja siselahendusi, mis korrastavad protsesse ja lihtsustavad koostööd.",
+    "card1Title": "Ehitatame ka ettevõttesiseseid süsteeme",
+    "card1Body": "Vajad enamat kui lihtsalt avalikku veebilehte? Loome ettevõtetele kohandatud siseveebe ja siselahendusi, mis muudavad protsessid sujuvamaks ja meeskonna töö tõhusamaks.",
     "card1ImageAlt": "Taustapilt, mis sümboliseerib sisetööriistu ja koostööd",
-    "card2Title": "Ei mingit WordPressi. Ainult Next.js",
-    "card2Body": "Ehitatame Next.js peale, mitte vanade templite ja pluginite peale. Kiire, turvaline ja täielikult kohandatud – lahendus, mis kestab.",
+    "card2Title": "Kaasaegne arendus Next.js-iga - ilma vana kooli mallideta",
+    "card2Body": "Loome Next.js-i põhiseid lahendusi puhta ja läbimõeldud arhitektuuriga. Tulemuseks on kiired, stabiilsed ja kestvad projektid.",
     "card2ImageAlt": "Next.js-teemaline taustapilt",
-    "card3Title": "Disain ennekõike. Alati.",
-    "card3Body": "Me ei tee lihtsalt toimivat lehte – me teeme selle ilusaks. Iga detail on seatud sinu brändi järgi ja suunatud külastajaid päriselt konverteerima.",
+    "card3Title": "Disain on alati esikohal",
+    "card3Body": "Me ei tee lihtsalt töötavat lahendust, vaid midagi, mis näeb tõesti hea välja ja töötab teie brändi kasuks.",
     "card3ImageAlt": "Disainile keskenduv taustapilt",
-    "card4Title": "Selge suhtlus ja tugi",
-    "card4Body": "Hoiame asja lihtsa ja läbipaistvana – kiired vastused, arusaadavad plaanid ja partner, keda päriselt huvitab tulemus.",
+    "card4Title": "Hea koostöö ja usaldusväärne tugi",
+    "card4Body": "Hoiame asja lihtsa ja arusaadavana - kiired vastused, selged plaanid ja partner, keda päriselt huvitab tulemus.",
     "card4ImageAlt": "Taustapilt, mis sümboliseerib tuge ja suhtlust"
   },
 
   "Timeline": {
-    "step1Title": "Arutelu ja planeerimine",
+    "step1Title": "Konsultatsioon ja planeerimine",
     "step1Description": "Kõik algab põhjalikust arutelust sinu eesmärkide ja vajaduste üle.",
     "step2Title": "Disain ja esialgne makett",
     "step2Description": "Selle põhjal loob meie disainer esialgse kujunduse ja maketi.",
     "step3Title": "Arendus ja MVP",
-    "step3Description": "Arendus algab paralleelselt disaini täpsustamisega. Soovi korral saame esmalt välja tuua minimaalse toimiva versiooni (MVP).",
+    "step3Description": "Alustame arendust koos disaini lihvimisega. Kui vaja, saame esmalt käivitada toimiva põhiversiooni (MVP).",
     "step4Title": "Täpsustused ja tagasiside",
-    "step4Description": "Teeme muudatusi vastavalt tagasisidele, lihvime detaile ja hoiame suhtluse selge ja ausa.",
-    "step5Title": "Lansseerimine ja tugi",
-    "step5Description": "Kui kõik on valmis, viime lahenduse live’i — ning soovi korral pakume pikaajalist tuge ja edasiarendust."
+    "step4Description": "Kohandame vastavalt tagasisidele, viime detailid paika ja hoiame suhtluse kogu protsessi vältel selge ja sujuvana.",
+    "step5Title": "Käivitamine ja tugi",
+    "step5Description": "Kui kõik on valmis, käivitame projekti ning vajadusel pakume sellele pidevat tuge ja arengut."
   },
 
   "Testimonials": {
@@ -88,12 +88,12 @@
     "gregorCompany": "GregorHargel.com",
 
     "ecomTitle": "E-pood",
-    "ecomContent": "“Koostöö DuoComiga oli väga loomulik. Nad said täpselt aru, millist poodi me tahtsime – puhas, soe ja lihtsasti kasutatav. Iga idee muutus millekski paremaks, kui alguses ette kujutasime. Tundus nagu ehitaks midagi ägedat koos sõpradega, kes päriselt teavad, mida teevad.”",
+    "ecomContent": "“Koostöö DuoComiga oli väga loomulik. Nad said täpselt aru, millist poodi me tahtsime - kena, soe ja lihtsasti kasutatav. Iga idee muutus millekski paremaks, kui alguses ette kujutasime. Tundus nagu ehitaks midagi ägedat koos sõpradega, kes päriselt teavad, mida teevad.”",
     "ingaName": "Inga",
     "ingaCompany": "Puidubutiik",
 
-    "oldToNewTitle": "Vanalest uueni",
-    "oldToNewContent": "“DuoCom tegi meie vanast veebist midagi, mille üle saame uhked olla. See on modernne, lihtne ja „meie nägu“ – täpselt seda oligi vaja.”",
+    "oldToNewTitle": "Vana leht uueks",
+    "oldToNewContent": "“DuoCom tegi meie vanast veebist midagi, mille üle saame uhked olla. See on modernne, lihtne ja „meie nägu“ - täpselt seda oligi vaja.”",
     "meelisName": "Meelis",
     "meelisCompany": "Leigri Puukoda"
   },
@@ -110,9 +110,9 @@
   },
 
   "Contact": {
-    "heading1": "On sul projekt mõttes?",
-    "heading2": "Arutame seda koos.",
-    "poweredBy": "Next.js platvorm — kiirus, stabiilsus ja sujuvad kasutajateekonnad.",
+    "heading1": "Idee või projekt mõttes?",
+    "heading2": "Teeme selle teoks!",
+    "poweredBy": "Leiame teie projektile sobiva lahenduse ja viime selle selge plaani järgi ellu.",
 
     "fieldNameLabel": "Nimi",
     "fieldNamePlaceholder": "Sinu nimi",
@@ -141,7 +141,7 @@
     "ctaZoomDescription": "Vali endale sobiv aeg",
 
     "ctaEmailTitle": "Saada email",
-    "ctaEmailDescription": "Vastame üldjuhul 24h jooksul",
+    "ctaEmailDescription": "Vastame 24h jooksul",
 
     "ctaWhatsAppTitle": "Kirjuta WhatsAppi",
     "ctaWhatsAppDescription": "Üks kiiremaid viise ühendust saada"
@@ -161,12 +161,12 @@
   "Clients": {
     "hero": {
       "title": "Portfoolio",
-      "label": "Viimane projekt: Leigri Puukoda",
+      "label": "Uus projekt: Leigri Puukoda",
       "body": {
         "intro": "Leigri Puukojale disainisime ja arendasime täiesti uue kodulehe, mis peegeldab nende käsitööoskust ja detailitäpsust. Eesmärk oli edasi anda puidutöö soojust ja ehedust ning anda brändile puhas ja professionaalne veebikogemus, mis töötab laitmatult igal seadmel.",
         "point1": "Next.js ja Tailwind CSS",
         "point2": "Kiire laadimine ja tugev jõudlus",
-        "point3": "Responsiivne ja SEO-sõbralik struktuur",
+        "point3": "Paindlik ja SEO-sõbralik struktuur",
         "point4": "Sujuvad animatsioonid ja selged visuaalid"
       },
       "cta": "Loe edasi"
@@ -209,7 +209,7 @@
     "duocom": {
       "name": "DuoCom",
       "role": "Tarkvarafirma",
-      "text": "DuoCom on kaheliikmeline stuudio, kus disainer ja arendaja töötavad kõrvuti. Planeerime, disainime ja ehitame kiired, puhtad ja läbimõeldud veebilahendused — alates maandumislehtedest kuni e-poodide ja rätsepalahendusteni. Keskendume selgusele, õigele tehnoloogiale ja tulemustele, mida saab mõõta, mitte lihtsalt ilusatele makettidele."
+      "text": "DuoCom on meeskond, kus disainer ja arendaja töötavad tihedas koostöös ühise eesmärgi nimel. Planeerime, kujundame ja ehitame kiired ja puhtalt teostatud veebilehed alates landingutest, portfooliotest kuni e-poodide ja rätseplahendusteni välja. Meie tugevus peitub selges struktuuris, läbimõeldud tehnoloogiavalikus ja tulemustes, mis on käega katsutavad, mitte lihtsalt ilusad maketid."
     },
 
     "developer": {
@@ -221,19 +221,19 @@
     "uiux": {
       "name": "Aivar Ploom",
       "role": "UI/UX & Frontend disainer",
-      "text": "Alates wireframe’ist kuni valmis UI-ni: uurimistöö, infoarhitektuur, ja kõrgekvaliteediline disain, mis konverteerib. Fookuses on loetavus, hierarhia ja mikrokasutajakogemused."
+      "text": "Loon disaini, mis lähtub brändist ja projekti eesmärkidest. Alustan taustatööst, seejärel panen Figma’s kokku esialgsed kujundused ja liigun nende põhjal koodi. UX-is hoian fookuse lihtsusel ja kasutusmugavusel, UI-s puhtal struktuuril, kaasaegsel visuaalil ja 3D-elementidel. Töötan Next.js-i, Reacti, Tailwindi ja Three.js-iga. Mulle on kõige olulisemad kiirus, SEO ja tugev bränditunnetus. Iga projekt on samm edasi - võimalus luua midagi veelgi paremat."
     }
   },
 
   "Websites": {
     "hero": {
       "title": "Kodulehtede disain ja arendus",
-      "description": "Aitame ettevõtetel ehitada ja kasvatada toimivaid veebilahendusi — olgu selleks e-pood, broneeringusüsteem või rätseplahendus.",
+      "description": "Loome kiired ja hästi kavandatud landingud, ettevõtete veebilehed ja väikesed veebilahendused, mis põhinevad kaasaegsetel tehnoloogiatel ja on suunatud reaalsele tulemusele. Iga projekt algab analüüsist ja prototüübist Figma’s, mille järel liigub see puhtasse ja korrekt­sesse teostusse Next.js-i, TypeScripti ja Tailwind CSS-i abil. Selline tööviis tagab väga kiire laadimise, tugevad SEO-näitajad ja selge ülesehituse, mida on lihtne edasi arendada.",
       "bullets": [
-        "✔ Kõik ühes",
+        "✔ Kõik vajalik ühes kohas",
         "✔ Täielikult turvatud",
-        "✔ Parim kasutajakogemus",
-        "✔ Täielikult responsiivne"
+        "✔ Tipptasemel kasutajakogemus",
+        "✔ Toimib kõigil seadmetel"
       ]
     },
 
@@ -242,7 +242,7 @@
       "blocks": [
         {
           "h": "Milliseid tööriistu me kasutame?",
-          "p": "Alustame Figma’s, kus kaardistame kasutajateekonnad ja loome klikitava prototüübi. Seejärel ehitame tänapäevase stackiga — Next.js, Node.js, TypeScript ja Tailwind CSS. Sisuhalduseks kasutame peamiselt headless CMS-e (Sanity, Payload, Medusa) või loome kerge custom CMS-i. Eesmärk: kiire, turvaline ja lihtne hallata ilma arendajata."
+          "p": "Alustame Figma’s, kus kaardistame kasutajateekonnad ja loome klikitava prototüübi. Seejärel ehitame tänapäevase stackiga - Next.js, Node.js, TypeScript ja Tailwind CSS. Sisuhalduseks kasutame peamiselt headless CMS-e (Sanity, Payload, Medusa) või loome kerge custom CMS-i. Eesmärk: kiire, turvaline ja lihtne hallata ilma arendajata."
         },
         {
           "h": "Miks on see stack hea valik?",
@@ -250,11 +250,11 @@
         },
         {
           "h": "Kas see tuleb kallis?",
-          "p": "Sõltub mahust, kuid hind on tihti sarnane sama keerukusega WordPressi projektiga — lihtsalt ilma pluginate ülekülluseta. Küsi tasuta konsultatsiooni ja selget hinnapakkumist. Saame alustada väikselt ja kasvada vastavalt vajadustele."
+          "p": "Sõltub mahust, kuid hind on tihti sarnane sama keerukusega WordPressi projektiga - lihtsalt ilma pluginate ülekülluseta. Küsi tasuta konsultatsiooni ja selget hinnapakkumist. Saame alustada väikselt ja kasvada vastavalt vajadustele."
         },
         {
           "h": "Kas teeme ka WordPressi?",
-          "p": "Kui klient soovib spetsiaalselt WordPressi, siis loomulikult suudame seda kasutada. Kui sinu olemasolev WordPressi leht vajab parandamist või uuendamist — aitame."
+          "p": "Kui klient soovib spetsiaalselt WordPressi, siis loomulikult suudame seda kasutada. Kui sinu olemasolev WordPressi leht vajab parandamist või uuendamist - aitame."
         }
       ]
     },
@@ -267,11 +267,11 @@
       "items": [
         {
           "title": "PWA funktsionaalsus",
-          "description": "Lisame võimaluse salvestada veebileht rakendusena ja kasutada seda ka offline."
+          "description": "Lisame võimaluse salvestada veebileht rakendusena ja kasutada seda ka offline'is."
         },
         {
-          "title": "Custom lahendus",
-          "description": "Täielikult käsitööna loodud lehed — mitte template'ite peale ehitatud."
+          "title": "Rätseplahendus",
+          "description": "Täielikult käsitööna loodud lehed - mitte template'ite peale ehitatud."
         },
         {
           "title": "Statistika & mõõdikud",
@@ -298,7 +298,7 @@
         },
         {
           "q": "Kas ma saan hiljem plaani vahetada?",
-          "a": "Jah. Võid alustada ühekordsest projektist ja hiljem liikuda kuupõhisele hooldusplaanile või vastupidi — vastavalt sellele, kuidas leht areneb."
+          "a": "Jah. Võid alustada ühekordsest projektist ja hiljem liikuda kuupõhisele hooldusplaanile või vastupidi - vastavalt sellele, kuidas leht areneb."
         },
         {
           "q": "Mis juhtub, kui ma lõpetan kuupõhise plaani?",
@@ -309,12 +309,12 @@
 
     "whatWeDo": {
       "kicker": "MIDA ME TEEME",
-      "title": "Mida me ehitame",
-      "subtitle": "Alates kiiretest maandumislehtedest kuni broneerimissüsteemide ja portaalideni – ehitame lahendusi, mis näevad head välja, on kiired ja toetavad päris ärieesmärke.",
+      "title": "Kuidas me loome",
+      "subtitle": "Alates kiiretest maandumislehtedest kuni broneerimissüsteemide ja portaalideni - ehitame lahendusi, mis näevad head välja, on kiired ja toetavad päris ärieesmärke.",
       "items": {
         "landing": {
           "title": "Maandumislehed ja avalehed",
-          "text": "Disainime ja arendame kiired, brändiga kooskõlas maandumislehed selgete konversioonieesmärkidega. Pikslitäpne UI, ligipääsetavus ja SEO. Vajad lisasid – hinnakalkulaatorid, päringuvormid, mitmekeelsus või integratsioonid? Teeme ära."
+          "text": "Loome kiired ja brändiga kooskõlas maandumislehed, mis saavutavad reaalseid tulemusi.. Pikslitäpne UI, ligipääsetavus ja SEO. Vajad lisasid - hinnakalkulaatorid, päringuvormid, mitmekeelsus või integratsioonid? Teeme ära."
         },
         "booking": {
           "title": "Broneerimissüsteemid",
@@ -322,11 +322,11 @@
         },
         "portals": {
           "title": "Veebiportaalid",
-          "text": "Kliendiportaalid, intranetid ja partnerite töölauad rollipõhise ligipääsu, töövoogude, failivahetuse, sõnumite ja analüütikaga. Ehitame Next.js peale koos headless CMS-iga (Sanity või Payload) või custom backendiga – turvaline, kiire ja skaleeritav."
+          "text": "Kliendiportaalid, siseveebid ja partnerite töölauad rollipõhise ligipääsu, töövoogude, failivahetuse, sõnumite ja analüütikaga. Ehitame Next.js peale koos headless CMS-iga (Sanity või Payload) või custom backendiga - turvaline, kiire ja paindlik."
         },
         "seo": {
           "title": "SEO ja jõudlus",
-          "text": "Tehniline SEO vaikimisi: Core Web Vitals, SSR/SSG/ISR, structured data (schema.org), sitemapid, redirectid ja selge infoarhitektuur. Aitame ka sisuplaani ja on-page põhiasjadega, et leht mitte ainult ei rankiks, vaid ka konverteeriks."
+          "text": "Tehniline SEO on meil alati vaikimisi olemas: Core Web Vitals, SSR/SSG/ISR, struktureeritud andmed (schema.org), saidikaardid, ümbersuunamised ja selge infoarhitektuur. Aitame ka sisustrateegia ja põhilise on-page optimeerimisega, et veebileht mitte ainult ei tõuseks otsingus, vaid ka päriselt tulemusi tooks."
         }
       }
     }
@@ -348,7 +348,7 @@
       "blocks": [
         {
           "h": "Stack ja tööriistad",
-          "p": "Alustame Figma prototüübiga ja ehitame Next.js / Node.js / TypeScript / Tailwind stackiga. Sisuhalduseks kasutame headless CMS-i (Sanity / Payload / Medusa) või kerget custom admini. Tulemuseks on kiire, turvaline ja skaleeritav pood – ilma pluginamürata."
+          "p": "Alustame Figma prototüübiga ja ehitame Next.js / Node.js / TypeScript / Tailwind stackiga. Sisuhalduseks kasutame headless CMS-i (Sanity / Payload / Medusa) või kerget custom admini. Tulemuseks on kiire, turvaline ja skaleeritav pood - ilma pluginamürata."
         },
         {
           "h": "Maksed ja tarne",
@@ -360,18 +360,18 @@
         },
         {
           "h": "Integratsioonid",
-          "p": "Sünkroniseerime tootekataloogi, lao ja tellimused (WMS/ERP/CRM). Webhookid, API-d ja taustaprotsessid – hinnareeglid, kampaaniad ja automatiseeritud e-kirjad."
+          "p": "Sünkroniseerime tootekataloogi, lao ja tellimused (WMS/ERP/CRM). Webhookid, API-d ja taustaprotsessid - hinnareeglid, kampaaniad ja automatiseeritud e-kirjad."
         }
       ]
     },
     "apis": {
       "title": "API-d ja makselahendused",
       "p1": "Ehitame peamiselt Next.js raamistikule ning CMS-i valime vastavalt sinu vajadustele.",
-      "p2": "Teeme igapäevaselt API-integratsioone – makselahendused, tarnesüsteemid, lao- ja raamatupidamistarkvara, CRM-id ja palju muud."
+      "p2": "Teeme igapäevaselt API-integratsioone - makselahendused, tarnesüsteemid, lao- ja raamatupidamistarkvara, CRM-id ja palju muud."
     },
     "features": {
       "title": "Funktsioonid",
-      "mainHeading": "Kiire checkout ja skaleeritav arhitektuur",
+      "mainHeading": "Kiire checkout ja kergesti arendatav süsteem",
       "mainDescription": "Optimeeritud ostukorvi- ja maksevoog, mis vähendab katkestamisi. Arhitektuur võimaldab lisada maandumislehti, B2B hinnakirju ja custom funktsioone koos sinu äriga kasvades.",
       "mainImageAlt": "Kassavoo eelvaade",
       "items": [
@@ -396,12 +396,12 @@
           "p": "Kliendigruppide põhine hinnastamine, hulgihinnad, kinnitatud kontod, krediidilimiidid, PDF-pakkumised."
         },
         {
-          "h": "Müügilehter",
+          "h": "Müügitunnel",
           "p": "Upsell, seotud tooted, mahajäetud ostukorvi taastamine, kupongid ja segmentimine."
         },
         {
           "h": "Madal hoolduskulu",
-          "p": "Vähem pluginaid – lihtsam uuendada ja skaleerida."
+          "p": "Vähem pluginaid - lihtsam uuendada ja skaleerida."
         }
       ]
     },
@@ -436,11 +436,11 @@
   "Mvps": {
     "hero": {
       "title": "Startup MVP-d",
-      "description": "Aitame sul ideed kiiresti valideerida. Disainime ja ehitame lean-MVP-d production-valmis Next.js stackiga, et saaksid laivi minna nädalatega – mitte kuudega – ja õppida päris kasutajatelt.",
+      "description": "Viige oma toote esimene versioon turule kordades kiiremini. Loome selged ja kerged MVP-d, mis aitavad ideed päris kasutajate peal testida, koguda tagasisidet ja mõista, kuhu edasi liikuda - ilma liigsete kulude ja pikkade arendustsükliteta.",
       "imageAlt": "MVP maandumislehe eelvaade",
       "bullets": [
         "Launch 2–6 nädalaga",
-        "Puhas, skaleeritav kood",
+        "Puhas ja lihtsasti arendatav kood",
         "Autentimine, maksed, dashboardid",
         "CMS & API integratsioonid"
       ]
@@ -458,7 +458,7 @@
     },
     "mvpForWhat": {
       "title": "MVP – milleks?",
-      "body": "Olgu eesmärk investoritele demo tegemine, uue tuluvoolu testimine või võtmefunktsioonide valideerimine varajaste kasutajatega – MVP vähendab riski ja suunab kulud sinna, kus see päriselt midagi õpetab.",
+      "body": "Olgu eesmärk investoritele demo tegemine, uue tuluvoolu testimine või võtmefunktsioonide valideerimine varajaste kasutajatega - MVP vähendab riski ja suunab kulud sinna, kus see päriselt midagi õpetab.",
       "imageAlt": "3D kuubik MVP arhitektuuri illustratsiooniga",
       "items": [
         "SaaS dashboardid & admin-tööriistad",
@@ -471,22 +471,22 @@
       "title": "Tööprotsess",
       "steps": [
         {
-          "t": "Planeeri",
-          "d": "Määratleme MVP mahu ja kõige väiksema funktsionaalsuse, mis tõestab väärtust. User story’d, acceptance-kriteeriumid, verstapostid."
+          "t": "Planeerimine",
+          "d": "Määratleme MVP mahu ja kõige väikseima funktsionaalsuse, millega ideed saab päriselt katsetada. User story’d, acceptance-kriteeriumid, verstapostid."
         },
         {
-          "t": "Ehita",
+          "t": "Ehitamine",
           "d": "Disainime põhilised kasutajavood, ehitame backend'i ja UI, ühendame autentimise, maksed ja CMS-i. Toome projekti stagingusse."
         },
         {
-          "t": "Itereeri",
-          "d": "Läheme live’i varajaste kasutajatega, kogume andmeid, parandame kriitilised kohad ja itererime kiiresti päris tagasiside põhjal."
+          "t": "Käivitamine",
+          "d": "Anname versiooni varajastele kasutajatele, jälgime andmeid, parandame kriitilised vead ja teeme kiireid parandusi päris tagasiside põhjal."
         }
       ]
     },
     "cta": {
       "title": "Valmis MVP-d ehitama?",
-      "body": "Räägi meile oma ideest ja must-have funktsioonidest. Pakume välja lean-mahu ja realistliku ajakava."
+      "body": "Kirjelda meile oma ideed ja võtmefunktsioone. Leiame kõige mõistlikuma mahuga lahenduse ja ütleme, kui kaua see tegelikult aega võtab."
     },
     "faq": {
       "title": "Küsimusi MVP kohta? Leiame vastused.",
@@ -510,15 +510,15 @@
         },
         {
           "q": "Kas aitate ka fundraising pitch’iga?",
-          "a": "Jah – demo-keskkonnad, skriptitud andmed ja investorisõbralikud dashboardid, et näidata potentsiaali ja traction’it."
+          "a": "Jah - demo-keskkonnad, skriptitud andmed ja investorisõbralikud dashboardid, et näidata potentsiaali ja traction’it."
         }
       ]
     }
   },
 
   "Footer": {
-    "headlineLine1": "Hoia meiega ühendust",
-    "headlineLine2": "ja jaga oma ideed!",
+    "headlineLine1": "Võta meiega ühendust",
+    "headlineLine2": "ja jaga oma ideid!",
     "emailPlaceholder": "Sisesta oma e-posti aadress",
     "sendButton": "Saada",
     "navHome": "Avaleht",
@@ -581,10 +581,10 @@
   },
   "HomeAbout": {
   "title": "Päris arendajad",
-  "subtitle": "Ei mingeid jamasid.",
+  "subtitle": "No Bullsh*it",
   "bodyPart1": "DuoComis ühendame puhta disaini ja läbimõeldud tehnoloogia, et luua veebilehti, mis pole mitte ainult visuaalselt tugevad, vaid ka kiired, mobiilisõbralikud ja sinu ärieesmärkide järgi kohandatud.",
-  "bodyPart2": "Oled kas päris alguses või uuendad vana ja väsinud lehte — aitame sul visiooni muuta toimivaks veebiks, mis jätab hea mulje ja toob tulemusi.",
-  "bodyPart3": "Oleme väike, fokusseeritud tiim — disainer ja arendaja — kes töötab klientidega tihedalt koos, et luua kaasaegseid, kasutajasõbralikke veebilehti, mis paistavad silma ja töötavad päriselt."
+  "bodyPart2": "Oled kas päris alguses või uuendad vana ja väsinud lehte - aitame sul visiooni muuta toimivaks veebiks, mis jätab hea mulje ja toob tulemusi.",
+  "bodyPart3": "Oleme väike, fokusseeritud tiim - disainer ja arendaja - kes töötab klientidega tihedalt koos, et luua kaasaegseid, kasutajasõbralikke veebilehti, mis töötavad päriselt ja paistavad silma."
 }
 
 }
