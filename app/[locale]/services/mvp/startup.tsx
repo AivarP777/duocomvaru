@@ -172,14 +172,15 @@ export default function MvpsClient() {
                   <div className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-fuchsia-600/10 opacity-0 blur-3xl transition group-hover:opacity-100" />
                   <div className="flex items-start gap-4">
                     <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-fuchsia-500/10 sm:h-12 sm:w-12">
-                      {card.t === "Plan" || card.t === "Planeeri" ? (
-                        <ListChecks className="h-6 w-6 text-fuchsia-400 sm:h-8 sm:w-8" />
-                      ) : card.t === "Build" || card.t === "Ehita" ? (
-                        <Hammer className="h-6 w-6 text-fuchsia-400 sm:h-8 sm:w-8" />
-                      ) : (
-                        <RefreshCw className="h-6 w-6 text-fuchsia-400 sm:h-8 sm:w-8" />
-                      )}
-                    </div>
+  {i === 0 ? (
+    <ListChecks className="h-6 w-6 text-fuchsia-400 sm:h-8 sm:w-8" />
+  ) : i === 1 ? (
+    <Hammer className="h-6 w-6 text-fuchsia-400 sm:h-8 sm:w-8" />
+  ) : (
+    <RefreshCw className="h-6 w-6 text-fuchsia-400 sm:h-8 sm:w-8" />
+  )}
+</div>
+
                     <div>
                       <div className="mb-1 font-medium text-white">
                         {card.t}

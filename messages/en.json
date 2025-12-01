@@ -5,7 +5,7 @@
   },
 
   "Hero": {
-    "badge": "Software company actively working",
+    "badge": "Activated software company",
     "titleLine1": "Speed Up Your",
     "titleLine2": "Software Success",
     "subtitle": "Powered by Next.js - for speed, stability, and seamless user journeys",
@@ -206,19 +206,19 @@
     "uiux": {
       "name": "Aivar Ploom",
       "role": "UI/UX & Frontend",
-      "text": "From wireframes to polished UI: research, information architecture, and high-fidelity components that convert. I optimise for readability, hierarchy and micro-interactions."
+      "text": "I create design that adapts to the brand and the goals of the project. I start with research, then build layouts in Figma and move on to bringing them to life in code. In UX, I focus on clarity and ease of use; in UI, on a clean grid, modern visual style, and 3D elements. I work with Next.js, React, Tailwind, and Three.js. My priorities are speed, SEO, and delivering a strong brand experience. Every project is a step forward - a chance to create something even better."
     }
   },
 
   "Websites": {
     "hero": {
       "title": "Website design & development",
-      "description": "We help businesses build and grow effective e-commerce solutions - whether it’s an online store, booking system, or custom-built platform.",
+      "description": "We create fast, well-designed landing pages, company websites, and small web solutions built on modern technologies and focused on real results. Every project starts with analysis and a prototype in Figma, after which it moves into a clean and structured implementation using Next.js, TypeScript, and Tailwind CSS. This workflow ensures extremely fast loading times, strong SEO performance, and a clear architecture that’s easy to scale and develop further.",
       "bullets": [
-        "✔ All in one",
-        "✔ Fully secured",
-        "✔ Best user experience",
-        "✔ All responsive"
+        " All in one",
+        " Fully secured",
+        " Best user experience",
+        " All responsive"
       ]
     },
     "info": {

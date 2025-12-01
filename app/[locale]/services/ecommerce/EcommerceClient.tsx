@@ -122,7 +122,7 @@ export default function EcommerceClient() {
             <div className="lg:sticky relative mx-auto w-full max-w-[260px] sm:max-w-[360px] md:max-w-[420px] lg:max-w-[560px]">
               {/* dekoratiivsed glows ei ole sticky esivanemad → ok */}
               <div className="pointer-events-none absolute -top-8 h-56 w-56 rounded-full bg-blue-800/10 blur-3xl" />
-              <div className="pointer-events-none absolute -top-14 hidden sm:block h-[24rem] w-[24rem] bg-blue-800/15 blur-3xl" />
+              <div className="pointer-events-none absolute -top-14 hidden sm:block h-[24rem] w-[24rem] bg-blue-800/5 blur-3xl" />
 
               {/* Responsive image – sama paigutus kui SVG-l */}
               <Image
@@ -180,7 +180,7 @@ export default function EcommerceClient() {
           {/* Right – mockup */}
           <div className="flex w-full justify-center lg:w-auto lg:justify-end">
             <div className="relative">
-              <div className="pointer-events-none absolute -right-16 -top-10 h-[420px] w-[420px] rounded-full bg-[#045bdb]/25 blur-3xl" />
+              <div className="pointer-events-none absolute -right-16 -top-10 h-[320px] w-[520px] rounded-full bg-[#045bdb]/25 blur-3xl" />
               <div className="pointer-events-none absolute right-0 top-6 h-[320px] w-[320px] rounded-full bg-white/5 blur-2xl" />
               <FadeIn>
                 <Image
@@ -199,16 +199,19 @@ export default function EcommerceClient() {
 
       {/* ============ FEATURE SHOWCASE ============ */}
       <FeatureShowcase
-        title={t("features.title")}
-        main={{
-          heading: t("features.mainHeading"),
-          description: t("features.mainDescription"),
-          imageSrc: "/mockups/checkout.png",
-          imageAlt: t("features.mainImageAlt"),
-          gradientFrom: "#498DAA",
-          gradientTo: "#498DAA",
-        }}
-        items={[
+  title={t("features.title")}
+  main={{
+    heading: t("features.mainHeading"),
+    description: t("features.mainDescription"),
+    imageSrc: "/mockups/checkout.png",
+    imageAlt: t("features.mainImageAlt"),
+
+    // vasakult → paremale sinine gradient
+    gradientFrom: "#0446B0", // tumedam sinine (hero glow värv)
+    gradientTo: "#498DAA",   // heledam sinine (sama mida juba kasutad)
+  }}
+  items={[
+
           {
             icon: CreditCard,
             title: featureItems[0]?.title ?? "Payment solutions",

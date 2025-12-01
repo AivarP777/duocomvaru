@@ -230,10 +230,10 @@
       "title": "Kodulehtede disain ja arendus",
       "description": "Loome kiired ja hästi kavandatud landingud, ettevõtete veebilehed ja väikesed veebilahendused, mis põhinevad kaasaegsetel tehnoloogiatel ja on suunatud reaalsele tulemusele. Iga projekt algab analüüsist ja prototüübist Figma’s, mille järel liigub see puhtasse ja korrekt­sesse teostusse Next.js-i, TypeScripti ja Tailwind CSS-i abil. Selline tööviis tagab väga kiire laadimise, tugevad SEO-näitajad ja selge ülesehituse, mida on lihtne edasi arendada.",
       "bullets": [
-        "✔ Kõik vajalik ühes kohas",
-        "✔ Täielikult turvatud",
-        "✔ Tipptasemel kasutajakogemus",
-        "✔ Toimib kõigil seadmetel"
+        " Kõik vajalik ühes kohas",
+        " Täielikult turvatud",
+        " Tipptasemel kasutajakogemus",
+        " Toimib kõigil seadmetel"
       ]
     },
 

@@ -95,17 +95,17 @@ export default function Websites({
   /* ---------- HERO ---------- */
   const heroDefaults: HeroContent = {
     title: (
-      <span className="bg-gradient-to-r from-[#C22B89] via-[#FEFEFE] to-[#FEFEFE] bg-clip-text text-transparent">
+      <span className="bg-gradient-to-r from-[#C22B89] via-[#F3AECF] to-[#F9E8F4] bg-clip-text text-transparent">
         Web sites design &amp; development
       </span>
     ),
     description:
       "We help businesses build and grow effective e-commerce solutions — whether it’s an online store, booking system, or custom-built platform.",
     bullets: [
-      "✔ All in one",
-      "✔ Fully secured",
-      "✔ Best user experience",
-      "✔ All responsive",
+      "All in one",
+      "Fully secured",
+      "Best user experience",
+      "All responsive",
     ],
     imageSrc: "/backgrounds/websites.png",
     emailGradient: "from-[#C22B89] to-[#F3ECF8]",
@@ -142,7 +142,7 @@ export default function Websites({
       heading: "SEO Optimization",
       description:
         "We make your website discoverable and fast for Google, bringing in more clients.",
-      imageSrc: "/backgrounds/graph1.jpg",
+      imageSrc: "/backgrounds/graph121.png",
       imageAlt: "Analytics graph",
       gradientFrom: "#841D5D",
       gradientTo: "#654391",
@@ -276,7 +276,36 @@ export default function Websites({
 
               <ul className="mt-6 grid grid-cols-2 gap-3 text-sm text-gray-300">
                 {heroData.bullets.map((b) => (
-                  <li key={b}>{b}</li>
+                  <li key={b} className="flex items-center gap-2">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      className="h-4 w-4"
+                    >
+                      <defs>
+                        <linearGradient
+                          id="webHeroCheckGradientDesktop"
+                          x1="0"
+                          y1="0"
+                          x2="24"
+                          y2="24"
+                          gradientUnits="userSpaceOnUse"
+                        >
+                          <stop stopColor="#C22B89" />
+                          <stop offset="1" stopColor="#F3ECF8" />
+                        </linearGradient>
+                      </defs>
+                      <path
+                        d="M20 6L9 17L4 12"
+                        stroke="url(#webHeroCheckGradientDesktop)"
+                        strokeWidth="2.3"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                    <span>{b}</span>
+                  </li>
                 ))}
               </ul>
 
@@ -317,7 +346,36 @@ export default function Websites({
 
               <ul className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3 text-sm text-gray-300">
                 {heroData.bullets.map((b) => (
-                  <li key={b}>{b}</li>
+                  <li key={b} className="flex items-center gap-2">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      className="h-4 w-4"
+                    >
+                      <defs>
+                        <linearGradient
+                          id="webHeroCheckGradientMobile"
+                          x1="0"
+                          y1="0"
+                          x2="24"
+                          y2="24"
+                          gradientUnits="userSpaceOnUse"
+                        >
+                          <stop stopColor="#C22B89" />
+                          <stop offset="1" stopColor="#F3ECF8" />
+                        </linearGradient>
+                      </defs>
+                      <path
+                        d="M20 6L9 17L4 12"
+                        stroke="url(#webHeroCheckGradientMobile)"
+                        strokeWidth="2.3"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                    <span>{b}</span>
+                  </li>
                 ))}
               </ul>
 
