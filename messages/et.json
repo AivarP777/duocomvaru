@@ -585,6 +585,53 @@
   "bodyPart1": "DuoComis ühendame puhta disaini ja läbimõeldud tehnoloogia, et luua veebilehti, mis pole mitte ainult visuaalselt tugevad, vaid ka kiired, mobiilisõbralikud ja sinu ärieesmärkide järgi kohandatud.",
   "bodyPart2": "Oled kas päris alguses või uuendad vana ja väsinud lehte - aitame sul visiooni muuta toimivaks veebiks, mis jätab hea mulje ja toob tulemusi.",
   "bodyPart3": "Oleme väike, fokusseeritud tiim - disainer ja arendaja - kes töötab klientidega tihedalt koos, et luua kaasaegseid, kasutajasõbralikke veebilehti, mis töötavad päriselt ja paistavad silma."
-}
+},
+  "TermsPage": {
+    "metaTitle": "Kasutustingimused | DuoCom",
+    "metaDescription": "Loe DuoComi veebilehe ja meie teenuste kasutustingimusi.",
+    "metaKeywords": "kasutustingimused, duocom, veebilehe tingimused, veebiarendus",
+    "ogTitle": "Kasutustingimused | DuoCom",
+    "ogDescription": "DuoComi veebilehe ja koostöötingimuste lühike ja arusaadav ülevaade.",
+    "ogAlt": "DuoComi kasutustingimuste leht",
+    "twitterTitle": "Kasutustingimused | DuoCom",
+    "twitterDescription": "Tutvu tingimustega, mille alusel saad meie veebilehte kasutada ja projekte tellida."
+  },
+
+ "Terms": {
+    "title": "Kasutustingimused",
+    "lastUpdated": "Viimati uuendatud: november 2025",
+    "intro": "Need kasutustingimused reguleerivad veebilehe duocom.ee kasutamist ning kirjeldavad põhimõtteid, mille alusel Duolution OÜ pakub veebidisaini- ja arendusteenuseid. Veebilehte kasutades kinnitad, et oled nendega tutvunud ja nõustud tingimustes tooduga.",
+
+    "sectionOverviewTitle": "1. Üldinfo",
+    "sectionOverviewBody1": "DuoCom (Duolution OÜ) on stuudio, mis tegeleb kodulehtede, e-poodide ja veebirakenduste disaini ning arendusega. Me ei paku finantsteenuseid, krediiti, õigusnõustamist ega muid regulatsiooniga kaetud teenuseid. Meie tegevus on suunatud üksnes tarkvaraarendusele ja tehnilisele konsultatsioonile.",
+    "sectionOverviewBody2": "Käesolevad kasutustingimused kehtivad kõigile veebilehe kasutajatele. Konkreetsete projektide, sh veebiarenduse, disaini või hoolduse puhul kehtivad eraldi kokkulepitud tingimused, mis esitatakse pakkumises ja/või kliendilepingus.",
+
+    "sectionWebsiteTitle": "2. Veebilehe kasutamine",
+    "sectionWebsiteBody1": "Veebilehe eesmärk on pakkuda teavet DuoComi teenuste, tööprotsessi ja portfoolio kohta. Veebilehte on lubatud kasutada ainult õiguspärastel ja vastutustundlikel eesmärkidel ning üksnes tingimusel, et kasutaja:",
+    "sectionWebsiteList1": "ei ürita veebilehte häirida, üle koormata, kahjustada ega selle turvamehhanisme kõrvale hoida;",
+    "sectionWebsiteList2": "ei kopeeri, ei taasesita ega levita veebilehe sisu viisil, mis võib tekitada eksitava mulje selle päritolust või omandist;",
+    "sectionWebsiteList3": "ei kasuta veebilehte tegevusteks, mis on vastuolus Eesti Vabariigi seadustega.",
+    "sectionWebsiteBody2": "Kuigi DuoCom teeb mõistlikke jõupingutusi veebilehe töökindluse ja ajakohasuse tagamiseks, ei garanteeri me katkestusteta ligipääsu ega vea- või tõrkevaba toimimist. Veebilehte võidakse ajutiselt piirata hooldustööde või tehniliste uuenduste tõttu.",
+
+    "sectionProjectsTitle": "3. Pakkumised ja projektid",
+    "sectionProjectsBody1": "Veebilehel esitatud hinnad, ajaraamid ja näited (sealhulgas hinnakalkulaatori tulemused) on indikatiivsed ega ole käsitletavad siduva pakkumisena. Siduv hind ja tööde täpne ulatus lepitakse kokku individuaalses pakkumises või kliendilepingus.",
+    "sectionProjectsBody2": "Projekti alustamisel täpsustatakse tüüpiliselt järgmised asjaolud:",
+    "sectionProjectsList1": "projekti eesmärgid ja soovitud ärilised tulemused;",
+    "sectionProjectsList2": "töö sisu ja maht (lehed, funktsionaalsus, integratsioonid, sisuloome, tehnilised nõuded);",
+    "sectionProjectsList3": "tööetapid, ajakava, tarnetingimused ja maksegraafik.",
+
+    "sectionPaymentsTitle": "4. Tasumine ja arveldamine",
+    "sectionPaymentsBody1": "Tasumine toimub enamasti etappide kaupa (nt planeerimine, disain, arendus, testimine ja lansseerimine). Täpne maksegraafik ja arveldusviis sätestatakse pakkumises või kliendiga sõlmitavas lepingus.",
+    "sectionPaymentsBody2": "Kui arve tasumine toimub pärast kokkulepitud tähtaega, võib see mõjutada projekti ajakava. DuoComil on õigus töö peatada või tarned edasi lükata kuni tasumata arved on laekunud.",
+
+    "sectionLiabilityTitle": "5. Vastutus ja garantiid",
+    "sectionLiabilityBody1": "DuoCom kasutab kaasaegseid tehnoloogiaid (nt Next.js, TypeScript, Tailwind), lähtudes heast arenduspraktikast, jõudlusest ja turvalisusest. Siiski ei saa me tagada, et mis tahes veebilahendus töötab igas olukorras tõrgeteta või et kolmandate osapoolte teenused (hosting, makselahendused, API-d) toimivad katkestusteta.",
+    "sectionLiabilityBody2": "DuoCom ei vastuta kaudsete kahjude eest, nagu saamata jäänud tulu, ärikatkestus või mainekahju, välja arvatud juhul, kui kohaldatav seadus sätestab teisiti. Meie vastutus piirdub üldjuhul kliendi poolt makstud summa ulatusega, kui lepingus ei ole kokku lepitud teisiti.",
+
+    "sectionChangesTitle": "6. Tingimuste muutmine ja kontakt",
+    "sectionChangesBody1": "DuoCom jätab endale õiguse neid kasutustingimusi ajakohastada vastavalt teenuste, tehniliste standardite või õigusaktide muutumisele. Uuendatud tingimused jõustuvad alates nende avaldamisest veebilehel duocom.ee.",
+    "sectionChangesBody2": "Küsimuste või selgitustaotluste korral võta meiega ühendust aadressil hello@duocom.ee."
+  }
+
 
 }
